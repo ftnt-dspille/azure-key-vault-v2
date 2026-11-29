@@ -1,0 +1,913 @@
+{
+  "name": "azure-key-vault-v2",
+  "label": "Azure Key Vault v2",
+  "version": "3.0.0",
+  "publisher": "Fortinet",
+  "description": "Azure Key Vault connector. Lists, reads, writes, rotates and deletes secrets, keys and certificates in a key vault through the Key Vault data plane, manages the vault resources and access policies through Azure Resource Manager, and serves as the FortiSOAR password vault. Authenticates with a Microsoft Entra ID app registration (client credentials). Includes an execute API request operation that calls any Key Vault or Resource Manager endpoint with the connector's own credentials.",
+  "cs_approved": false,
+  "cs_compatible": true,
+  "category": "Identity and Access Management",
+  "tags": [
+    "Azure",
+    "Key Vault",
+    "Secrets",
+    "Certificates",
+    "Identity"
+  ],
+  "icon_small_name": "small.png",
+  "icon_large_name": "large.png",
+  "help_online": "",
+  "configuration": {
+    "fields": [
+      {
+        "title": "Directory (tenant) ID",
+        "name": "tenant_id",
+        "type": "text",
+        "required": true,
+        "editable": true,
+        "visible": true,
+        "value": "",
+        "description": "Tenant ID of the Microsoft Entra ID directory that holds the app registration.",
+        "tooltip": "Tenant ID of the Microsoft Entra ID directory that holds the app registration."
+      },
+      {
+        "title": "Subscription ID",
+        "name": "subscription_id",
+        "type": "text",
+        "required": true,
+        "editable": true,
+        "visible": true,
+        "value": "",
+        "description": "Subscription that holds the key vaults. Required for the Azure Resource Manager operations.",
+        "tooltip": "Subscription that holds the key vaults. Required for the Azure Resource Manager operations."
+      },
+      {
+        "title": "Application (Client) ID",
+        "name": "client_id",
+        "type": "text",
+        "required": true,
+        "editable": true,
+        "visible": true,
+        "value": "",
+        "description": "Client ID of the app registration. The app needs the Key Vault data-plane roles on the vault and Reader on the subscription for the Resource Manager operations.",
+        "tooltip": "Client ID of the app registration."
+      },
+      {
+        "title": "Application (Client) Secret",
+        "name": "client_secret",
+        "type": "password",
+        "required": true,
+        "editable": true,
+        "visible": true,
+        "value": "",
+        "description": "Client secret value (not the secret ID) of the app registration.",
+        "tooltip": "Client secret value (not the secret ID) of the app registration."
+      },
+      {
+        "title": "Vault Name",
+        "name": "vault_name",
+        "type": "text",
+        "required": false,
+        "editable": true,
+        "visible": true,
+        "value": "",
+        "description": "Default key vault for the operations that take no vault name, and for the FortiSOAR password vault picker.",
+        "tooltip": "Default key vault for the operations that take no vault name."
+      },
+      {
+        "title": "Verify SSL",
+        "name": "verify_ssl",
+        "type": "checkbox",
+        "required": false,
+        "editable": true,
+        "visible": true,
+        "value": true,
+        "description": "Verify the TLS certificates of the Azure endpoints.",
+        "tooltip": "Verify the TLS certificates of the Azure endpoints."
+      }
+    ]
+  },
+  "operations": [
+    {
+      "operation": "list_key_vault",
+      "title": "List Key Vaults",
+      "description": "Lists the key vaults in the subscription (Azure Resource Manager).",
+      "category": "investigation",
+      "annotation": "list_key_vault",
+      "output_schema": {},
+      "enabled": true,
+      "parameters": [
+        {
+          "title": "Page Size",
+          "name": "size",
+          "type": "integer",
+          "description": "Maximum number of items to return in one page (maxresults).",
+          "tooltip": "Maximum number of items to return in one page (maxresults).",
+          "required": false,
+          "editable": true,
+          "visible": true
+        }
+      ]
+    },
+    {
+      "operation": "get_key_vault",
+      "title": "Get Key Vault",
+      "description": "Returns the Azure Resource Manager record of one key vault.",
+      "category": "investigation",
+      "annotation": "get_key_vault",
+      "output_schema": {},
+      "enabled": true,
+      "parameters": [
+        {
+          "title": "Vault Name",
+          "name": "vault_name",
+          "type": "text",
+          "description": "Name of the key vault. Leave empty to use the Vault Name configured on the connector.",
+          "tooltip": "Name of the key vault. Leave empty to use the Vault Name configured on the connector.",
+          "required": true,
+          "editable": true,
+          "visible": true
+        },
+        {
+          "title": "Resource Group Name",
+          "name": "resource_group_name",
+          "type": "text",
+          "description": "Resource group that holds the key vault.",
+          "tooltip": "Resource group that holds the key vault.",
+          "required": true,
+          "editable": true,
+          "visible": true
+        }
+      ]
+    },
+    {
+      "operation": "delete_key_vault",
+      "title": "Delete Key Vault",
+      "description": "Deletes a key vault. The vault is soft-deleted and can be recovered for the retention period.",
+      "category": "investigation",
+      "annotation": "delete_key_vault",
+      "output_schema": {},
+      "enabled": true,
+      "parameters": [
+        {
+          "title": "Vault Name",
+          "name": "vault_name",
+          "type": "text",
+          "description": "Name of the key vault. Leave empty to use the Vault Name configured on the connector.",
+          "tooltip": "Name of the key vault. Leave empty to use the Vault Name configured on the connector.",
+          "required": true,
+          "editable": true,
+          "visible": true
+        },
+        {
+          "title": "Resource Group Name",
+          "name": "resource_group_name",
+          "type": "text",
+          "description": "Resource group that holds the key vault.",
+          "tooltip": "Resource group that holds the key vault.",
+          "required": true,
+          "editable": true,
+          "visible": true
+        }
+      ]
+    },
+    {
+      "operation": "update_vault_access_policy",
+      "title": "Update Vault Access Policies",
+      "description": "Adds, replaces or removes access policy entries of a key vault. Fails on a vault that uses Azure RBAC for data access.",
+      "category": "investigation",
+      "annotation": "update_vault_access_policy",
+      "output_schema": {},
+      "enabled": true,
+      "parameters": [
+        {
+          "title": "Vault Name",
+          "name": "vault_name",
+          "type": "text",
+          "description": "Name of the key vault. Leave empty to use the Vault Name configured on the connector.",
+          "tooltip": "Name of the key vault. Leave empty to use the Vault Name configured on the connector.",
+          "required": true,
+          "editable": true,
+          "visible": true
+        },
+        {
+          "title": "Resource Group Name",
+          "name": "resource_group_name",
+          "type": "text",
+          "description": "Resource group that holds the key vault.",
+          "tooltip": "Resource group that holds the key vault.",
+          "required": true,
+          "editable": true,
+          "visible": true
+        },
+        {
+          "title": "Operation",
+          "name": "operation_kind",
+          "type": "select",
+          "description": "Add, replace or remove the entries in the vault access policy.",
+          "tooltip": "Add, replace or remove the entries in the vault access policy.",
+          "required": true,
+          "editable": true,
+          "visible": true,
+          "options": [
+            "add",
+            "replace",
+            "remove"
+          ]
+        },
+        {
+          "title": "Access Policies",
+          "name": "access_policies",
+          "type": "textarea",
+          "description": "Access policy entries as a JSON array (see the Azure Key Vault access policy schema).",
+          "tooltip": "Access policy entries as a JSON array (see the Azure Key Vault access policy schema).",
+          "required": true,
+          "editable": true,
+          "visible": true
+        }
+      ]
+    },
+    {
+      "operation": "list_keys",
+      "title": "Get All Keys",
+      "description": "Lists the keys of a key vault.",
+      "category": "investigation",
+      "annotation": "list_keys",
+      "output_schema": {},
+      "enabled": true,
+      "parameters": [
+        {
+          "title": "Vault Name",
+          "name": "vault_name",
+          "type": "text",
+          "description": "Name of the key vault. Leave empty to use the Vault Name configured on the connector.",
+          "tooltip": "Name of the key vault. Leave empty to use the Vault Name configured on the connector.",
+          "required": false,
+          "editable": true,
+          "visible": true
+        },
+        {
+          "title": "Page Size",
+          "name": "size",
+          "type": "integer",
+          "description": "Maximum number of items to return in one page (maxresults).",
+          "tooltip": "Maximum number of items to return in one page (maxresults).",
+          "required": false,
+          "editable": true,
+          "visible": true
+        }
+      ]
+    },
+    {
+      "operation": "get_key",
+      "title": "Get Key Details",
+      "description": "Returns one key of a key vault, the current version unless a version is given.",
+      "category": "investigation",
+      "annotation": "get_key",
+      "output_schema": {},
+      "enabled": true,
+      "parameters": [
+        {
+          "title": "Vault Name",
+          "name": "vault_name",
+          "type": "text",
+          "description": "Name of the key vault. Leave empty to use the Vault Name configured on the connector.",
+          "tooltip": "Name of the key vault. Leave empty to use the Vault Name configured on the connector.",
+          "required": false,
+          "editable": true,
+          "visible": true
+        },
+        {
+          "title": "Key Name",
+          "name": "key_name",
+          "type": "text",
+          "description": "Name of the key (letters, digits and dashes).",
+          "tooltip": "Name of the key (letters, digits and dashes).",
+          "required": true,
+          "editable": true,
+          "visible": true
+        },
+        {
+          "title": "Key Version",
+          "name": "key_version",
+          "type": "text",
+          "description": "Specific key version (32 hex characters). Empty returns the current version.",
+          "tooltip": "Specific key version (32 hex characters). Empty returns the current version.",
+          "required": false,
+          "editable": true,
+          "visible": true
+        }
+      ]
+    },
+    {
+      "operation": "delete_key",
+      "title": "Delete Key",
+      "description": "Deletes a key. The key is soft-deleted and can be recovered for the retention period.",
+      "category": "investigation",
+      "annotation": "delete_key",
+      "output_schema": {},
+      "enabled": true,
+      "parameters": [
+        {
+          "title": "Vault Name",
+          "name": "vault_name",
+          "type": "text",
+          "description": "Name of the key vault. Leave empty to use the Vault Name configured on the connector.",
+          "tooltip": "Name of the key vault. Leave empty to use the Vault Name configured on the connector.",
+          "required": false,
+          "editable": true,
+          "visible": true
+        },
+        {
+          "title": "Key Name",
+          "name": "key_name",
+          "type": "text",
+          "description": "Name of the key (letters, digits and dashes).",
+          "tooltip": "Name of the key (letters, digits and dashes).",
+          "required": true,
+          "editable": true,
+          "visible": true
+        }
+      ]
+    },
+    {
+      "operation": "list_secret",
+      "title": "Get All Secrets",
+      "description": "Lists the secrets of a key vault (values are not returned).",
+      "category": "investigation",
+      "annotation": "list_secret",
+      "output_schema": {},
+      "enabled": true,
+      "parameters": [
+        {
+          "title": "Vault Name",
+          "name": "vault_name",
+          "type": "text",
+          "description": "Name of the key vault. Leave empty to use the Vault Name configured on the connector.",
+          "tooltip": "Name of the key vault. Leave empty to use the Vault Name configured on the connector.",
+          "required": false,
+          "editable": true,
+          "visible": true
+        },
+        {
+          "title": "Page Size",
+          "name": "size",
+          "type": "integer",
+          "description": "Maximum number of items to return in one page (maxresults).",
+          "tooltip": "Maximum number of items to return in one page (maxresults).",
+          "required": false,
+          "editable": true,
+          "visible": true
+        }
+      ]
+    },
+    {
+      "operation": "get_secret",
+      "title": "Get Secret Details",
+      "description": "Returns one secret of a key vault with its value, the current version unless a version is given.",
+      "category": "investigation",
+      "annotation": "get_secret",
+      "output_schema": {},
+      "enabled": true,
+      "parameters": [
+        {
+          "title": "Vault Name",
+          "name": "vault_name",
+          "type": "text",
+          "description": "Name of the key vault. Leave empty to use the Vault Name configured on the connector.",
+          "tooltip": "Name of the key vault. Leave empty to use the Vault Name configured on the connector.",
+          "required": false,
+          "editable": true,
+          "visible": true
+        },
+        {
+          "title": "Secret Name",
+          "name": "secret_name",
+          "type": "text",
+          "description": "Name of the secret (letters, digits and dashes).",
+          "tooltip": "Name of the secret (letters, digits and dashes).",
+          "required": true,
+          "editable": true,
+          "visible": true
+        },
+        {
+          "title": "Secret Version",
+          "name": "secret_version",
+          "type": "text",
+          "description": "Specific secret version (32 hex characters). Empty returns the current version.",
+          "tooltip": "Specific secret version (32 hex characters). Empty returns the current version.",
+          "required": false,
+          "editable": true,
+          "visible": true
+        }
+      ]
+    },
+    {
+      "operation": "set_secret",
+      "title": "Set Secret (New Version)",
+      "description": "Stores a new version of a secret. Used to rotate a secret: the new version becomes the current one.",
+      "category": "investigation",
+      "annotation": "set_secret",
+      "output_schema": {},
+      "enabled": true,
+      "parameters": [
+        {
+          "title": "Vault Name",
+          "name": "vault_name",
+          "type": "text",
+          "description": "Name of the key vault. Leave empty to use the Vault Name configured on the connector.",
+          "tooltip": "Name of the key vault. Leave empty to use the Vault Name configured on the connector.",
+          "required": false,
+          "editable": true,
+          "visible": true
+        },
+        {
+          "title": "Secret Name",
+          "name": "secret_name",
+          "type": "text",
+          "description": "Name of the secret (letters, digits and dashes).",
+          "tooltip": "Name of the secret (letters, digits and dashes).",
+          "required": true,
+          "editable": true,
+          "visible": true
+        },
+        {
+          "title": "Secret Value",
+          "name": "secret_value",
+          "type": "password",
+          "description": "Value to store. Stored as a new version of the secret.",
+          "tooltip": "Value to store. Stored as a new version of the secret.",
+          "required": true,
+          "editable": true,
+          "visible": true
+        },
+        {
+          "title": "Content Type",
+          "name": "content_type",
+          "type": "text",
+          "description": "Optional content type of the secret value, for example text/plain.",
+          "tooltip": "Optional content type of the secret value, for example text/plain.",
+          "required": false,
+          "editable": true,
+          "visible": true
+        },
+        {
+          "title": "Tags",
+          "name": "tags",
+          "type": "textarea",
+          "description": "Optional tags as a JSON object, for example {\"owner\": \"soc\"}.",
+          "tooltip": "Optional tags as a JSON object, for example {\"owner\": \"soc\"}.",
+          "required": false,
+          "editable": true,
+          "visible": true
+        }
+      ]
+    },
+    {
+      "operation": "update_secret_version",
+      "title": "Enable or Disable Secret Version",
+      "description": "Enables or disables one version of a secret. A disabled version cannot be read.",
+      "category": "investigation",
+      "annotation": "update_secret_version",
+      "output_schema": {},
+      "enabled": true,
+      "parameters": [
+        {
+          "title": "Vault Name",
+          "name": "vault_name",
+          "type": "text",
+          "description": "Name of the key vault. Leave empty to use the Vault Name configured on the connector.",
+          "tooltip": "Name of the key vault. Leave empty to use the Vault Name configured on the connector.",
+          "required": false,
+          "editable": true,
+          "visible": true
+        },
+        {
+          "title": "Secret Name",
+          "name": "secret_name",
+          "type": "text",
+          "description": "Name of the secret (letters, digits and dashes).",
+          "tooltip": "Name of the secret (letters, digits and dashes).",
+          "required": true,
+          "editable": true,
+          "visible": true
+        },
+        {
+          "title": "Secret Version",
+          "name": "secret_version",
+          "type": "text",
+          "description": "The secret version to enable or disable (32 hex characters).",
+          "tooltip": "The secret version to enable or disable (32 hex characters).",
+          "required": true,
+          "editable": true,
+          "visible": true
+        },
+        {
+          "title": "Enabled",
+          "name": "enabled",
+          "type": "checkbox",
+          "description": "True enables the secret version, False disables it.",
+          "tooltip": "True enables the secret version, False disables it.",
+          "required": false,
+          "editable": true,
+          "visible": true
+        }
+      ]
+    },
+    {
+      "operation": "delete_secret",
+      "title": "Delete Secret",
+      "description": "Deletes a secret. The secret is soft-deleted and can be recovered for the retention period.",
+      "category": "investigation",
+      "annotation": "delete_secret",
+      "output_schema": {},
+      "enabled": true,
+      "parameters": [
+        {
+          "title": "Vault Name",
+          "name": "vault_name",
+          "type": "text",
+          "description": "Name of the key vault. Leave empty to use the Vault Name configured on the connector.",
+          "tooltip": "Name of the key vault. Leave empty to use the Vault Name configured on the connector.",
+          "required": false,
+          "editable": true,
+          "visible": true
+        },
+        {
+          "title": "Secret Name",
+          "name": "secret_name",
+          "type": "text",
+          "description": "Name of the secret (letters, digits and dashes).",
+          "tooltip": "Name of the secret (letters, digits and dashes).",
+          "required": true,
+          "editable": true,
+          "visible": true
+        }
+      ]
+    },
+    {
+      "operation": "list_certificate",
+      "title": "Get All Certificates",
+      "description": "Lists the certificates of a key vault.",
+      "category": "investigation",
+      "annotation": "list_certificate",
+      "output_schema": {},
+      "enabled": true,
+      "parameters": [
+        {
+          "title": "Vault Name",
+          "name": "vault_name",
+          "type": "text",
+          "description": "Name of the key vault. Leave empty to use the Vault Name configured on the connector.",
+          "tooltip": "Name of the key vault. Leave empty to use the Vault Name configured on the connector.",
+          "required": false,
+          "editable": true,
+          "visible": true
+        },
+        {
+          "title": "Include Pending",
+          "name": "include_pending",
+          "type": "checkbox",
+          "description": "Include certificates whose creation is still pending.",
+          "tooltip": "Include certificates whose creation is still pending.",
+          "required": false,
+          "editable": true,
+          "visible": true
+        },
+        {
+          "title": "Page Size",
+          "name": "size",
+          "type": "integer",
+          "description": "Maximum number of items to return in one page (maxresults).",
+          "tooltip": "Maximum number of items to return in one page (maxresults).",
+          "required": false,
+          "editable": true,
+          "visible": true
+        }
+      ]
+    },
+    {
+      "operation": "get_certificate",
+      "title": "Get Certificate Details",
+      "description": "Returns one certificate of a key vault, the current version unless a version is given.",
+      "category": "investigation",
+      "annotation": "get_certificate",
+      "output_schema": {},
+      "enabled": true,
+      "parameters": [
+        {
+          "title": "Vault Name",
+          "name": "vault_name",
+          "type": "text",
+          "description": "Name of the key vault. Leave empty to use the Vault Name configured on the connector.",
+          "tooltip": "Name of the key vault. Leave empty to use the Vault Name configured on the connector.",
+          "required": false,
+          "editable": true,
+          "visible": true
+        },
+        {
+          "title": "Certificate Name",
+          "name": "certificate_name",
+          "type": "text",
+          "description": "Name of the certificate.",
+          "tooltip": "Name of the certificate.",
+          "required": true,
+          "editable": true,
+          "visible": true
+        },
+        {
+          "title": "Certificate Version",
+          "name": "certificate_version",
+          "type": "text",
+          "description": "Specific certificate version. Empty returns the current version.",
+          "tooltip": "Specific certificate version. Empty returns the current version.",
+          "required": false,
+          "editable": true,
+          "visible": true
+        }
+      ]
+    },
+    {
+      "operation": "delete_certificate",
+      "title": "Delete Certificate",
+      "description": "Deletes a certificate. The certificate is soft-deleted and can be recovered for the retention period.",
+      "category": "investigation",
+      "annotation": "delete_certificate",
+      "output_schema": {},
+      "enabled": true,
+      "parameters": [
+        {
+          "title": "Vault Name",
+          "name": "vault_name",
+          "type": "text",
+          "description": "Name of the key vault. Leave empty to use the Vault Name configured on the connector.",
+          "tooltip": "Name of the key vault. Leave empty to use the Vault Name configured on the connector.",
+          "required": false,
+          "editable": true,
+          "visible": true
+        },
+        {
+          "title": "Certificate Name",
+          "name": "certificate_name",
+          "type": "text",
+          "description": "Name of the certificate.",
+          "tooltip": "Name of the certificate.",
+          "required": true,
+          "editable": true,
+          "visible": true
+        }
+      ]
+    },
+    {
+      "operation": "get_certificate_policy",
+      "title": "Get Certificate Policy",
+      "description": "Returns the issuance policy of a certificate.",
+      "category": "investigation",
+      "annotation": "get_certificate_policy",
+      "output_schema": {},
+      "enabled": true,
+      "parameters": [
+        {
+          "title": "Vault Name",
+          "name": "vault_name",
+          "type": "text",
+          "description": "Name of the key vault. Leave empty to use the Vault Name configured on the connector.",
+          "tooltip": "Name of the key vault. Leave empty to use the Vault Name configured on the connector.",
+          "required": false,
+          "editable": true,
+          "visible": true
+        },
+        {
+          "title": "Certificate Name",
+          "name": "certificate_name",
+          "type": "text",
+          "description": "Name of the certificate.",
+          "tooltip": "Name of the certificate.",
+          "required": true,
+          "editable": true,
+          "visible": true
+        }
+      ]
+    },
+    {
+      "operation": "get_versions",
+      "title": "Get Versions",
+      "description": "Lists the versions of a secret, key or certificate.",
+      "category": "investigation",
+      "annotation": "get_versions",
+      "output_schema": {},
+      "enabled": true,
+      "parameters": [
+        {
+          "title": "Vault Name",
+          "name": "vault_name",
+          "type": "text",
+          "description": "Name of the key vault. Leave empty to use the Vault Name configured on the connector.",
+          "tooltip": "Name of the key vault. Leave empty to use the Vault Name configured on the connector.",
+          "required": false,
+          "editable": true,
+          "visible": true
+        },
+        {
+          "title": "Object Type",
+          "name": "object_type",
+          "type": "select",
+          "description": "Kind of object whose versions to list.",
+          "tooltip": "Kind of object whose versions to list.",
+          "required": true,
+          "editable": true,
+          "visible": true,
+          "options": [
+            "secrets",
+            "keys",
+            "certificates"
+          ]
+        },
+        {
+          "title": "Object Name",
+          "name": "name",
+          "type": "text",
+          "description": "Name of the secret, key or certificate.",
+          "tooltip": "Name of the secret, key or certificate.",
+          "required": true,
+          "editable": true,
+          "visible": true
+        },
+        {
+          "title": "Page Size",
+          "name": "size",
+          "type": "integer",
+          "description": "Maximum number of items to return in one page (maxresults).",
+          "tooltip": "Maximum number of items to return in one page (maxresults).",
+          "required": false,
+          "editable": true,
+          "visible": true
+        }
+      ]
+    },
+    {
+      "operation": "get_credentials",
+      "title": "Get Credentials",
+      "description": "Picker source: lists the secrets of the configured vault for the FortiSOAR password vault.",
+      "category": "investigation",
+      "annotation": "get_credentials",
+      "output_schema": {},
+      "enabled": true,
+      "parameters": []
+    },
+    {
+      "operation": "get_credentials_details",
+      "title": "Get Credentials Details",
+      "description": "Picker details for a credential. The value is always masked.",
+      "category": "investigation",
+      "annotation": "get_credentials_details",
+      "output_schema": {},
+      "enabled": true,
+      "parameters": [
+        {
+          "title": "Secret ID",
+          "name": "secret_id",
+          "type": "text",
+          "description": "Name of the secret to read.",
+          "tooltip": "Name of the secret to read.",
+          "required": false,
+          "editable": true,
+          "visible": true
+        }
+      ]
+    },
+    {
+      "operation": "get_credential",
+      "title": "Get Credential",
+      "description": "Returns the value of a secret as a password (FortiSOAR password vault).",
+      "category": "investigation",
+      "annotation": "get_credential",
+      "output_schema": {},
+      "enabled": true,
+      "parameters": [
+        {
+          "title": "Vault Name",
+          "name": "vault_name",
+          "type": "text",
+          "description": "Name of the key vault. Leave empty to use the Vault Name configured on the connector.",
+          "tooltip": "Name of the key vault. Leave empty to use the Vault Name configured on the connector.",
+          "required": false,
+          "editable": true,
+          "visible": true
+        },
+        {
+          "title": "Secret ID",
+          "name": "secret_id",
+          "type": "text",
+          "description": "Name of the secret to read (the picker value).",
+          "tooltip": "Name of the secret to read (the picker value).",
+          "required": true,
+          "editable": true,
+          "visible": true
+        }
+      ]
+    },
+    {
+      "operation": "execute_api_request",
+      "title": "Execute API Request",
+      "description": "Calls any Key Vault data-plane or Azure Resource Manager endpoint with the connector's own credentials. Use it for operations this connector has no dedicated action for.",
+      "category": "investigation",
+      "annotation": "execute_api_request",
+      "output_schema": {},
+      "enabled": true,
+      "parameters": [
+        {
+          "title": "API Plane",
+          "name": "plane",
+          "type": "select",
+          "description": "vault: the key vault data plane (secrets, keys, certificates). management: Azure Resource Manager.",
+          "tooltip": "vault: the key vault data plane (secrets, keys, certificates). management: Azure Resource Manager.",
+          "required": true,
+          "editable": true,
+          "visible": true,
+          "options": [
+            "vault",
+            "management"
+          ]
+        },
+        {
+          "title": "Vault Name",
+          "name": "vault_name",
+          "type": "text",
+          "description": "Name of the key vault. Leave empty to use the Vault Name configured on the connector.",
+          "tooltip": "Name of the key vault. Leave empty to use the Vault Name configured on the connector.",
+          "required": false,
+          "editable": true,
+          "visible": true
+        },
+        {
+          "title": "Endpoint",
+          "name": "endpoint",
+          "type": "text",
+          "description": "Path only, for example /secrets or /subscriptions/... Full URLs are refused.",
+          "tooltip": "Path only, for example /secrets or /subscriptions/... Full URLs are refused.",
+          "required": true,
+          "editable": true,
+          "visible": true
+        },
+        {
+          "title": "HTTP Method",
+          "name": "method",
+          "type": "select",
+          "description": "HTTP method.",
+          "tooltip": "HTTP method.",
+          "required": true,
+          "editable": true,
+          "visible": true,
+          "options": [
+            "GET",
+            "POST",
+            "PUT",
+            "PATCH",
+            "DELETE"
+          ]
+        },
+        {
+          "title": "Query Parameters",
+          "name": "query_params",
+          "type": "textarea",
+          "description": "Extra query string parameters as a JSON object.",
+          "tooltip": "Extra query string parameters as a JSON object.",
+          "required": false,
+          "editable": true,
+          "visible": true
+        },
+        {
+          "title": "Request Body",
+          "name": "request_body",
+          "type": "textarea",
+          "description": "JSON request body as a JSON object.",
+          "tooltip": "JSON request body as a JSON object.",
+          "required": false,
+          "editable": true,
+          "visible": true
+        },
+        {
+          "title": "API Version",
+          "name": "api_version",
+          "type": "text",
+          "description": "Override the api-version. Empty uses 7.4 on the vault plane and 2023-07-01 on management.",
+          "tooltip": "Override the api-version. Empty uses 7.4 on the vault plane and 2023-07-01 on management.",
+          "required": false,
+          "editable": true,
+          "visible": true
+        },
+        {
+          "title": "Extra Headers",
+          "name": "extra_headers",
+          "type": "textarea",
+          "description": "Extra request headers as a JSON object.",
+          "tooltip": "Extra request headers as a JSON object.",
+          "required": false,
+          "editable": true,
+          "visible": true
+        }
+      ]
+    }
+  ]
+}

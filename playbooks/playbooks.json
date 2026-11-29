@@ -1,0 +1,1183 @@
+{
+  "type": "workflow_collections",
+  "macros": [],
+  "exported_tags": [
+    "Microsoft",
+    "azure-key-vault-v2",
+    "key-vault"
+  ],
+  "data": [
+    {
+      "@type": "WorkflowCollection",
+      "name": "Sample - Azure Key Vault v2 - 3.0.0",
+      "description": "Use-case playbooks for the \"Azure Key Vault v2\" connector: rotating a leaked secret, listing the certificates of a vault, and checking that a vault is present in the subscription. Clone these into your own collection before editing; the sample collection is replaced on connector upgrade.",
+      "visible": true,
+      "image": null,
+      "uuid": "6c4bd722-558a-517d-95b5-639659aa14a1",
+      "recordTags": [
+        "azure-key-vault-v2",
+        "Microsoft",
+        "key-vault"
+      ],
+      "workflows": [
+        {
+          "@type": "Workflow",
+          "name": "KV Rotate Leaked Secret",
+          "aliasName": null,
+          "tag": "",
+          "recordTags": [],
+          "description": "Rotates a secret that may have leaked. Reads the current version, stores the new value as a new version, reads the new version back and checks that it holds the new value, then disables the previous version so the leaked value can no longer be read. A secret that does not exist yet is created with the new value and the outcome is created.\nInputs: secret_name (the secret, default example-rotate-target), new_value (the replacement value, required). Outputs: outcome (rotated, created or verify_failed), new_version, previous_version.",
+          "isActive": true,
+          "debug": true,
+          "singleRecordExecution": false,
+          "remoteExecutableFlag": 0,
+          "parameters": [
+            "secret_name",
+            "new_value"
+          ],
+          "synchronous": false,
+          "lastModifyDate": 1795969373,
+          "collection": "/api/3/workflow_collections/6c4bd722-558a-517d-95b5-639659aa14a1",
+          "versions": [],
+          "triggerStep": "/api/3/workflow_steps/34297944-8119-59c0-99b9-c5efa942f412",
+          "steps": [
+            {
+              "@type": "WorkflowStep",
+              "name": "Start",
+              "description": null,
+              "arguments": {
+                "inputVariables": [
+                  {
+                    "name": "secret_name",
+                    "type": "string",
+                    "label": "Secret Name"
+                  },
+                  {
+                    "name": "new_value",
+                    "type": "string",
+                    "label": "New Value"
+                  }
+                ],
+                "title": "Rotate Leaked Secret",
+                "resources": [
+                  "incidents"
+                ],
+                "route": "eea2c6c9-91da-5981-a2d8-6f89e46fb26e",
+                "step_variables": {
+                  "input": {
+                    "params": {
+                      "secret_name": "{{vars.request.data[\"secret_name\"]}}",
+                      "new_value": "{{vars.request.data[\"new_value\"]}}"
+                    },
+                    "records": "{{vars.input.records}}"
+                  }
+                },
+                "triggerOnSource": true,
+                "triggerOnReplicate": false,
+                "noRecordExecution": true,
+                "singleRecordExecution": false,
+                "__triggerLimit": true,
+                "executeButtonText": "Execute",
+                "showToasterMessage": {
+                  "visible": false,
+                  "messageVisible": true
+                },
+                "displayConditions": {
+                  "incidents": {
+                    "sort": [],
+                    "limit": 30,
+                    "logic": "AND",
+                    "filters": []
+                  }
+                }
+              },
+              "status": null,
+              "top": "120",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/f414d039-bb0d-4e59-9c39-a8f1e880b18a",
+              "group": null,
+              "uuid": "34297944-8119-59c0-99b9-c5efa942f412"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Resolve Inputs",
+              "description": null,
+              "arguments": {
+                "secret_name": "{{ vars.input.params.secret_name | default('example-rotate-target', true) }}",
+                "new_value": "{{ vars.input.params.new_value | default('', true) }}"
+              },
+              "status": null,
+              "top": "250",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/04d0cf46-b6a8-42c4-8683-60a7eaa69e8f",
+              "group": null,
+              "uuid": "a699141f-9ca1-5a20-af09-7b9188d3d4eb"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Read Current Version",
+              "description": null,
+              "arguments": {
+                "ignore_errors": true,
+                "connector": "azure-key-vault-v2",
+                "operation": "get_secret",
+                "config": "71dbc9f8-b980-4ba8-bd8f-2a80b24ca467",
+                "params": {
+                  "secret_name": "{{ vars.secret_name }}"
+                },
+                "mock_result": "{\n  \"data\": {\n    \"value\": \"REPLACE-ME-placeholder\",\n    \"id\": \"https://contoso-kv.vault.azure.net/secrets/example-rotate-target/00000000000000000000000000000001\",\n    \"attributes\": {\n      \"enabled\": true\n    },\n    \"tags\": {}\n  },\n  \"status\": \"success\",\n  \"message\": \"\",\n  \"operation\": \"get_secret\"\n}",
+                "version": "3.0.0",
+                "name": "Azure Key Vault v2",
+                "operationTitle": "Get Secret Details",
+                "step_variables": [],
+                "pickFromTenant": false
+              },
+              "status": null,
+              "top": "380",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "739679f7-ec1e-5ae9-8bb4-c0c38d1683c1"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Secret Exists",
+              "description": null,
+              "arguments": {
+                "conditions": [
+                  {
+                    "option": "The secret has a current version",
+                    "condition": "{{ (vars.steps.Read_Current_Version.data.id | default('', true)) != '' }}",
+                    "step_iri": "/api/3/workflow_steps/61ab968e-c74d-5ece-a4e0-ec629a14216d",
+                    "step_name": "Store New Version"
+                  },
+                  {
+                    "option": "Else",
+                    "default": true,
+                    "step_iri": "/api/3/workflow_steps/0833af79-2ea2-57a4-8532-cacc01d9fa8f",
+                    "step_name": "Create Secret"
+                  }
+                ]
+              },
+              "status": null,
+              "top": "510",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/12254cf5-5db7-4b1a-8cb1-3af081924b28",
+              "group": null,
+              "uuid": "1aad5c88-4cd4-5a15-9592-222e7875dfab"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Create Secret",
+              "description": null,
+              "arguments": {
+                "connector": "azure-key-vault-v2",
+                "operation": "set_secret",
+                "config": "71dbc9f8-b980-4ba8-bd8f-2a80b24ca467",
+                "params": {
+                  "secret_name": "{{ vars.secret_name }}",
+                  "secret_value": "{{ vars.new_value }}"
+                },
+                "mock_result": "{\n  \"data\": {\n    \"value\": \"REPLACE-ME-new\",\n    \"id\": \"https://contoso-kv.vault.azure.net/secrets/example-rotate-target/00000000000000000000000000000002\",\n    \"attributes\": {\n      \"enabled\": true\n    },\n    \"tags\": {}\n  },\n  \"status\": \"success\",\n  \"message\": \"\",\n  \"operation\": \"set_secret\"\n}",
+                "version": "3.0.0",
+                "name": "Azure Key Vault v2",
+                "operationTitle": "Set Secret (New Version)",
+                "step_variables": [],
+                "pickFromTenant": false
+              },
+              "status": null,
+              "top": "640",
+              "left": "540",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "0833af79-2ea2-57a4-8532-cacc01d9fa8f"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Mark Created",
+              "description": null,
+              "arguments": {
+                "outcome": "created",
+                "new_version": "{{ vars.steps.Create_Secret.data.id | default('', true) | replace('/', ' ') | trim | split(' ') | last }}",
+                "previous_version": ""
+              },
+              "status": null,
+              "top": "770",
+              "left": "540",
+              "stepType": "/api/3/workflow_step_types/04d0cf46-b6a8-42c4-8683-60a7eaa69e8f",
+              "group": null,
+              "uuid": "32df76ca-93a9-5e74-8b29-6745f93e7a9a"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Store New Version",
+              "description": null,
+              "arguments": {
+                "connector": "azure-key-vault-v2",
+                "operation": "set_secret",
+                "config": "71dbc9f8-b980-4ba8-bd8f-2a80b24ca467",
+                "params": {
+                  "secret_name": "{{ vars.secret_name }}",
+                  "secret_value": "{{ vars.new_value }}"
+                },
+                "mock_result": "{\n  \"data\": {\n    \"value\": \"REPLACE-ME-new\",\n    \"id\": \"https://contoso-kv.vault.azure.net/secrets/example-rotate-target/00000000000000000000000000000002\",\n    \"attributes\": {\n      \"enabled\": true\n    },\n    \"tags\": {}\n  },\n  \"status\": \"success\",\n  \"message\": \"\",\n  \"operation\": \"set_secret\"\n}",
+                "version": "3.0.0",
+                "name": "Azure Key Vault v2",
+                "operationTitle": "Set Secret (New Version)",
+                "step_variables": [],
+                "pickFromTenant": false
+              },
+              "status": null,
+              "top": "640",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "61ab968e-c74d-5ece-a4e0-ec629a14216d"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Read New Version",
+              "description": null,
+              "arguments": {
+                "connector": "azure-key-vault-v2",
+                "operation": "get_secret",
+                "config": "71dbc9f8-b980-4ba8-bd8f-2a80b24ca467",
+                "params": {
+                  "secret_name": "{{ vars.secret_name }}"
+                },
+                "mock_result": "{\n  \"data\": {\n    \"value\": \"REPLACE-ME-new\",\n    \"id\": \"https://contoso-kv.vault.azure.net/secrets/example-rotate-target/00000000000000000000000000000002\",\n    \"attributes\": {\n      \"enabled\": true\n    },\n    \"tags\": {}\n  },\n  \"status\": \"success\",\n  \"message\": \"\",\n  \"operation\": \"get_secret\"\n}",
+                "version": "3.0.0",
+                "name": "Azure Key Vault v2",
+                "operationTitle": "Get Secret Details",
+                "step_variables": [],
+                "pickFromTenant": false
+              },
+              "status": null,
+              "top": "770",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "a0fa28b9-07bc-5c4a-a241-155377edf1e6"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "New Version Matches",
+              "description": null,
+              "arguments": {
+                "conditions": [
+                  {
+                    "option": "The current version holds the new value",
+                    "condition": "{{ vars.steps.Read_New_Version.data.value == vars.new_value }}",
+                    "step_iri": "/api/3/workflow_steps/789eabce-cbc6-53e6-aa35-1e8543f6aec7",
+                    "step_name": "Disable Previous Version"
+                  },
+                  {
+                    "option": "Else",
+                    "default": true,
+                    "step_iri": "/api/3/workflow_steps/89eaa3c5-bb20-5082-8506-495ac6ad7d8b",
+                    "step_name": "Mark Verify Failed"
+                  }
+                ]
+              },
+              "status": null,
+              "top": "900",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/12254cf5-5db7-4b1a-8cb1-3af081924b28",
+              "group": null,
+              "uuid": "12749d97-9e38-599a-ab2f-a651c1d1732c"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Disable Previous Version",
+              "description": null,
+              "arguments": {
+                "connector": "azure-key-vault-v2",
+                "operation": "update_secret_version",
+                "config": "71dbc9f8-b980-4ba8-bd8f-2a80b24ca467",
+                "params": {
+                  "secret_name": "{{ vars.secret_name }}",
+                  "secret_version": "{{ vars.steps.Read_Current_Version.data.id | replace('/', ' ') | trim | split(' ') | last }}",
+                  "enabled": false
+                },
+                "mock_result": "{\n  \"data\": {\n    \"id\": \"https://contoso-kv.vault.azure.net/secrets/example-rotate-target/00000000000000000000000000000001\",\n    \"attributes\": {\n      \"enabled\": false\n    },\n    \"tags\": {}\n  },\n  \"status\": \"success\",\n  \"message\": \"\",\n  \"operation\": \"update_secret_version\"\n}",
+                "version": "3.0.0",
+                "name": "Azure Key Vault v2",
+                "operationTitle": "Enable or Disable Secret Version",
+                "step_variables": [],
+                "pickFromTenant": false
+              },
+              "status": null,
+              "top": "1030",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "789eabce-cbc6-53e6-aa35-1e8543f6aec7"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Mark Rotated",
+              "description": null,
+              "arguments": {
+                "outcome": "rotated",
+                "new_version": "{{ vars.steps.Store_New_Version.data.id | replace('/', ' ') | trim | split(' ') | last }}",
+                "previous_version": "{{ vars.steps.Read_Current_Version.data.id | replace('/', ' ') | trim | split(' ') | last }}"
+              },
+              "status": null,
+              "top": "1160",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/04d0cf46-b6a8-42c4-8683-60a7eaa69e8f",
+              "group": null,
+              "uuid": "3974ccce-c7a0-5906-ad85-6138dcbf4573"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Mark Verify Failed",
+              "description": null,
+              "arguments": {
+                "outcome": "verify_failed",
+                "new_version": "{{ vars.steps.Store_New_Version.data.id | replace('/', ' ') | trim | split(' ') | last }}",
+                "previous_version": "{{ vars.steps.Read_Current_Version.data.id | default('', true) | replace('/', ' ') | trim | split(' ') | last }}"
+              },
+              "status": null,
+              "top": "1030",
+              "left": "540",
+              "stepType": "/api/3/workflow_step_types/04d0cf46-b6a8-42c4-8683-60a7eaa69e8f",
+              "group": null,
+              "uuid": "89eaa3c5-bb20-5082-8506-495ac6ad7d8b"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "End Rotation",
+              "description": null,
+              "arguments": {
+                "connector": "cyops_utilities",
+                "operation": "no_op",
+                "config": "",
+                "params": {},
+                "version": "3.7.3",
+                "name": "Utilities",
+                "operationTitle": "Utils: No Operation",
+                "step_variables": [],
+                "pickFromTenant": false
+              },
+              "status": null,
+              "top": "1290",
+              "left": "540",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "3389cc4d-ae59-58e6-beaa-0e6da03e4b5a"
+            }
+          ],
+          "routes": [
+            {
+              "@type": "WorkflowRoute",
+              "name": "Start -> Resolve Inputs",
+              "targetStep": "/api/3/workflow_steps/a699141f-9ca1-5a20-af09-7b9188d3d4eb",
+              "sourceStep": "/api/3/workflow_steps/34297944-8119-59c0-99b9-c5efa942f412",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "b366c908-0c23-57e5-b6f1-11719249463a"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Resolve Inputs -> Read Current Version",
+              "targetStep": "/api/3/workflow_steps/739679f7-ec1e-5ae9-8bb4-c0c38d1683c1",
+              "sourceStep": "/api/3/workflow_steps/a699141f-9ca1-5a20-af09-7b9188d3d4eb",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "48e7f3ef-e005-5d3b-842f-679ceb8d1996"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Read Current Version -> Secret Exists",
+              "targetStep": "/api/3/workflow_steps/1aad5c88-4cd4-5a15-9592-222e7875dfab",
+              "sourceStep": "/api/3/workflow_steps/739679f7-ec1e-5ae9-8bb4-c0c38d1683c1",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "025508e7-efb8-5862-b5ad-63217b3fbd91"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Secret Exists -> Store New Version",
+              "targetStep": "/api/3/workflow_steps/61ab968e-c74d-5ece-a4e0-ec629a14216d",
+              "sourceStep": "/api/3/workflow_steps/1aad5c88-4cd4-5a15-9592-222e7875dfab",
+              "label": "The secret has a current version",
+              "isExecuted": false,
+              "group": null,
+              "uuid": "b1ad6adc-d86e-5167-bbc8-bcbd1a05897c"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Secret Exists -> Create Secret",
+              "targetStep": "/api/3/workflow_steps/0833af79-2ea2-57a4-8532-cacc01d9fa8f",
+              "sourceStep": "/api/3/workflow_steps/1aad5c88-4cd4-5a15-9592-222e7875dfab",
+              "label": "Else",
+              "isExecuted": false,
+              "group": null,
+              "uuid": "d86753ce-ac17-5ba6-ac7b-ce2569992b4c"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Create Secret -> Mark Created",
+              "targetStep": "/api/3/workflow_steps/32df76ca-93a9-5e74-8b29-6745f93e7a9a",
+              "sourceStep": "/api/3/workflow_steps/0833af79-2ea2-57a4-8532-cacc01d9fa8f",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "25d7dd6f-947e-592f-be9d-a8b6e4b27f08"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Mark Created -> End Rotation",
+              "targetStep": "/api/3/workflow_steps/3389cc4d-ae59-58e6-beaa-0e6da03e4b5a",
+              "sourceStep": "/api/3/workflow_steps/32df76ca-93a9-5e74-8b29-6745f93e7a9a",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "5e94db67-e297-57ef-aaa5-70e24e16daa3"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Store New Version -> Read New Version",
+              "targetStep": "/api/3/workflow_steps/a0fa28b9-07bc-5c4a-a241-155377edf1e6",
+              "sourceStep": "/api/3/workflow_steps/61ab968e-c74d-5ece-a4e0-ec629a14216d",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "cd97d532-77e1-5b19-92a1-07727a8d83f2"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Read New Version -> New Version Matches",
+              "targetStep": "/api/3/workflow_steps/12749d97-9e38-599a-ab2f-a651c1d1732c",
+              "sourceStep": "/api/3/workflow_steps/a0fa28b9-07bc-5c4a-a241-155377edf1e6",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "cef2d47c-2ece-5b8a-a857-9608021853b2"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "New Version Matches -> Disable Previous Version",
+              "targetStep": "/api/3/workflow_steps/789eabce-cbc6-53e6-aa35-1e8543f6aec7",
+              "sourceStep": "/api/3/workflow_steps/12749d97-9e38-599a-ab2f-a651c1d1732c",
+              "label": "The current version holds the new value",
+              "isExecuted": false,
+              "group": null,
+              "uuid": "797f4ab5-abd4-5a6a-865f-f75ac0c0889d"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "New Version Matches -> Mark Verify Failed",
+              "targetStep": "/api/3/workflow_steps/89eaa3c5-bb20-5082-8506-495ac6ad7d8b",
+              "sourceStep": "/api/3/workflow_steps/12749d97-9e38-599a-ab2f-a651c1d1732c",
+              "label": "Else",
+              "isExecuted": false,
+              "group": null,
+              "uuid": "32361f67-c37e-58e3-8667-814f70cb253a"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Disable Previous Version -> Mark Rotated",
+              "targetStep": "/api/3/workflow_steps/3974ccce-c7a0-5906-ad85-6138dcbf4573",
+              "sourceStep": "/api/3/workflow_steps/789eabce-cbc6-53e6-aa35-1e8543f6aec7",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "c8ce7bf8-124f-579f-a32d-da900105c065"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Mark Rotated -> End Rotation",
+              "targetStep": "/api/3/workflow_steps/3389cc4d-ae59-58e6-beaa-0e6da03e4b5a",
+              "sourceStep": "/api/3/workflow_steps/3974ccce-c7a0-5906-ad85-6138dcbf4573",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "1490d37d-f879-5a08-9530-e5f1528d4ba0"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Mark Verify Failed -> End Rotation",
+              "targetStep": "/api/3/workflow_steps/3389cc4d-ae59-58e6-beaa-0e6da03e4b5a",
+              "sourceStep": "/api/3/workflow_steps/89eaa3c5-bb20-5082-8506-495ac6ad7d8b",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "40030736-0a0b-53c9-8995-2db8e2047843"
+            }
+          ],
+          "groups": [],
+          "priority": "/api/3/picklists/9e8d41e4-8ada-4a2c-bd02-07f62c6d0a00",
+          "playbookOrigin": null,
+          "isEditable": true,
+          "uuid": "236e3c42-7a95-56cb-af81-fc92f870ff67",
+          "owners": [],
+          "isPrivate": false
+        },
+        {
+          "@type": "Workflow",
+          "name": "KV Certificate Inventory",
+          "aliasName": null,
+          "tag": "",
+          "recordTags": [],
+          "description": "Lists the certificates of the vault and, when the certificate asked for is present, reads it and its issuance policy. Outcome present or absent.\nInputs: certificate_name (default example-tls-cert). Outputs: outcome, certificate_count, policy_issuer.",
+          "isActive": true,
+          "debug": true,
+          "singleRecordExecution": false,
+          "remoteExecutableFlag": 0,
+          "parameters": [
+            "certificate_name"
+          ],
+          "synchronous": false,
+          "lastModifyDate": 1795969373,
+          "collection": "/api/3/workflow_collections/6c4bd722-558a-517d-95b5-639659aa14a1",
+          "versions": [],
+          "triggerStep": "/api/3/workflow_steps/16368fca-919c-57c6-9cbb-40cea5a6ccaf",
+          "steps": [
+            {
+              "@type": "WorkflowStep",
+              "name": "Start",
+              "description": null,
+              "arguments": {
+                "inputVariables": [
+                  {
+                    "name": "certificate_name",
+                    "type": "string",
+                    "label": "Certificate Name"
+                  }
+                ],
+                "title": "Run Certificate Inventory",
+                "resources": [
+                  "incidents"
+                ],
+                "route": "09bb0c4c-6cb1-5925-bc44-2763b046af5d",
+                "step_variables": {
+                  "input": {
+                    "params": {
+                      "certificate_name": "{{vars.request.data[\"certificate_name\"]}}"
+                    },
+                    "records": "{{vars.input.records}}"
+                  }
+                },
+                "triggerOnSource": true,
+                "triggerOnReplicate": false,
+                "noRecordExecution": true,
+                "singleRecordExecution": false,
+                "__triggerLimit": true,
+                "executeButtonText": "Execute",
+                "showToasterMessage": {
+                  "visible": false,
+                  "messageVisible": true
+                },
+                "displayConditions": {
+                  "incidents": {
+                    "sort": [],
+                    "limit": 30,
+                    "logic": "AND",
+                    "filters": []
+                  }
+                }
+              },
+              "status": null,
+              "top": "120",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/f414d039-bb0d-4e59-9c39-a8f1e880b18a",
+              "group": null,
+              "uuid": "16368fca-919c-57c6-9cbb-40cea5a6ccaf"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Resolve Inputs",
+              "description": null,
+              "arguments": {
+                "certificate_name": "{{ vars.input.params.certificate_name | default('example-tls-cert', true) }}"
+              },
+              "status": null,
+              "top": "250",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/04d0cf46-b6a8-42c4-8683-60a7eaa69e8f",
+              "group": null,
+              "uuid": "5c7d9ac0-fc1a-5082-9875-b8233ce82f10"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "List Certificates",
+              "description": null,
+              "arguments": {
+                "connector": "azure-key-vault-v2",
+                "operation": "list_certificate",
+                "config": "71dbc9f8-b980-4ba8-bd8f-2a80b24ca467",
+                "params": {
+                  "include_pending": false,
+                  "size": 25
+                },
+                "mock_result": "{\n  \"data\": {\n    \"value\": [\n      {\n        \"id\": \"https://contoso-kv.vault.azure.net/certificates/example-tls-cert\",\n        \"attributes\": {\n          \"enabled\": true\n        },\n        \"tags\": {},\n        \"x5t\": \"REPLACE\"\n      }\n    ]\n  },\n  \"status\": \"success\",\n  \"message\": \"\",\n  \"operation\": \"list_certificate\"\n}",
+                "version": "3.0.0",
+                "name": "Azure Key Vault v2",
+                "operationTitle": "Get All Certificates",
+                "step_variables": [],
+                "pickFromTenant": false
+              },
+              "status": null,
+              "top": "380",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "9ea004a8-2d89-5d75-ab43-f9461958b97a"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Certificate Listed",
+              "description": null,
+              "arguments": {
+                "conditions": [
+                  {
+                    "option": "The certificate is in the vault",
+                    "condition": "{{ vars.certificate_name in (vars.steps.List_Certificates.data.value | map(attribute='id') | map('split', '/') | map('last') | list) }}",
+                    "step_iri": "/api/3/workflow_steps/f1513a01-a2ff-5336-9655-e3bcff7342ab",
+                    "step_name": "Get Certificate"
+                  },
+                  {
+                    "option": "Else",
+                    "default": true,
+                    "step_iri": "/api/3/workflow_steps/896b4409-e91c-5266-a1d0-f051f0704db6",
+                    "step_name": "Mark Absent"
+                  }
+                ]
+              },
+              "status": null,
+              "top": "510",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/12254cf5-5db7-4b1a-8cb1-3af081924b28",
+              "group": null,
+              "uuid": "6b410fc8-9cca-58e3-9918-a38b4d26fbf1"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Get Certificate",
+              "description": null,
+              "arguments": {
+                "connector": "azure-key-vault-v2",
+                "operation": "get_certificate",
+                "config": "71dbc9f8-b980-4ba8-bd8f-2a80b24ca467",
+                "params": {
+                  "certificate_name": "{{ vars.certificate_name }}"
+                },
+                "mock_result": "{\n  \"data\": {\n    \"id\": \"https://contoso-kv.vault.azure.net/certificates/example-tls-cert/00000000000000000000000000000001\",\n    \"kid\": \"https://contoso-kv.vault.azure.net/keys/example-tls-cert/00000000000000000000000000000001\",\n    \"cer\": \"REPLACE\",\n    \"attributes\": {\n      \"enabled\": true\n    },\n    \"tags\": {}\n  },\n  \"status\": \"success\",\n  \"message\": \"\",\n  \"operation\": \"get_certificate\"\n}",
+                "version": "3.0.0",
+                "name": "Azure Key Vault v2",
+                "operationTitle": "Get Certificate Details",
+                "step_variables": [],
+                "pickFromTenant": false
+              },
+              "status": null,
+              "top": "640",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "f1513a01-a2ff-5336-9655-e3bcff7342ab"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Get Certificate Policy",
+              "description": null,
+              "arguments": {
+                "connector": "azure-key-vault-v2",
+                "operation": "get_certificate_policy",
+                "config": "71dbc9f8-b980-4ba8-bd8f-2a80b24ca467",
+                "params": {
+                  "certificate_name": "{{ vars.certificate_name }}"
+                },
+                "mock_result": "{\n  \"data\": {\n    \"id\": \"https://contoso-kv.vault.azure.net/certificates/example-tls-cert/policy\",\n    \"issuer\": {\n      \"name\": \"Self\"\n    },\n    \"keyProps\": {},\n    \"secretProps\": {},\n    \"x509Props\": {},\n    \"lifetimeActions\": [],\n    \"attributes\": {\n      \"enabled\": true\n    }\n  },\n  \"status\": \"success\",\n  \"message\": \"\",\n  \"operation\": \"get_certificate_policy\"\n}",
+                "version": "3.0.0",
+                "name": "Azure Key Vault v2",
+                "operationTitle": "Get Certificate Policy",
+                "step_variables": [],
+                "pickFromTenant": false
+              },
+              "status": null,
+              "top": "770",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "e0ad4a6d-6d5e-532e-96e9-ea063ff35a59"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Mark Present",
+              "description": null,
+              "arguments": {
+                "outcome": "present",
+                "certificate_count": "{{ vars.steps.List_Certificates.data.value | length }}",
+                "policy_issuer": "{{ vars.steps.Get_Certificate_Policy.data.issuer.name }}"
+              },
+              "status": null,
+              "top": "900",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/04d0cf46-b6a8-42c4-8683-60a7eaa69e8f",
+              "group": null,
+              "uuid": "b380f03b-25b4-5afa-8945-e76ec72b83ee"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Mark Absent",
+              "description": null,
+              "arguments": {
+                "outcome": "absent",
+                "certificate_count": "{{ vars.steps.List_Certificates.data.value | length }}",
+                "policy_issuer": ""
+              },
+              "status": null,
+              "top": "640",
+              "left": "540",
+              "stepType": "/api/3/workflow_step_types/04d0cf46-b6a8-42c4-8683-60a7eaa69e8f",
+              "group": null,
+              "uuid": "896b4409-e91c-5266-a1d0-f051f0704db6"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "End Inventory",
+              "description": null,
+              "arguments": {
+                "connector": "cyops_utilities",
+                "operation": "no_op",
+                "config": "",
+                "params": {},
+                "version": "3.7.3",
+                "name": "Utilities",
+                "operationTitle": "Utils: No Operation",
+                "step_variables": [],
+                "pickFromTenant": false
+              },
+              "status": null,
+              "top": "1030",
+              "left": "540",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "0d98075b-ef3d-5c28-960d-a019d28c74cb"
+            }
+          ],
+          "routes": [
+            {
+              "@type": "WorkflowRoute",
+              "name": "Start -> Resolve Inputs",
+              "targetStep": "/api/3/workflow_steps/5c7d9ac0-fc1a-5082-9875-b8233ce82f10",
+              "sourceStep": "/api/3/workflow_steps/16368fca-919c-57c6-9cbb-40cea5a6ccaf",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "9d74aaaf-72ec-5b6f-bbe0-8f20250f45f8"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Resolve Inputs -> List Certificates",
+              "targetStep": "/api/3/workflow_steps/9ea004a8-2d89-5d75-ab43-f9461958b97a",
+              "sourceStep": "/api/3/workflow_steps/5c7d9ac0-fc1a-5082-9875-b8233ce82f10",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "46ea7931-78a3-565c-b034-b6bc3cfbed34"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "List Certificates -> Certificate Listed",
+              "targetStep": "/api/3/workflow_steps/6b410fc8-9cca-58e3-9918-a38b4d26fbf1",
+              "sourceStep": "/api/3/workflow_steps/9ea004a8-2d89-5d75-ab43-f9461958b97a",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "c84bb190-5df3-55ff-a9d3-5d00a4ed2c8f"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Certificate Listed -> Get Certificate",
+              "targetStep": "/api/3/workflow_steps/f1513a01-a2ff-5336-9655-e3bcff7342ab",
+              "sourceStep": "/api/3/workflow_steps/6b410fc8-9cca-58e3-9918-a38b4d26fbf1",
+              "label": "The certificate is in the vault",
+              "isExecuted": false,
+              "group": null,
+              "uuid": "bacb6708-e09e-50be-9638-a38c35a93a33"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Certificate Listed -> Mark Absent",
+              "targetStep": "/api/3/workflow_steps/896b4409-e91c-5266-a1d0-f051f0704db6",
+              "sourceStep": "/api/3/workflow_steps/6b410fc8-9cca-58e3-9918-a38b4d26fbf1",
+              "label": "Else",
+              "isExecuted": false,
+              "group": null,
+              "uuid": "1f042e05-0d5f-5ed9-8b03-e91250f3240d"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Get Certificate -> Get Certificate Policy",
+              "targetStep": "/api/3/workflow_steps/e0ad4a6d-6d5e-532e-96e9-ea063ff35a59",
+              "sourceStep": "/api/3/workflow_steps/f1513a01-a2ff-5336-9655-e3bcff7342ab",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "fec12ea3-ef8f-5594-a966-d8200e5cbfd7"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Get Certificate Policy -> Mark Present",
+              "targetStep": "/api/3/workflow_steps/b380f03b-25b4-5afa-8945-e76ec72b83ee",
+              "sourceStep": "/api/3/workflow_steps/e0ad4a6d-6d5e-532e-96e9-ea063ff35a59",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "cbb8c565-4660-5400-bd83-526923fbff46"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Mark Present -> End Inventory",
+              "targetStep": "/api/3/workflow_steps/0d98075b-ef3d-5c28-960d-a019d28c74cb",
+              "sourceStep": "/api/3/workflow_steps/b380f03b-25b4-5afa-8945-e76ec72b83ee",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "5636c673-5cca-564f-9e41-2c9a4f19fcfc"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Mark Absent -> End Inventory",
+              "targetStep": "/api/3/workflow_steps/0d98075b-ef3d-5c28-960d-a019d28c74cb",
+              "sourceStep": "/api/3/workflow_steps/896b4409-e91c-5266-a1d0-f051f0704db6",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "db9070db-16b6-5939-ae23-824434fb4856"
+            }
+          ],
+          "groups": [],
+          "priority": "/api/3/picklists/9e8d41e4-8ada-4a2c-bd02-07f62c6d0a00",
+          "playbookOrigin": null,
+          "isEditable": true,
+          "uuid": "1e2864fb-0162-5617-a9e5-e89cc26af5bf",
+          "owners": [],
+          "isPrivate": false
+        },
+        {
+          "@type": "Workflow",
+          "name": "KV Vault Presence",
+          "aliasName": null,
+          "tag": "",
+          "recordTags": [],
+          "description": "Lists the key vaults of the subscription and checks that the vault asked for is among them. When it is, reads its Resource Manager record. Outcome present or absent.\nInputs: vault_name (the vault, default kv-contoso-lab), resource_group_name (the vault's resource group, default rg-contoso-lab). Outputs: outcome, vault_count, location.",
+          "isActive": true,
+          "debug": true,
+          "singleRecordExecution": false,
+          "remoteExecutableFlag": 0,
+          "parameters": [
+            "vault_name",
+            "resource_group_name"
+          ],
+          "synchronous": false,
+          "lastModifyDate": 1795969373,
+          "collection": "/api/3/workflow_collections/6c4bd722-558a-517d-95b5-639659aa14a1",
+          "versions": [],
+          "triggerStep": "/api/3/workflow_steps/bb2a6708-13fc-50d0-b0d1-1195fdb09781",
+          "steps": [
+            {
+              "@type": "WorkflowStep",
+              "name": "Start",
+              "description": null,
+              "arguments": {
+                "inputVariables": [
+                  {
+                    "name": "vault_name",
+                    "type": "string",
+                    "label": "Vault Name"
+                  },
+                  {
+                    "name": "resource_group_name",
+                    "type": "string",
+                    "label": "Resource Group"
+                  }
+                ],
+                "title": "Check Key Vault Presence",
+                "resources": [
+                  "incidents"
+                ],
+                "route": "4bcf4817-877c-5e05-b7a8-d6945e8bb2a5",
+                "step_variables": {
+                  "input": {
+                    "params": {
+                      "vault_name": "{{vars.request.data[\"vault_name\"]}}",
+                      "resource_group_name": "{{vars.request.data[\"resource_group_name\"]}}"
+                    },
+                    "records": "{{vars.input.records}}"
+                  }
+                },
+                "triggerOnSource": true,
+                "triggerOnReplicate": false,
+                "noRecordExecution": true,
+                "singleRecordExecution": false,
+                "__triggerLimit": true,
+                "executeButtonText": "Execute",
+                "showToasterMessage": {
+                  "visible": false,
+                  "messageVisible": true
+                },
+                "displayConditions": {
+                  "incidents": {
+                    "sort": [],
+                    "limit": 30,
+                    "logic": "AND",
+                    "filters": []
+                  }
+                }
+              },
+              "status": null,
+              "top": "120",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/f414d039-bb0d-4e59-9c39-a8f1e880b18a",
+              "group": null,
+              "uuid": "bb2a6708-13fc-50d0-b0d1-1195fdb09781"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Resolve Inputs",
+              "description": null,
+              "arguments": {
+                "vault_name": "{{ vars.input.params.vault_name | default('kv-contoso-lab', true) }}",
+                "resource_group_name": "{{ vars.input.params.resource_group_name | default('rg-contoso-lab', true) }}"
+              },
+              "status": null,
+              "top": "250",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/04d0cf46-b6a8-42c4-8683-60a7eaa69e8f",
+              "group": null,
+              "uuid": "bb0af8e0-7f80-5c7e-9786-ea7762f1894c"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "List Vaults",
+              "description": null,
+              "arguments": {
+                "connector": "azure-key-vault-v2",
+                "operation": "list_key_vault",
+                "config": "71dbc9f8-b980-4ba8-bd8f-2a80b24ca467",
+                "params": {
+                  "size": 25
+                },
+                "mock_result": "{\n  \"data\": {\n    \"value\": [\n      {\n        \"id\": \"/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/rg-contoso-lab/providers/Microsoft.KeyVault/vaults/contoso-kv\",\n        \"name\": \"contoso-kv\",\n        \"type\": \"Microsoft.KeyVault/vaults\",\n        \"location\": \"eastus\"\n      }\n    ]\n  },\n  \"status\": \"success\",\n  \"message\": \"\",\n  \"operation\": \"list_key_vault\"\n}",
+                "version": "3.0.0",
+                "name": "Azure Key Vault v2",
+                "operationTitle": "List Key Vaults",
+                "step_variables": [],
+                "pickFromTenant": false
+              },
+              "status": null,
+              "top": "380",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "e2282c39-e1e6-5e9b-b03a-3663ee6c8c84"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Vault Listed",
+              "description": null,
+              "arguments": {
+                "conditions": [
+                  {
+                    "option": "The vault is in the subscription",
+                    "condition": "{{ vars.vault_name in (vars.steps.List_Vaults.data.value | map(attribute='name') | list) }}",
+                    "step_iri": "/api/3/workflow_steps/33e058da-f319-5d48-9422-78f053bd2bf0",
+                    "step_name": "Get Vault"
+                  },
+                  {
+                    "option": "Else",
+                    "default": true,
+                    "step_iri": "/api/3/workflow_steps/fa2fa01a-8d9a-55d2-8756-32191c45de83",
+                    "step_name": "Mark Absent"
+                  }
+                ]
+              },
+              "status": null,
+              "top": "510",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/12254cf5-5db7-4b1a-8cb1-3af081924b28",
+              "group": null,
+              "uuid": "ef2a8937-b4d4-54bb-a9c3-1f3e9490ab6c"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Get Vault",
+              "description": null,
+              "arguments": {
+                "connector": "azure-key-vault-v2",
+                "operation": "get_key_vault",
+                "config": "71dbc9f8-b980-4ba8-bd8f-2a80b24ca467",
+                "params": {
+                  "vault_name": "{{ vars.vault_name }}",
+                  "resource_group_name": "{{ vars.resource_group_name }}"
+                },
+                "mock_result": "{\n  \"data\": {\n    \"id\": \"/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/rg-contoso-lab/providers/Microsoft.KeyVault/vaults/contoso-kv\",\n    \"name\": \"contoso-kv\",\n    \"type\": \"Microsoft.KeyVault/vaults\",\n    \"location\": \"eastus\",\n    \"tags\": {},\n    \"properties\": {}\n  },\n  \"status\": \"success\",\n  \"message\": \"\",\n  \"operation\": \"get_key_vault\"\n}",
+                "version": "3.0.0",
+                "name": "Azure Key Vault v2",
+                "operationTitle": "Get Key Vault",
+                "step_variables": [],
+                "pickFromTenant": false
+              },
+              "status": null,
+              "top": "640",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "33e058da-f319-5d48-9422-78f053bd2bf0"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Mark Present",
+              "description": null,
+              "arguments": {
+                "outcome": "present",
+                "vault_count": "{{ vars.steps.List_Vaults.data.value | length }}",
+                "location": "{{ vars.steps.Get_Vault.data.location }}"
+              },
+              "status": null,
+              "top": "770",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/04d0cf46-b6a8-42c4-8683-60a7eaa69e8f",
+              "group": null,
+              "uuid": "bec19541-32ed-5cef-9c98-005a6ad3a387"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Mark Absent",
+              "description": null,
+              "arguments": {
+                "outcome": "absent",
+                "vault_count": "{{ vars.steps.List_Vaults.data.value | length }}",
+                "location": ""
+              },
+              "status": null,
+              "top": "640",
+              "left": "540",
+              "stepType": "/api/3/workflow_step_types/04d0cf46-b6a8-42c4-8683-60a7eaa69e8f",
+              "group": null,
+              "uuid": "fa2fa01a-8d9a-55d2-8756-32191c45de83"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "End Presence",
+              "description": null,
+              "arguments": {
+                "connector": "cyops_utilities",
+                "operation": "no_op",
+                "config": "",
+                "params": {},
+                "version": "3.7.3",
+                "name": "Utilities",
+                "operationTitle": "Utils: No Operation",
+                "step_variables": [],
+                "pickFromTenant": false
+              },
+              "status": null,
+              "top": "900",
+              "left": "540",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "04b49e3d-c6fe-5032-9999-c9b4c37a11e0"
+            }
+          ],
+          "routes": [
+            {
+              "@type": "WorkflowRoute",
+              "name": "Start -> Resolve Inputs",
+              "targetStep": "/api/3/workflow_steps/bb0af8e0-7f80-5c7e-9786-ea7762f1894c",
+              "sourceStep": "/api/3/workflow_steps/bb2a6708-13fc-50d0-b0d1-1195fdb09781",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "46ae5a16-ee0f-51e9-bfb3-c78c782cd216"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Resolve Inputs -> List Vaults",
+              "targetStep": "/api/3/workflow_steps/e2282c39-e1e6-5e9b-b03a-3663ee6c8c84",
+              "sourceStep": "/api/3/workflow_steps/bb0af8e0-7f80-5c7e-9786-ea7762f1894c",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "fe5ab9c3-7cb3-5e6a-973c-14130d18916c"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "List Vaults -> Vault Listed",
+              "targetStep": "/api/3/workflow_steps/ef2a8937-b4d4-54bb-a9c3-1f3e9490ab6c",
+              "sourceStep": "/api/3/workflow_steps/e2282c39-e1e6-5e9b-b03a-3663ee6c8c84",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "0b4e6369-e6e3-554f-b6ad-96a1c852b2ba"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Vault Listed -> Get Vault",
+              "targetStep": "/api/3/workflow_steps/33e058da-f319-5d48-9422-78f053bd2bf0",
+              "sourceStep": "/api/3/workflow_steps/ef2a8937-b4d4-54bb-a9c3-1f3e9490ab6c",
+              "label": "The vault is in the subscription",
+              "isExecuted": false,
+              "group": null,
+              "uuid": "7d574b5f-8959-59e4-bc46-7452b1fa1413"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Vault Listed -> Mark Absent",
+              "targetStep": "/api/3/workflow_steps/fa2fa01a-8d9a-55d2-8756-32191c45de83",
+              "sourceStep": "/api/3/workflow_steps/ef2a8937-b4d4-54bb-a9c3-1f3e9490ab6c",
+              "label": "Else",
+              "isExecuted": false,
+              "group": null,
+              "uuid": "2e3eed36-40da-5031-9e62-6b3d52523bbf"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Get Vault -> Mark Present",
+              "targetStep": "/api/3/workflow_steps/bec19541-32ed-5cef-9c98-005a6ad3a387",
+              "sourceStep": "/api/3/workflow_steps/33e058da-f319-5d48-9422-78f053bd2bf0",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "22f72433-0f38-50f6-a852-832c83be17b3"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Mark Present -> End Presence",
+              "targetStep": "/api/3/workflow_steps/04b49e3d-c6fe-5032-9999-c9b4c37a11e0",
+              "sourceStep": "/api/3/workflow_steps/bec19541-32ed-5cef-9c98-005a6ad3a387",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "63f01c47-09cc-51b8-9c56-6b85738928b0"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Mark Absent -> End Presence",
+              "targetStep": "/api/3/workflow_steps/04b49e3d-c6fe-5032-9999-c9b4c37a11e0",
+              "sourceStep": "/api/3/workflow_steps/fa2fa01a-8d9a-55d2-8756-32191c45de83",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "10fde178-5c95-50c1-a03e-3dc1c559501b"
+            }
+          ],
+          "groups": [],
+          "priority": "/api/3/picklists/9e8d41e4-8ada-4a2c-bd02-07f62c6d0a00",
+          "playbookOrigin": null,
+          "isEditable": true,
+          "uuid": "d52759e3-e1fc-5c71-898e-15f64441d096",
+          "owners": [],
+          "isPrivate": false
+        }
+      ]
+    }
+  ]
+}

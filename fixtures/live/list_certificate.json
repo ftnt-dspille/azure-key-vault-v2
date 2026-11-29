@@ -1,0 +1,29 @@
+{
+  "value": [
+    {
+      "id": "https://contoso-kv.vault.azure.net/certificates/example-temp-cert-cap2",
+      "x5t": "rsVnoajDFBrwrYmis2JmMsNeAO4",
+      "attributes": {
+        "enabled": true,
+        "nbf": 1795968427,
+        "exp": 1827505027,
+        "created": 1795969027,
+        "updated": 1795969027
+      },
+      "subject": ""
+    },
+    {
+      "id": "https://contoso-kv.vault.azure.net/certificates/example-tls-cert",
+      "x5t": "FJTVGweENAXQCAQCKIj-0com524",
+      "attributes": {
+        "enabled": true,
+        "nbf": 1795967052,
+        "exp": 1827503652,
+        "created": 1795967652,
+        "updated": 1795967652
+      },
+      "subject": ""
+    }
+  ],
+  "nextLink": null
+}

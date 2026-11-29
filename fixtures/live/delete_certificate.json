@@ -1,0 +1,67 @@
+{
+  "recoveryId": "https://contoso-kv.vault.azure.net/deletedcertificates/example-temp-cert-cap2",
+  "deletedDate": 1795969056,
+  "scheduledPurgeDate": 1796573856,
+  "id": "https://contoso-kv.vault.azure.net/certificates/example-temp-cert-cap2/00000000000000000000000000000007",
+  "kid": "https://contoso-kv.vault.azure.net/keys/example-temp-cert-cap2/00000000000000000000000000000007",
+  "sid": "https://contoso-kv.vault.azure.net/secrets/example-temp-cert-cap2/00000000000000000000000000000007",
+  "x5t": "rsVnoajDFBrwrYmis2JmMsNeAO4",
+  "cer": "MIIDPDCCAiSgAwIBAgIQUr4hxq3RQqCMt3dBBVtFVDANBgkqhkiG9w0BAQsFADAbMRkwFwYDVQQDExB0ZW1wLmV4YW1wbGUuY29tMB4XDTI2MTEyOTE2MDcwN1oXDTI3MTEyOTE2MTcwN1owGzEZMBcGA1UEAxMQdGVtcC5leGFtcGxlLmNvbTCCASIwDQYJKoZIhvcNAQEBBQADggEPADCCAQoCggEBAJiKgPQbWDiR/MjEZNFwDV2aBqe2f+0pE7G1KUy7FknmDVmRoBXr28TORClA1snrllUZrUtVBewKsVgWRyXlei7bkMxe0S4o5H8ROwTnD7JH5QxGlHq5uNU06TLMoeNuuZP3lO5mIQDDOqVfzgUjtLWfPa9MZ8VOiFCNQ4lW1IbEadcTxviiuo9PGTsOSjvwkrD/blzJmaNNyuZx6CJb9ajwUwYms9ODMiawk8hAGu62mUHxQjPfdQjRQCmfMdzXzjcLjC/GqgTPkaxWuA4whtc/5xmEt7yNzxp8xXAfXKBWQd1NtzEMgSRn0EF9G3pN2ApgPAKAGfPAUhchQegutgECAwEAAaN8MHowDgYDVR0PAQH/BAQDAgWgMAkGA1UdEwQCMAAwHQYDVR0lBBYwFAYIKwYBBQUHAwEGCCsGAQUFBwMCMB8GA1UdIwQYMBaAFMokQpxL7R1LTCSp7oE6lBIEPEAWMB0GA1UdDgQWBBTKJEKcS+0dS0wkqe6BOpQSBDxAFjANBgkqhkiG9w0BAQsFAAOCAQEAk8FR0Hi9cDifvAZ3BNexO5u8H/GrLRd3EoF6NQSDheKroKV/Nz9HSz6dxgW3V8i/CNvKRWNLoZRwCvNiuJ4ezdgDQ+2o1DHEAWXpRDN5MWIg79jcoJZJZXgHCXjCIGkwFknLXs6sCttq4qvmq42qB7A2VAcs+mJNTZTEN90cdKeEjjSP7d0+MPzcGjEJj35AkEJhAixgv59xxq4nlSLiWuTvgHgVNnih8/Y0IWi5hZFuvNsiayTcmriJJ8d40U+yn0Uc89NkUyDHJB+90uSiUvXgy/x7OFOSV7WwVE2Eh5KtYazoDyf4q4FQ3hfCxMqmHhp8ASBT/qjwhOgDCwudtw==",
+  "attributes": {
+    "enabled": true,
+    "nbf": 1795968427,
+    "exp": 1827505027,
+    "created": 1795969027,
+    "updated": 1795969027,
+    "recoveryLevel": "CustomizedRecoverable+Purgeable",
+    "recoverableDays": 7
+  },
+  "policy": {
+    "id": "https://contoso-kv.vault.azure.net/certificates/example-temp-cert-cap2/policy",
+    "key_props": {
+      "exportable": true,
+      "kty": "RSA",
+      "key_size": 2048,
+      "reuse_key": false
+    },
+    "secret_props": {
+      "contentType": "application/x-pkcs12"
+    },
+    "x509_props": {
+      "subject": "CN=temp.example.com",
+      "ekus": [
+        "1.3.6.1.5.5.7.3.1",
+        "1.3.6.1.5.5.7.3.2"
+      ],
+      "key_usage": [
+        "digitalSignature",
+        "keyEncipherment"
+      ],
+      "validity_months": 12,
+      "basic_constraints": {
+        "ca": false
+      }
+    },
+    "lifetime_actions": [
+      {
+        "trigger": {
+          "lifetime_percentage": 80
+        },
+        "action": {
+          "action_type": "AutoRenew"
+        }
+      }
+    ],
+    "issuer": {
+      "name": "Self"
+    },
+    "attributes": {
+      "enabled": true,
+      "created": 1795969024,
+      "updated": 1795969024
+    }
+  },
+  "pending": {
+    "id": "https://contoso-kv.vault.azure.net/certificates/example-temp-cert-cap2/pending"
+  }
+}

@@ -1,0 +1,406 @@
+# Use-case playbooks for the azure-key-vault-v2 connector (v3.0.0).
+#
+#   1. KV Rotate Leaked Secret   get the current version, store a new one, verify it, disable the old version.
+#                                A secret that does not exist yet is created instead (outcome created).
+#   2. KV Certificate Inventory  list the vault's certificates; reads the policy of the one asked for.
+#   3. KV Vault Presence         list the subscription's key vaults; reads the vault asked for when it exists.
+#
+# Every connector step carries a mock_result shaped like the live captures in fixtures/live/, wrapped in the
+# production {data, status, message, operation} envelope, so `fsrpb run-playbook <name> --mock` and the offline
+# simulator run end to end without a vault. Live runs ignore mock_result and call the vault.
+#
+# Live runs need the connector configured with an app registration that holds the Key Vault Secrets Officer role
+# on the vault (Certificates Officer for the certificate playbook) and Key Vault Contributor or Reader on the
+# resource group for the vault-presence playbook.
+
+collection: Sample - Azure Key Vault v2 - 3.0.0
+description: >-
+  Use-case playbooks for the "Azure Key Vault v2" connector: rotating a leaked secret, listing the
+  certificates of a vault, and checking that a vault is present in the subscription. Clone these into your own
+  collection before editing; the sample collection is replaced on connector upgrade.
+visible: true
+tags:
+  - azure-key-vault-v2
+  - Microsoft
+  - key-vault
+
+playbooks:
+
+  - name: KV Rotate Leaked Secret
+    description: >-
+      Rotates a secret that may have leaked. Reads the current version, stores the new value as a new version,
+      reads the new version back and checks that it holds the new value, then disables the previous version so
+      the leaked value can no longer be read. A secret that does not exist yet is created with the new value and
+      the outcome is created.
+
+      Inputs: secret_name (the secret, default example-rotate-target), new_value (the replacement value, required).
+      Outputs: outcome (rotated, created or verify_failed), new_version, previous_version.
+    is_active: true
+    debug: true
+    parameters: [secret_name, new_value]
+    steps:
+
+      - name: Start
+        type: start
+        module: incidents
+        requires_record: false
+        button_label: Rotate Leaked Secret
+        inputVariables:
+          - {name: secret_name, type: string, label: Secret Name}
+          - {name: new_value, type: string, label: New Value}
+        next: Resolve Inputs
+
+      - name: Resolve Inputs
+        type: set_variable
+        next: Read Current Version
+        vars:
+          secret_name: "{{ vars.input.params.secret_name | default('example-rotate-target', true) }}"
+          new_value: "{{ vars.input.params.new_value | default('', true) }}"
+
+      - name: Read Current Version
+        type: connector
+        next: Secret Exists
+        ignore_errors: true
+        connector: azure-key-vault-v2
+        operation: get_secret
+        config: ''
+        params:
+          secret_name: "{{ vars.secret_name }}"
+        mock_result:
+          data:
+            value: REPLACE-ME-placeholder
+            id: https://contoso-kv.vault.azure.net/secrets/example-rotate-target/00000000000000000000000000000001
+            attributes: {enabled: true}
+            tags: {}
+          status: success
+          message: ''
+          operation: get_secret
+
+      - name: Secret Exists
+        type: decision
+        conditions:
+          - display: The secret has a current version
+            when: "{{ (vars.steps.Read_Current_Version.data.id | default('', true)) != '' }}"
+            next: Store New Version
+        default: Create Secret
+
+      - name: Create Secret
+        type: connector
+        next: Mark Created
+        connector: azure-key-vault-v2
+        operation: set_secret
+        config: ''
+        params:
+          secret_name: "{{ vars.secret_name }}"
+          secret_value: "{{ vars.new_value }}"
+        mock_result:
+          data:
+            value: REPLACE-ME-new
+            id: https://contoso-kv.vault.azure.net/secrets/example-rotate-target/00000000000000000000000000000002
+            attributes: {enabled: true}
+            tags: {}
+          status: success
+          message: ''
+          operation: set_secret
+
+      - name: Mark Created
+        type: set_variable
+        next: End Rotation
+        vars:
+          outcome: created
+          new_version: "{{ vars.steps.Create_Secret.data.id | default('', true) | replace('/', ' ') | trim | split(' ') | last }}"
+          previous_version: ''
+
+      - name: Store New Version
+        type: connector
+        next: Read New Version
+        connector: azure-key-vault-v2
+        operation: set_secret
+        config: ''
+        params:
+          secret_name: "{{ vars.secret_name }}"
+          secret_value: "{{ vars.new_value }}"
+        mock_result:
+          data:
+            value: REPLACE-ME-new
+            id: https://contoso-kv.vault.azure.net/secrets/example-rotate-target/00000000000000000000000000000002
+            attributes: {enabled: true}
+            tags: {}
+          status: success
+          message: ''
+          operation: set_secret
+
+      - name: Read New Version
+        type: connector
+        next: New Version Matches
+        connector: azure-key-vault-v2
+        operation: get_secret
+        config: ''
+        params:
+          secret_name: "{{ vars.secret_name }}"
+        mock_result:
+          data:
+            value: REPLACE-ME-new
+            id: https://contoso-kv.vault.azure.net/secrets/example-rotate-target/00000000000000000000000000000002
+            attributes: {enabled: true}
+            tags: {}
+          status: success
+          message: ''
+          operation: get_secret
+
+      - name: New Version Matches
+        type: decision
+        conditions:
+          - display: The current version holds the new value
+            when: "{{ vars.steps.Read_New_Version.data.value == vars.new_value }}"
+            next: Disable Previous Version
+        default: Mark Verify Failed
+
+      - name: Disable Previous Version
+        type: connector
+        next: Mark Rotated
+        connector: azure-key-vault-v2
+        operation: update_secret_version
+        config: ''
+        params:
+          secret_name: "{{ vars.secret_name }}"
+          secret_version: "{{ vars.steps.Read_Current_Version.data.id | replace('/', ' ') | trim | split(' ') | last }}"
+          enabled: false
+        mock_result:
+          data:
+            id: https://contoso-kv.vault.azure.net/secrets/example-rotate-target/00000000000000000000000000000001
+            attributes: {enabled: false}
+            tags: {}
+          status: success
+          message: ''
+          operation: update_secret_version
+
+      - name: Mark Rotated
+        type: set_variable
+        next: End Rotation
+        vars:
+          outcome: rotated
+          new_version: "{{ vars.steps.Store_New_Version.data.id | replace('/', ' ') | trim | split(' ') | last }}"
+          previous_version: "{{ vars.steps.Read_Current_Version.data.id | replace('/', ' ') | trim | split(' ') | last }}"
+
+      - name: Mark Verify Failed
+        type: set_variable
+        next: End Rotation
+        vars:
+          outcome: verify_failed
+          new_version: "{{ vars.steps.Store_New_Version.data.id | replace('/', ' ') | trim | split(' ') | last }}"
+          previous_version: "{{ vars.steps.Read_Current_Version.data.id | default('', true) | replace('/', ' ') | trim | split(' ') | last }}"
+
+      - name: End Rotation
+        type: end
+
+  - name: KV Certificate Inventory
+    description: >-
+      Lists the certificates of the vault and, when the certificate asked for is present, reads it and its issuance
+      policy. Outcome present or absent.
+
+      Inputs: certificate_name (default example-tls-cert).
+      Outputs: outcome, certificate_count, policy_issuer.
+    is_active: true
+    debug: true
+    parameters: [certificate_name]
+    steps:
+
+      - name: Start
+        type: start
+        module: incidents
+        requires_record: false
+        button_label: Run Certificate Inventory
+        inputVariables:
+          - {name: certificate_name, type: string, label: Certificate Name}
+        next: Resolve Inputs
+
+      - name: Resolve Inputs
+        type: set_variable
+        next: List Certificates
+        vars:
+          certificate_name: "{{ vars.input.params.certificate_name | default('example-tls-cert', true) }}"
+
+      - name: List Certificates
+        type: connector
+        next: Certificate Listed
+        connector: azure-key-vault-v2
+        operation: list_certificate
+        config: ''
+        params:
+          include_pending: false
+          size: 25
+        mock_result:
+          data:
+            value:
+              - id: https://contoso-kv.vault.azure.net/certificates/example-tls-cert
+                attributes: {enabled: true}
+                tags: {}
+                x5t: REPLACE
+          status: success
+          message: ''
+          operation: list_certificate
+
+      - name: Certificate Listed
+        type: decision
+        conditions:
+          - display: The certificate is in the vault
+            when: "{{ vars.certificate_name in (vars.steps.List_Certificates.data.value | map(attribute='id') | map('split', '/') | map('last') | list) }}"
+            next: Get Certificate
+        default: Mark Absent
+
+      - name: Get Certificate
+        type: connector
+        next: Get Certificate Policy
+        connector: azure-key-vault-v2
+        operation: get_certificate
+        config: ''
+        params:
+          certificate_name: "{{ vars.certificate_name }}"
+        mock_result:
+          data:
+            id: https://contoso-kv.vault.azure.net/certificates/example-tls-cert/00000000000000000000000000000001
+            kid: https://contoso-kv.vault.azure.net/keys/example-tls-cert/00000000000000000000000000000001
+            cer: REPLACE
+            attributes: {enabled: true}
+            tags: {}
+          status: success
+          message: ''
+          operation: get_certificate
+
+      - name: Get Certificate Policy
+        type: connector
+        next: Mark Present
+        connector: azure-key-vault-v2
+        operation: get_certificate_policy
+        config: ''
+        params:
+          certificate_name: "{{ vars.certificate_name }}"
+        mock_result:
+          data:
+            id: https://contoso-kv.vault.azure.net/certificates/example-tls-cert/policy
+            issuer: {name: Self}
+            keyProps: {}
+            secretProps: {}
+            x509Props: {}
+            lifetimeActions: []
+            attributes: {enabled: true}
+          status: success
+          message: ''
+          operation: get_certificate_policy
+
+      - name: Mark Present
+        type: set_variable
+        next: End Inventory
+        vars:
+          outcome: present
+          certificate_count: "{{ vars.steps.List_Certificates.data.value | length }}"
+          policy_issuer: "{{ vars.steps.Get_Certificate_Policy.data.issuer.name }}"
+
+      - name: Mark Absent
+        type: set_variable
+        next: End Inventory
+        vars:
+          outcome: absent
+          certificate_count: "{{ vars.steps.List_Certificates.data.value | length }}"
+          policy_issuer: ''
+
+      - name: End Inventory
+        type: end
+
+  - name: KV Vault Presence
+    description: >-
+      Lists the key vaults of the subscription and checks that the vault asked for is among them. When it is, reads
+      its Resource Manager record. Outcome present or absent.
+
+      Inputs: vault_name (the vault, default kv-contoso-lab), resource_group_name (the vault's resource group,
+      default rg-contoso-lab).
+      Outputs: outcome, vault_count, location.
+    is_active: true
+    debug: true
+    parameters: [vault_name, resource_group_name]
+    steps:
+
+      - name: Start
+        type: start
+        module: incidents
+        requires_record: false
+        button_label: Check Key Vault Presence
+        inputVariables:
+          - {name: vault_name, type: string, label: Vault Name}
+          - {name: resource_group_name, type: string, label: Resource Group}
+        next: Resolve Inputs
+
+      - name: Resolve Inputs
+        type: set_variable
+        next: List Vaults
+        vars:
+          vault_name: "{{ vars.input.params.vault_name | default('kv-contoso-lab', true) }}"
+          resource_group_name: "{{ vars.input.params.resource_group_name | default('rg-contoso-lab', true) }}"
+
+      - name: List Vaults
+        type: connector
+        next: Vault Listed
+        connector: azure-key-vault-v2
+        operation: list_key_vault
+        config: ''
+        params:
+          size: 25
+        mock_result:
+          data:
+            value:
+              - id: /subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/rg-contoso-lab/providers/Microsoft.KeyVault/vaults/contoso-kv
+                name: contoso-kv
+                type: Microsoft.KeyVault/vaults
+                location: eastus
+          status: success
+          message: ''
+          operation: list_key_vault
+
+      - name: Vault Listed
+        type: decision
+        conditions:
+          - display: The vault is in the subscription
+            when: "{{ vars.vault_name in (vars.steps.List_Vaults.data.value | map(attribute='name') | list) }}"
+            next: Get Vault
+        default: Mark Absent
+
+      - name: Get Vault
+        type: connector
+        next: Mark Present
+        connector: azure-key-vault-v2
+        operation: get_key_vault
+        config: ''
+        params:
+          vault_name: "{{ vars.vault_name }}"
+          resource_group_name: "{{ vars.resource_group_name }}"
+        mock_result:
+          data:
+            id: /subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/rg-contoso-lab/providers/Microsoft.KeyVault/vaults/contoso-kv
+            name: contoso-kv
+            type: Microsoft.KeyVault/vaults
+            location: eastus
+            tags: {}
+            properties: {}
+          status: success
+          message: ''
+          operation: get_key_vault
+
+      - name: Mark Present
+        type: set_variable
+        next: End Presence
+        vars:
+          outcome: present
+          vault_count: "{{ vars.steps.List_Vaults.data.value | length }}"
+          location: "{{ vars.steps.Get_Vault.data.location }}"
+
+      - name: Mark Absent
+        type: set_variable
+        next: End Presence
+        vars:
+          outcome: absent
+          vault_count: "{{ vars.steps.List_Vaults.data.value | length }}"
+          location: ''
+
+      - name: End Presence
+        type: end

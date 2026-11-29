@@ -1,0 +1,6 @@
+{
+  "status": "400",
+  "op": "update_vault_access_policy",
+  "source": "live",
+  "error": "PUT /subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/rg-contoso-lab/providers/Microsoft.KeyVault/vaults/contoso-kv/accessPolicies/add returned HTTP 400 BadRequest: Invalid value found at accessPolicies[0].TenantId: 00000000-0000-0000-0000-000000000044  Connector :: azure-key-vault-v2V3.0.0"
+}

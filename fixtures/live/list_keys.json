@@ -1,0 +1,31 @@
+{
+  "value": [
+    {
+      "kid": "https://contoso-kv.vault.azure.net/keys/example-rsa-key",
+      "attributes": {
+        "enabled": true,
+        "key_size": 2048,
+        "created": 1795967646,
+        "updated": 1795967646,
+        "recoveryLevel": "CustomizedRecoverable+Purgeable",
+        "recoverableDays": 7,
+        "exportable": false
+      }
+    },
+    {
+      "kid": "https://contoso-kv.vault.azure.net/keys/example-tls-cert",
+      "attributes": {
+        "enabled": true,
+        "key_size": 2048,
+        "nbf": 1795967052,
+        "exp": 1827503652,
+        "created": 1795967652,
+        "updated": 1795967652,
+        "recoveryLevel": "CustomizedRecoverable+Purgeable",
+        "recoverableDays": 7
+      },
+      "managed": true
+    }
+  ],
+  "nextLink": null
+}

@@ -1,0 +1,25 @@
+{
+  "key": {
+    "kid": "https://contoso-kv.vault.azure.net/keys/example-rsa-key/00000000000000000000000000000002",
+    "kty": "RSA",
+    "key_ops": [
+      "encrypt",
+      "decrypt",
+      "sign",
+      "verify",
+      "wrapKey",
+      "unwrapKey"
+    ],
+    "n": "zA_RjlbIFWLcAK_zmctZP6jN4daCLCEfqg98kOO315sLMTGGU2vUuUHkNB11WBv17-GUt-OlOqx1e0T_lvyCdu8O5iNOlesoB7y6g_3Vdl-clsKSzHO46HomoadwCsrxaUa5vey1J3XVJ0Wxm5ffOCMeItH11Ugco6oCYZhzP4BjZKZuiIhMOj7KjXTYq-cMJLQz_Zech_bFr2s5GoLLS0UayxcK3l18-2OlEy-9RsDPOJbDdRDWVrkWVezNJBMyqSBXHvgS2rQ3fizpepolNG38pxkq5_x9nACmK8TkCtUYd6QhTb5w3UIGuAIBjnmy-Ue0uhsgCWPAxH1HKy2r0Q",
+    "e": "AQAB"
+  },
+  "attributes": {
+    "enabled": true,
+    "key_size": 2048,
+    "created": 1795967646,
+    "updated": 1795967646,
+    "recoveryLevel": "CustomizedRecoverable+Purgeable",
+    "recoverableDays": 7,
+    "exportable": false
+  }
+}

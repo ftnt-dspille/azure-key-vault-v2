@@ -1,0 +1,6 @@
+{
+  "status": "404",
+  "op": "get_secret",
+  "source": "live",
+  "error": "GET /secrets/example-no-such-secret returned HTTP 404 SecretNotFound: A secret with (name/id) example-no-such-secret was not found in this key vault. If you recently deleted this secret you may be able to recover it using the correct recovery command. For help resolving this issue, please see https://go.microsoft.com/fwlink/?linkid=2125182  Connector :: azure-key-vault-v2V3.0.0"
+}

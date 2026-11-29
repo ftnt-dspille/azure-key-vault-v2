@@ -1,0 +1,18 @@
+{
+  "value": [
+    {
+      "id": "https://contoso-kv.vault.azure.net/secrets/example-api-token",
+      "attributes": {
+        "enabled": true,
+        "created": 1795967640,
+        "updated": 1795967640,
+        "recoveryLevel": "CustomizedRecoverable+Purgeable",
+        "recoverableDays": 7
+      },
+      "tags": {
+        "file-encoding": "utf-8"
+      }
+    }
+  ],
+  "nextLink": "https://contoso-kv.vault.azure.net:443/secrets?api-version=7.4&$skiptoken=eyJOZXh0TWFya2VyIjoiMiE5NiFNREF3TURJMklYTmxZM0psZEM5RldFRk5VRXhGTFVSQ0xWQkJVMU5YVDFKRUlUQXdNREF5T0NFNU9UazVMVEV5TFRNeFZESXpPalU1T2pVNUxqazVPVGs1T1RsYUlRLS0iLCJUYXJnZXRMb2NhdGlvbiI6MH0&maxresults=1"
+}

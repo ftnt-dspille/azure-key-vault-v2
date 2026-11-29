@@ -1,0 +1,28 @@
+{
+  "recoveryId": "https://contoso-kv.vault.azure.net/deletedkeys/example-temp-key-cap2",
+  "deletedDate": 1795969055,
+  "scheduledPurgeDate": 1796573855,
+  "key": {
+    "kid": "https://contoso-kv.vault.azure.net/keys/example-temp-key-cap2/00000000000000000000000000000006",
+    "kty": "RSA",
+    "key_ops": [
+      "encrypt",
+      "decrypt",
+      "sign",
+      "verify",
+      "wrapKey",
+      "unwrapKey"
+    ],
+    "n": "yMDY6m_ujsV6fdVIDdEAodZZ4h_O-VqlHPN7rgYVqoBkNZJCAqekv5lwwBwM1pfoqtdRiW6obBJR8ok3ZAuri-94BfvZyyvhDNzi-VRzEO9DGpX7idi2_sZjLD4D9-QU4DItUxkw3X3ueTuQRkd43_O3qMyOVGuV_UfYT7GkCVhUYqiXWWo3bD3UEEgmwH2MObFHxrBzv8RJcfGK6R-84P65uEt0HQ07ypbR6r7btUGVZeNFstKyhhZLDY_qMHq1-S8dIFXlcs2tOqjmAy2di4THTnRlB6Ka_39wc-AGQGzvs4z5UiQ2PpeXNNGKITEMslWW6BYaFBkd66ZrF1pWGQ",
+    "e": "AQAB"
+  },
+  "attributes": {
+    "enabled": true,
+    "key_size": 2048,
+    "created": 1795969023,
+    "updated": 1795969023,
+    "recoveryLevel": "CustomizedRecoverable+Purgeable",
+    "recoverableDays": 7,
+    "exportable": false
+  }
+}

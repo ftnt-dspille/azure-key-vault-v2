@@ -1,0 +1,5 @@
+{
+  "status": "429",
+  "source": "synthetic",
+  "error": "POST /secrets returned HTTP 429 TooManyRequests: Request was throttled. Retry after 30 seconds"
+}

@@ -1,0 +1,6 @@
+{
+  "status": "403",
+  "op": "get_secret",
+  "source": "live",
+  "error": "GET /secrets/example-probe returned HTTP 403 Forbidden: Caller is not authorized to perform action on resource.\r\nIf role assignments, deny assignments or role definitions were changed recently, please observe propagation time.\r\nCaller: appid=00000000-0000-0000-0000-000000000003;oid=00000000-0000-0000-0000-000000000045;iss=https://sts.windows.net/00000000-0000-0000-0000-000000000002/\r\nAction: 'Microsoft.KeyVault/vaults/secrets/getSecret/action'\r\nResource: '/subscriptions/00000000-0000-0000-0000-000000000001/resourcegroups/rg-contoso-lab/providers/microsoft.keyvault/vaults/contoso-kv"
+}
