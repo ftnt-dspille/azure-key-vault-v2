@@ -1,0 +1,53 @@
+# Live test for azure-key-vault-v2, run by `python -m pyfsr.connector_live`
+# (wrapped by `make live INSTANCE=<alias>`). The vault name and resource group come
+# from scratch/seed.json, written by `make seed` from the box's own configuration.
+# Nothing here is a real vault or subscription name.
+connector: azure-key-vault-v2
+config: "Azure Key Vault v2 Lab"
+ops:
+  - op: list_key_vault
+    params: {size: 5}
+    note: "subscription vault list"
+  - op: get_key_vault
+    params: {vault_name: "${seed:akv_vault}", resource_group_name: "${seed:akv_resource_group}"}
+    note: "vault properties"
+  - op: list_keys
+    params: {vault_name: "${seed:akv_vault}"}
+  - op: get_key
+    params: {key_name: "example-rsa-key"}
+    note: "seeded by tools/seed_kv.py"
+  - op: list_secret
+    params: {}
+  - op: get_secret
+    params: {secret_name: "example-db-password"}
+    note: "seeded by tools/seed_kv.py"
+  - op: get_secret
+    id: get_secret_missing
+    params: {secret_name: "example-no-such-secret"}
+    expect: error
+    note: "404 read is an expected refusal"
+  - op: list_certificate
+    params: {include_pending: false}
+  - op: get_certificate
+    params: {certificate_name: "example-tls-cert"}
+    note: "seeded by tools/seed_kv.py"
+  - op: get_certificate_policy
+    params: {certificate_name: "example-tls-cert"}
+  - op: get_versions
+    params: {object_type: secrets, name: "example-db-password"}
+  - op: get_credentials
+    params: {}
+  - op: get_credentials_details
+    params: {secret_id: "example-db-password"}
+  - op: get_credential
+    params: {secret_id: "example-db-password"}
+  - op: execute_api_request
+    params: {plane: vault, endpoint: /secrets, method: GET}
+    note: "raw data-plane read"
+not_live_testable:
+  - item: "set, update and delete of secrets, keys and certificates"
+    reason: "mutations need temporary objects and chained values (a version id from set_secret); the harness has no value chaining yet, so tools/capture_kv.py phases B covers them"
+  - item: "401 under a configuration with a wrong client secret"
+    reason: "needs a second configuration (Azure Key Vault v2 Bad Secret); tools/capture_kv.py phase C covers it"
+  - item: "update_vault_access_policy and delete_key_vault"
+    reason: "RBAC vault refuses the access-policy write (400) and the scratch vault is destructive; covered by capture phases A and D"

@@ -97,6 +97,14 @@ az keyvault create -g <resource-group> -n <scratch-vault-name> -l eastus --enabl
 **Cost.** Key vaults and the RBAC roles cost next to nothing. Soft-deleted vaults and secrets stay recoverable for
 the retention period (7 days on the test vaults).
 
+### Make targets
+
+- `make test`: offline suite with the coverage gate (`COV_MIN`, default 80). No Azure call.
+- `make seed INSTANCE=<alias>`: reads the one lab vault and its resource group through the box's configuration
+  and writes them to `scratch/seed.json` (gitignored). `tools/seed_kv.py` still seeds placeholder objects, with `az`.
+- `make live INSTANCE=<alias>`: runs every operation in `live.yaml` on the box and writes `docs/live-record.json`.
+  Mutations and the wrong-secret 401 run through `tools/capture_kv.py`; `live.yaml` lists them under not live-testable.
+
 ## Capturing fixtures
 
 `tools/capture_kv.py` runs the success sweep, the lifecycle of temporary objects, and every operation under a

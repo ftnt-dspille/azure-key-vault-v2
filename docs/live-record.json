@@ -1,0 +1,128 @@
+{
+  "connector": "azure-key-vault-v2",
+  "version": "3.0.0",
+  "ops_total": 15,
+  "ops": [
+    {
+      "op": "list_key_vault",
+      "version": "3.0.0",
+      "status": "ok",
+      "note": "subscription vault list",
+      "ref": "op:1"
+    },
+    {
+      "op": "get_key_vault",
+      "version": "3.0.0",
+      "status": "ok",
+      "note": "vault properties",
+      "ref": "op:2"
+    },
+    {
+      "op": "list_keys",
+      "version": "3.0.0",
+      "status": "ok",
+      "note": null,
+      "ref": "op:3"
+    },
+    {
+      "op": "get_key",
+      "version": "3.0.0",
+      "status": "ok",
+      "note": "seeded by tools/seed_kv.py",
+      "ref": "op:4"
+    },
+    {
+      "op": "list_secret",
+      "version": "3.0.0",
+      "status": "ok",
+      "note": null,
+      "ref": "op:5"
+    },
+    {
+      "op": "get_secret",
+      "version": "3.0.0",
+      "status": "ok",
+      "note": "seeded by tools/seed_kv.py",
+      "ref": "op:6"
+    },
+    {
+      "op": "get_secret",
+      "version": "3.0.0",
+      "status": "expected-error",
+      "note": "404 read is an expected refusal",
+      "ref": "op:7",
+      "id": "get_secret_missing"
+    },
+    {
+      "op": "list_certificate",
+      "version": "3.0.0",
+      "status": "ok",
+      "note": null,
+      "ref": "op:8"
+    },
+    {
+      "op": "get_certificate",
+      "version": "3.0.0",
+      "status": "ok",
+      "note": "seeded by tools/seed_kv.py",
+      "ref": "op:9"
+    },
+    {
+      "op": "get_certificate_policy",
+      "version": "3.0.0",
+      "status": "ok",
+      "note": null,
+      "ref": "op:10"
+    },
+    {
+      "op": "get_versions",
+      "version": "3.0.0",
+      "status": "ok",
+      "note": null,
+      "ref": "op:11"
+    },
+    {
+      "op": "get_credentials",
+      "version": "3.0.0",
+      "status": "ok",
+      "note": null,
+      "ref": "op:12"
+    },
+    {
+      "op": "get_credentials_details",
+      "version": "3.0.0",
+      "status": "ok",
+      "note": null,
+      "ref": "op:13"
+    },
+    {
+      "op": "get_credential",
+      "version": "3.0.0",
+      "status": "ok",
+      "note": null,
+      "ref": "op:14"
+    },
+    {
+      "op": "execute_api_request",
+      "version": "3.0.0",
+      "status": "ok",
+      "note": "raw data-plane read",
+      "ref": "op:15"
+    }
+  ],
+  "branches": [],
+  "not_live_testable": [
+    {
+      "item": "set, update and delete of secrets, keys and certificates",
+      "reason": "mutations need temporary objects and chained values (a version id from set_secret); the harness has no value chaining yet, so tools/capture_kv.py phases B covers them"
+    },
+    {
+      "item": "401 under a configuration with a wrong client secret",
+      "reason": "needs a second configuration (Azure Key Vault v2 Bad Secret); tools/capture_kv.py phase C covers it"
+    },
+    {
+      "item": "update_vault_access_policy and delete_key_vault",
+      "reason": "RBAC vault refuses the access-policy write (400) and the scratch vault is destructive; covered by capture phases A and D"
+    }
+  ]
+}
