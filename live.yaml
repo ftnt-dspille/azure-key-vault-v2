@@ -128,7 +128,7 @@ ops:
     expect: error
     expect_error: {status: 400, code: AuthorizationFailed, contains: "deletedVaults/purge/action"}
     transport_retries: 0
-    note: "typed refusal: the lab principal lacks Microsoft.KeyVault/locations/deletedVaults/purge/action, so the scratch vault stays soft-deleted (a lab leftover)"
+    note: "typed refusal: Key Vault Contributor lacks Microsoft.KeyVault/locations/deletedVaults/purge/action, so the scratch vault stays soft-deleted (a lab leftover)"
 teardown:
   - op: delete_key_vault
     id: teardown_scratch_vault
