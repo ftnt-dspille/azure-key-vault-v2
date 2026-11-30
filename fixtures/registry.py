@@ -7,6 +7,9 @@ from __future__ import annotations
 
 #: operation -> why its success mock is synthetic
 SYNTHETIC_OPS: dict[str, str] = {
+    "purge_deleted_key_vault": (
+        "The purge returns no body; the connector reports the HTTP status and a result text, which the success mock "
+        "stands for. The live run purges the scratch vault the run deleted."),
     "create_key_vault": (
         "Creating a vault is a write on the lab resource group; the success mock is the vault resource the "
         "live get_key_vault capture describes, with the RBAC flag the connector sends. The live run creates the "
@@ -25,6 +28,9 @@ SYNTHETIC_OPS: dict[str, str] = {
 
 #: operation -> why its error mock is synthetic (absent entries were captured live)
 SYNTHETIC_ERRORS: dict[str, str] = {
+    "purge_deleted_key_vault": (
+        "A purge is refused without the purge permission on the vault location; the lab principal is granted it or "
+        "the live run records the refusal. This error mock is documented from the ARM permission model."),
     "create_key_vault": (
         "The name-taken refusal (409) of a soft-deleted vault is not reproduced on purpose: the live run uses a "
         "fresh per-run name, so the conflict cannot be provoked without leaving a vault behind."),

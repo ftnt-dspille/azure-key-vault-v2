@@ -1,0 +1,5 @@
+{
+  "op": "purge_deleted_key_vault",
+  "source": "synthetic",
+  "error": "Azure returned HTTP 403 AuthorizationFailed: The client does not have authorization to perform action Microsoft.KeyVault/locations/deletedVaults/purge/action. Connector :: azure-key-vault-v2V3.0.2"
+}

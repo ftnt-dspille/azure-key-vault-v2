@@ -1,7 +1,7 @@
 {
   "name": "azure-key-vault-v2",
   "label": "Azure Key Vault v2",
-  "version": "3.0.1",
+  "version": "3.0.2",
   "publisher": "Fortinet",
   "description": "Azure Key Vault connector. Lists, reads, writes, rotates and deletes secrets, keys and certificates in a key vault through the Key Vault data plane, manages the vault resources and access policies through Azure Resource Manager, and serves as the FortiSOAR password vault. Authenticates with a Microsoft Entra ID app registration (client credentials). Includes an execute API request operation that calls any Key Vault or Resource Manager endpoint with the connector's own credentials.",
   "cs_approved": false,
@@ -1097,6 +1097,37 @@
           "description": "2048, 3072 or 4096. Default 2048.",
           "tooltip": "2048, 3072 or 4096. Default 2048.",
           "required": false,
+          "editable": true,
+          "visible": true
+        }
+      ]
+    },
+    {
+      "operation": "purge_deleted_key_vault",
+      "title": "Purge Deleted Key Vault",
+      "description": "Purges a soft-deleted key vault so its name can be used again. Irreversible.",
+      "category": "investigation",
+      "annotation": "purge_deleted_key_vault",
+      "output_schema": {},
+      "enabled": true,
+      "parameters": [
+        {
+          "title": "Vault Name",
+          "name": "vault_name",
+          "type": "text",
+          "description": "Name of the soft-deleted key vault.",
+          "tooltip": "Name of the soft-deleted key vault.",
+          "required": true,
+          "editable": true,
+          "visible": true
+        },
+        {
+          "title": "Location",
+          "name": "location",
+          "type": "text",
+          "description": "Azure region the vault was in, for example eastus.",
+          "tooltip": "Azure region the vault was in, for example eastus.",
+          "required": true,
           "editable": true,
           "visible": true
         }

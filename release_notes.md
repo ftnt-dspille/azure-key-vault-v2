@@ -1,3 +1,8 @@
+## 3.0.2
+
+- New operation `purge_deleted_key_vault` (irreversible): purges a soft-deleted vault so its name is free again. The live
+  test purges only the scratch vault it created and deleted in the same run.
+
 ## 3.0.1
 
 - New operations, each for a scratch object the live test creates and deletes: `create_key_vault` (RBAC or access-policy

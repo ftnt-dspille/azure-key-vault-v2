@@ -68,6 +68,9 @@ SUCCESS_CASES = [
     ("create_certificate", {"vault_name": VAULT, "certificate_name": "example-scratch-cert",
                             "subject": "CN=app.example.com"}, "vault", "POST",
      "/certificates/example-scratch-cert/create"),
+    ("purge_deleted_key_vault", {"vault_name": "soc-scratch-0000aaaa", "location": "eastus"}, "management", "POST",
+     "/subscriptions/%s/providers/Microsoft.KeyVault/locations/eastus/deletedVaults/soc-scratch-0000aaaa/purge"
+     % SUBSCRIPTION),
 ]
 
 
@@ -271,3 +274,8 @@ def test_create_certificate_needs_a_cn_subject(azure, config):
     with pytest.raises(ConnectorError, match="Invalid input for create_certificate"):
         _run(config, "create_certificate", {"vault_name": VAULT, "certificate_name": "example-scratch-cert",
                                             "subject": "app.example.com"})
+
+
+def test_purge_needs_a_location(azure, config):
+    with pytest.raises(ConnectorError, match="Invalid input for purge_deleted_key_vault"):
+        _run(config, "purge_deleted_key_vault", {"vault_name": "soc-scratch-0000aaaa"})

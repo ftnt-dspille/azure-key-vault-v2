@@ -11,6 +11,8 @@ import time
 
 from connectors.core.connector import ConnectorError, get_logger
 
+from urllib.parse import quote
+
 from .connections import (ARM_API_VERSION, KeyVaultClient, check_object_name, check_resource_group,
                           check_vault_name, check_version, json_object, json_value)
 
@@ -100,6 +102,20 @@ def create_key_vault(config, params):
     }}
     path = client.vault_path(params['resource_group_name'], params['vault_name'])
     return client.request('management', 'PUT', path, body=body)
+
+
+def purge_deleted_key_vault(config, params):
+    """Purges a soft-deleted vault, so its name is free again. Only for a vault this connector deleted."""
+    client = _client(config)
+    location = (params.get('location') or '').strip()
+    if not location:
+        raise ConnectorError('Location is required to purge a deleted key vault')
+    if not client.subscription_id:
+        raise ConnectorError('Subscription ID is required to purge a deleted key vault')
+    path = '/subscriptions/%s/providers/Microsoft.KeyVault/locations/%s/deletedVaults/%s/purge' % (
+        client.subscription_id, quote(location, safe=''), check_vault_name(params['vault_name']))
+    status, _ = client.send('POST', 'management', path)
+    return {'status': status, 'result': 'Purged the deleted vault'}
 
 
 def update_vault_access_policy(config, params):
@@ -318,6 +334,7 @@ operations = {
     'get_key_vault': get_key_vault,
     'delete_key_vault': delete_key_vault,
     'create_key_vault': create_key_vault,
+    'purge_deleted_key_vault': purge_deleted_key_vault,
     'create_key': create_key,
     'create_certificate': create_certificate,
     'update_vault_access_policy': update_vault_access_policy,

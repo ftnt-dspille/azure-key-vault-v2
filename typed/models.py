@@ -64,6 +64,11 @@ class CreateVaultInput(VaultResourceInput):
     enable_rbac_authorization: Optional[bool] = None
 
 
+class PurgeVaultInput(_Model):
+    vault_name: str = Field(pattern=r"^[A-Za-z][A-Za-z0-9-]{1,22}[A-Za-z0-9]$")
+    location: str = Field(min_length=1)
+
+
 class CreateKeyInput(_Model):
     vault_name: Optional[str] = VaultName
     key_name: str = Field(pattern=ObjectName)
@@ -312,6 +317,7 @@ class ApiResponseOutput(RootModel[Any]):
 # --- the contract ----------------------------------------------------------------------------------
 
 OPERATION_MODELS: dict[str, tuple[type, type]] = {
+    "purge_deleted_key_vault": (PurgeVaultInput, DeleteVaultOutput),
     "create_key_vault": (CreateVaultInput, VaultResource),
     "create_key": (CreateKeyInput, KeyBundle),
     "create_certificate": (CreateCertificateInput, CertificateOperation),
