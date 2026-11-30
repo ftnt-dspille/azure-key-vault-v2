@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import uuid
 import re
 import sys
 from pathlib import Path
@@ -53,7 +54,9 @@ def main(argv: list[str] | None = None) -> int:
         print("resolve_seed: the vault record carries no resource group", file=sys.stderr)
         return 1
     seed = json.loads(SEED.read_text()) if SEED.is_file() else {}
-    seed.update({"akv_vault": vault["name"], "akv_resource_group": match.group(1)})
+    # A fresh scratch secret name per run: a deleted secret keeps its name in the soft-deleted state.
+    seed.update({"akv_vault": vault["name"], "akv_resource_group": match.group(1),
+                 "akv_scratch_secret": "soc-scratch-" + uuid.uuid4().hex[:12]})
     SEED.parent.mkdir(parents=True, exist_ok=True)
     SEED.write_text(json.dumps(seed, indent=2) + "\n", encoding="utf-8")
     print("resolved the lab vault and its resource group into %s" % SEED)

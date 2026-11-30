@@ -34,4 +34,6 @@ seed: setup
 
 live: setup
 	@test -n "$(INSTANCE)" || { echo "usage: make live INSTANCE=<pyfsr-alias>" >&2; exit 2; }
+	$(MAKE) --no-print-directory seed INSTANCE=$(INSTANCE) $(if $(VAULT),VAULT=$(VAULT),) LIVE_ENV=$(LIVE_ENV)
+	@test -n "$(INSTANCE)" || { echo "usage: make live INSTANCE=<pyfsr-alias>" >&2; exit 2; }
 	$(ENVRUN) $(PYTHON) -m pyfsr.connector_live --instance $(INSTANCE)

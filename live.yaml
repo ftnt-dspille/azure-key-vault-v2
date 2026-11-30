@@ -25,7 +25,8 @@ ops:
     id: get_secret_missing
     params: {secret_name: "example-no-such-secret"}
     expect: error
-    note: "404 read is an expected refusal"
+    expect_error: {status: 400, code: SecretNotFound, contains: "returned HTTP 404"}
+    note: "Key Vault 404 (SecretNotFound); FortiSOAR reports the wrapper as HTTP 400"
   - op: list_certificate
     params: {include_pending: false}
   - op: get_certificate
@@ -44,10 +45,47 @@ ops:
   - op: execute_api_request
     params: {plane: vault, endpoint: /secrets, method: GET}
     note: "raw data-plane read"
+  - op: set_secret
+    id: set_scratch_secret
+    params: {vault_name: "${seed:akv_vault}", secret_name: "${seed:akv_scratch_secret}", secret_value: "scratch-value-1", content_type: "text/plain"}
+    transport_retries: 0
+    note: "create a scratch secret (name per run, from the seed)"
+  - op: get_secret
+    id: get_scratch_secret
+    params: {vault_name: "${seed:akv_vault}", secret_name: "${seed:akv_scratch_secret}"}
+    retry_seconds: 30
+    note: "read-after-write"
+  - op: set_secret
+    id: update_scratch_secret
+    params: {vault_name: "${seed:akv_vault}", secret_name: "${seed:akv_scratch_secret}", secret_value: "scratch-value-2"}
+    transport_retries: 0
+    note: "a second set writes a new version (update)"
+  - op: get_versions
+    id: get_scratch_versions
+    params: {object_type: secrets, name: "${seed:akv_scratch_secret}"}
+    retry_seconds: 30
+    note: "two versions after the update"
+  - op: list_key_vault
+    id: list_key_vault_bad_secret
+    config: "Azure Key Vault v2 Bad Secret"
+    params: {size: 1}
+    expect: error
+    expect_error: {status: 400, code: AADSTS7000215, contains: "Invalid client secret"}
+    note: "wrong client secret: Entra refuses it; FortiSOAR reports the wrapper as HTTP 400"
+  - op: update_vault_access_policy
+    params: {vault_name: "${seed:akv_vault}", resource_group_name: "${seed:akv_resource_group}", operation_kind: add, access_policies: []}
+    expect: error
+    expect_error: {status: 400, contains: "blank value"}
+    transport_retries: 0
+    note: "refused by parameter validation before any call: no access policy is written"
+teardown:
+  - op: delete_secret
+    id: delete_scratch_secret
+    params: {vault_name: "${seed:akv_vault}", secret_name: "${seed:akv_scratch_secret}"}
+    transport_retries: 0
+    note: "always runs: removes the scratch secret"
 not_live_testable:
-  - item: "set, update and delete of secrets, keys and certificates"
-    reason: "mutations need temporary objects and chained values (a version id from set_secret); the harness has no value chaining yet, so tools/capture_kv.py phases B covers them"
-  - item: "401 under a configuration with a wrong client secret"
-    reason: "needs a second configuration (Azure Key Vault v2 Bad Secret); tools/capture_kv.py phase C covers it"
-  - item: "update_vault_access_policy and delete_key_vault"
-    reason: "RBAC vault refuses the access-policy write (400) and the scratch vault is destructive; covered by capture phases A and D"
+  - item: "delete_key_vault"
+    reason: "deletes the lab vault itself (destructive to the seeded keys, secrets and certificates); no live test"
+  - item: "delete_key and delete_certificate; key and certificate creation"
+    reason: "the connector has no key or certificate create operation: tools/seed_kv.py creates them with the az CLI. Deleting the seeded example-rsa-key or example-tls-cert would remove lab data"
