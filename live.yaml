@@ -136,8 +136,6 @@ teardown:
   - op: purge_deleted_key_vault
     id: teardown_purge_scratch_vault
     params: {vault_name: "${seed:akv_scratch_vault}", location: "${saved:lab_location}"}
-    expect: error
-    expect_error: {status: 400, code: AuthorizationFailed, contains: "deletedVaults/purge/action"}
     delay_seconds: 90
     expect: error
     expect_error: {status: 400, code: DeletedVaultNotFound, contains: "does not exist"}
