@@ -57,6 +57,29 @@ class DeleteKeyInput(_Model):
     key_name: str = Field(pattern=ObjectName)
 
 
+class CreateVaultInput(VaultResourceInput):
+    location: str = Field(min_length=1)
+    sku: Literal["standard", "premium"] = "standard"
+    access_policies: JsonIn = None
+    enable_rbac_authorization: Optional[bool] = None
+
+
+class CreateKeyInput(_Model):
+    vault_name: Optional[str] = VaultName
+    key_name: str = Field(pattern=ObjectName)
+    key_type: Literal["RSA", "EC"] = "RSA"
+    key_size: Optional[int] = Field(None, description="2048, 3072 or 4096 (RSA).")
+    curve: Optional[Literal["P-256", "P-384", "P-521"]] = None
+
+
+class CreateCertificateInput(_Model):
+    vault_name: Optional[str] = VaultName
+    certificate_name: str = Field(pattern=ObjectName)
+    subject: str = Field(pattern=r"^CN=.+")
+    validity_months: Optional[int] = Field(None, ge=1, le=120)
+    key_size: Optional[int] = None
+
+
 class ListSecretsInput(_Model):
     vault_name: Optional[str] = VaultName
     size: Optional[int] = Field(None, ge=1, le=25)
@@ -177,6 +200,17 @@ class KeyBundle(_Model):
     managed: Optional[bool] = None
 
 
+class CertificateOperation(_Model):
+    """The pending certificate operation Key Vault returns; status completed once the certificate exists."""
+    id: Optional[str] = None
+    issuer: dict[str, Any] = {}
+    status: Optional[str] = None
+    status_details: Optional[str] = None
+    target: Optional[str] = None
+    request_id: Optional[str] = None
+    cancellation_requested: Optional[bool] = None
+
+
 class DeletedObjectOutput(_Model):
     """Soft-deleted secret, key or certificate: the recovery id and the purge schedule."""
     id: Optional[str] = None
@@ -278,6 +312,9 @@ class ApiResponseOutput(RootModel[Any]):
 # --- the contract ----------------------------------------------------------------------------------
 
 OPERATION_MODELS: dict[str, tuple[type, type]] = {
+    "create_key_vault": (CreateVaultInput, VaultResource),
+    "create_key": (CreateKeyInput, KeyBundle),
+    "create_certificate": (CreateCertificateInput, CertificateOperation),
     "list_key_vault": (ListVaultsInput, ListVaultsOutput),
     "get_key_vault": (VaultResourceInput, VaultResource),
     "delete_key_vault": (VaultResourceInput, DeleteVaultOutput),

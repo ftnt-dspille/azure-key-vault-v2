@@ -1,0 +1,5 @@
+{
+  "op": "create_certificate",
+  "source": "synthetic",
+  "error": "Azure Key Vault returned HTTP 403 Forbidden: The caller does not have certificates/create permission on this vault. Connector :: azure-key-vault-v2V3.0.1"
+}

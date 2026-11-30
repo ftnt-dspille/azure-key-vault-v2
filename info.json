@@ -1,7 +1,7 @@
 {
   "name": "azure-key-vault-v2",
   "label": "Azure Key Vault v2",
-  "version": "3.0.0",
+  "version": "3.0.1",
   "publisher": "Fortinet",
   "description": "Azure Key Vault connector. Lists, reads, writes, rotates and deletes secrets, keys and certificates in a key vault through the Key Vault data plane, manages the vault resources and access policies through Azure Resource Manager, and serves as the FortiSOAR password vault. Authenticates with a Microsoft Entra ID app registration (client credentials). Includes an execute API request operation that calls any Key Vault or Resource Manager endpoint with the connector's own credentials.",
   "cs_approved": false,
@@ -903,6 +903,199 @@
           "type": "textarea",
           "description": "Extra request headers as a JSON object.",
           "tooltip": "Extra request headers as a JSON object.",
+          "required": false,
+          "editable": true,
+          "visible": true
+        }
+      ]
+    },
+    {
+      "operation": "create_key_vault",
+      "title": "Create Key Vault",
+      "description": "Creates a key vault in a resource group. Soft delete is on; the vault is not purged by this connector.",
+      "category": "investigation",
+      "annotation": "create_key_vault",
+      "output_schema": {},
+      "enabled": true,
+      "parameters": [
+        {
+          "title": "Vault Name",
+          "name": "vault_name",
+          "type": "text",
+          "description": "Name of the new key vault (3-24 characters, letters, digits and hyphens).",
+          "tooltip": "Name of the new key vault (3-24 characters, letters, digits and hyphens).",
+          "required": true,
+          "editable": true,
+          "visible": true
+        },
+        {
+          "title": "Resource Group Name",
+          "name": "resource_group_name",
+          "type": "text",
+          "description": "Resource group that will hold the key vault.",
+          "tooltip": "Resource group that will hold the key vault.",
+          "required": true,
+          "editable": true,
+          "visible": true
+        },
+        {
+          "title": "Location",
+          "name": "location",
+          "type": "text",
+          "description": "Azure region, for example eastus.",
+          "tooltip": "Azure region, for example eastus.",
+          "required": true,
+          "editable": true,
+          "visible": true
+        },
+        {
+          "title": "SKU",
+          "name": "sku",
+          "type": "text",
+          "description": "standard or premium. Default standard.",
+          "tooltip": "standard or premium. Default standard.",
+          "required": false,
+          "editable": true,
+          "visible": true
+        },
+        {
+          "title": "Access Policies",
+          "name": "access_policies",
+          "type": "json",
+          "description": "Access policy entries (JSON array). Empty for an RBAC vault.",
+          "tooltip": "Access policy entries (JSON array). Empty for an RBAC vault.",
+          "required": false,
+          "editable": true,
+          "visible": true
+        },
+        {
+          "title": "Enable RBAC Authorization",
+          "name": "enable_rbac_authorization",
+          "type": "checkbox",
+          "description": "Use Azure RBAC for data access instead of access policies.",
+          "tooltip": "Use Azure RBAC for data access instead of access policies.",
+          "required": false,
+          "editable": true,
+          "visible": true
+        }
+      ]
+    },
+    {
+      "operation": "create_key",
+      "title": "Create Key",
+      "description": "Creates an RSA or EC key in the vault.",
+      "category": "investigation",
+      "annotation": "create_key",
+      "output_schema": {},
+      "enabled": true,
+      "parameters": [
+        {
+          "title": "Vault Name",
+          "name": "vault_name",
+          "type": "text",
+          "description": "Name of the key vault. Leave empty to use the Vault Name configured on the connector.",
+          "tooltip": "Name of the key vault. Leave empty to use the Vault Name configured on the connector.",
+          "required": false,
+          "editable": true,
+          "visible": true
+        },
+        {
+          "title": "Key Name",
+          "name": "key_name",
+          "type": "text",
+          "description": "Name of the key to create.",
+          "tooltip": "Name of the key to create.",
+          "required": true,
+          "editable": true,
+          "visible": true
+        },
+        {
+          "title": "Key Type",
+          "name": "key_type",
+          "type": "text",
+          "description": "RSA or EC. Default RSA.",
+          "tooltip": "RSA or EC. Default RSA.",
+          "required": false,
+          "editable": true,
+          "visible": true
+        },
+        {
+          "title": "RSA Key Size",
+          "name": "key_size",
+          "type": "integer",
+          "description": "2048, 3072 or 4096 (RSA only). Default 2048.",
+          "tooltip": "2048, 3072 or 4096 (RSA only). Default 2048.",
+          "required": false,
+          "editable": true,
+          "visible": true
+        },
+        {
+          "title": "EC Curve",
+          "name": "curve",
+          "type": "text",
+          "description": "P-256, P-384 or P-521 (EC only). Default P-256.",
+          "tooltip": "P-256, P-384 or P-521 (EC only). Default P-256.",
+          "required": false,
+          "editable": true,
+          "visible": true
+        }
+      ]
+    },
+    {
+      "operation": "create_certificate",
+      "title": "Create Certificate",
+      "description": "Creates a self-signed certificate (issuer Self) in the vault and waits until Key Vault reports it complete.",
+      "category": "investigation",
+      "annotation": "create_certificate",
+      "output_schema": {},
+      "enabled": true,
+      "parameters": [
+        {
+          "title": "Vault Name",
+          "name": "vault_name",
+          "type": "text",
+          "description": "Name of the key vault. Leave empty to use the Vault Name configured on the connector.",
+          "tooltip": "Name of the key vault. Leave empty to use the Vault Name configured on the connector.",
+          "required": false,
+          "editable": true,
+          "visible": true
+        },
+        {
+          "title": "Certificate Name",
+          "name": "certificate_name",
+          "type": "text",
+          "description": "Name of the certificate to create.",
+          "tooltip": "Name of the certificate to create.",
+          "required": true,
+          "editable": true,
+          "visible": true
+        },
+        {
+          "title": "Subject",
+          "name": "subject",
+          "type": "text",
+          "description": "Subject distinguished name, starting with CN=, for example CN=app.example.com.",
+          "tooltip": "Subject distinguished name, starting with CN=, for example CN=app.example.com.",
+          "required": true,
+          "editable": true,
+          "visible": true
+        },
+        {
+          "title": "Validity (months)",
+          "name": "validity_months",
+          "type": "integer",
+          "description": "1 to 120. Default 12.",
+          "tooltip": "1 to 120. Default 12.",
+          "required": false,
+          "editable": true,
+          "visible": true
+        },
+        {
+          "title": "RSA Key Size",
+          "name": "key_size",
+          "type": "integer",
+          "description": "2048, 3072 or 4096. Default 2048.",
+          "tooltip": "2048, 3072 or 4096. Default 2048.",
           "required": false,
           "editable": true,
           "visible": true

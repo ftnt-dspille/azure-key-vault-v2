@@ -7,6 +7,8 @@ Vault Name configured on the connector.
 
 from __future__ import annotations
 
+import time
+
 from connectors.core.connector import ConnectorError, get_logger
 
 from .connections import (ARM_API_VERSION, KeyVaultClient, check_object_name, check_resource_group,
@@ -78,6 +80,28 @@ def delete_key_vault(config, params):
     return {'status': status, 'result': 'Successfully deleted the vault'}
 
 
+def create_key_vault(config, params):
+    client = _client(config)
+    location = (params.get('location') or '').strip()
+    if not location:
+        raise ConnectorError('Location is required to create a key vault')
+    sku = (params.get('sku') or 'standard').strip().lower()
+    if sku not in ('standard', 'premium'):
+        raise ConnectorError('SKU must be standard or premium')
+    policies = json_value(params.get('access_policies'), 'Access Policies') or []
+    if not isinstance(policies, list):
+        raise ConnectorError('Access Policies must be a JSON array of access policy entries')
+    body = {'location': location, 'properties': {
+        'tenantId': client.tenant_id,
+        'sku': {'family': 'A', 'name': sku},
+        'enableSoftDelete': True,
+        'enableRbacAuthorization': _bool(params.get('enable_rbac_authorization'), default=False),
+        'accessPolicies': policies,
+    }}
+    path = client.vault_path(params['resource_group_name'], params['vault_name'])
+    return client.request('management', 'PUT', path, body=body)
+
+
 def update_vault_access_policy(config, params):
     client = _client(config)
     kind = params['operation_kind'].lower()
@@ -106,6 +130,25 @@ def get_key(config, params):
 def delete_key(config, params):
     client = _client(config)
     return _vault_plane(config, params, 'DELETE', client.object_path('keys', params['key_name']))
+
+
+def create_key(config, params):
+    client = _client(config)
+    kty = (params.get('key_type') or 'RSA').strip().upper()
+    if kty == 'RSA':
+        size = int(params.get('key_size') or 2048)
+        if size not in (2048, 3072, 4096):
+            raise ConnectorError('RSA key size must be 2048, 3072 or 4096')
+        body = {'kty': 'RSA', 'key_size': size}
+    elif kty == 'EC':
+        curve = (params.get('curve') or 'P-256').strip()
+        if curve not in ('P-256', 'P-384', 'P-521'):
+            raise ConnectorError('EC curve must be P-256, P-384 or P-521')
+        body = {'kty': 'EC', 'crv': curve}
+    else:
+        raise ConnectorError('Key Type must be RSA or EC')
+    path = client.object_path('keys', params['key_name'], suffix='/create')
+    return _vault_plane(config, params, 'POST', path, body=body)
 
 
 # --- Key Vault data plane: secrets ---------------------------------------------
@@ -189,6 +232,41 @@ def delete_certificate(config, params):
     return _vault_plane(config, params, 'DELETE', client.object_path('certificates', params['certificate_name']))
 
 
+CERTIFICATE_WAIT_SECONDS = 60  # Key Vault creates a certificate asynchronously; poll its pending operation
+CERTIFICATE_POLL_SECONDS = 3
+
+
+def create_certificate(config, params):
+    """A self-signed certificate (issuer Self) in the vault, waited for until Key Vault reports it complete."""
+    client = _client(config)
+    subject = (params.get('subject') or '').strip()
+    if not subject.upper().startswith('CN='):
+        raise ConnectorError('Subject must start with CN=, for example CN=app.example.com')
+    months = int(params.get('validity_months') or 12)
+    if not 1 <= months <= 120:
+        raise ConnectorError('Validity must be between 1 and 120 months')
+    size = int(params.get('key_size') or 2048)
+    if size not in (2048, 3072, 4096):
+        raise ConnectorError('RSA key size must be 2048, 3072 or 4096')
+    policy = {
+        'issuer': {'name': 'Self'},
+        'key_props': {'exportable': False, 'kty': 'RSA', 'key_size': size, 'reuse_key': False},
+        'secret_props': {'contentType': 'application/x-pkcs12'},
+        'x509_props': {'subject': subject, 'validity_months': months},
+    }
+    name = params['certificate_name']
+    created = _vault_plane(config, params, 'POST', client.object_path('certificates', name, suffix='/create'),
+                           body={'policy': policy})
+    deadline = time.time() + CERTIFICATE_WAIT_SECONDS
+    while isinstance(created, dict) and created.get('status') == 'inProgress' and time.time() < deadline:
+        time.sleep(CERTIFICATE_POLL_SECONDS)
+        created = _vault_plane(config, params, 'GET', client.object_path('certificates', name, suffix='/pending'))
+    if isinstance(created, dict) and created.get('status') == 'failed':
+        message = (created.get('error') or {}).get('message') or 'no message'
+        raise ConnectorError('Certificate creation failed: ' + str(message)[:200])
+    return created
+
+
 def get_certificate_policy(config, params):
     client = _client(config)
     path = client.object_path('certificates', params['certificate_name'], suffix='/policy')
@@ -239,6 +317,9 @@ operations = {
     'list_key_vault': list_key_vault,
     'get_key_vault': get_key_vault,
     'delete_key_vault': delete_key_vault,
+    'create_key_vault': create_key_vault,
+    'create_key': create_key,
+    'create_certificate': create_certificate,
     'update_vault_access_policy': update_vault_access_policy,
     'list_keys': list_keys,
     'get_key': get_key,

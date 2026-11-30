@@ -10,7 +10,8 @@ ops:
     note: "subscription vault list"
   - op: get_key_vault
     params: {vault_name: "${seed:akv_vault}", resource_group_name: "${seed:akv_resource_group}"}
-    note: "vault properties"
+    save: {lab_location: location}
+    note: "vault properties; the scratch vault is created in the same region"
   - op: list_keys
     params: {vault_name: "${seed:akv_vault}"}
   - op: get_key
@@ -78,14 +79,74 @@ ops:
     expect_error: {status: 400, contains: "blank value"}
     transport_retries: 0
     note: "refused by parameter validation before any call: no access policy is written"
+  - op: create_key_vault
+    id: create_scratch_vault
+    params: {vault_name: "${seed:akv_scratch_vault}", resource_group_name: "${seed:akv_resource_group}", location: "${saved:lab_location}", enable_rbac_authorization: true}
+    transport_retries: 0
+    note: "scratch vault (per run, deleted below); RBAC, so no access policy is copied"
+  - op: get_key_vault
+    id: get_scratch_vault
+    params: {vault_name: "${seed:akv_scratch_vault}", resource_group_name: "${seed:akv_resource_group}"}
+    retry_seconds: 60
+    note: "read-after-create"
+  - op: create_key
+    id: create_scratch_key
+    params: {key_name: "${seed:akv_scratch_key}", key_type: RSA, key_size: 2048}
+    transport_retries: 0
+    note: "a key this run creates in the lab vault (deleted below, never a seeded key)"
+  - op: get_key
+    id: get_scratch_key
+    params: {key_name: "${seed:akv_scratch_key}"}
+    retry_seconds: 30
+  - op: create_certificate
+    id: create_scratch_certificate
+    params: {certificate_name: "${seed:akv_scratch_cert}", subject: "CN=soc-scratch.example", validity_months: 1, key_size: 2048}
+    transport_retries: 0
+    note: "a self-signed certificate this run creates; Key Vault completes it asynchronously"
+  - op: get_certificate
+    id: get_scratch_certificate
+    params: {certificate_name: "${seed:akv_scratch_cert}"}
+    retry_seconds: 30
+  - op: delete_key
+    id: delete_scratch_key
+    params: {key_name: "${seed:akv_scratch_key}"}
+    transport_retries: 0
+    note: "deletes the key this run created"
+  - op: delete_certificate
+    id: delete_scratch_certificate
+    params: {certificate_name: "${seed:akv_scratch_cert}"}
+    transport_retries: 0
+    note: "deletes the certificate this run created"
+  - op: delete_key_vault
+    id: delete_scratch_vault
+    params: {vault_name: "${seed:akv_scratch_vault}", resource_group_name: "${seed:akv_resource_group}"}
+    transport_retries: 0
+    note: "deletes the scratch vault this run created (soft delete: the name stays reserved)"
 teardown:
+  - op: delete_key_vault
+    id: teardown_scratch_vault
+    params: {vault_name: "${seed:akv_scratch_vault}", resource_group_name: "${seed:akv_resource_group}"}
+    transport_retries: 0
+    note: "always runs: ARM answers success for a vault already deleted above, so this is idempotent; a vault left by a failed step is deleted here"
+  - op: delete_key
+    id: teardown_scratch_key
+    params: {key_name: "${seed:akv_scratch_key}"}
+    expect: error
+    expect_error: {status: 400, contains: "not found"}
+    transport_retries: 0
+    note: "NotFound once deleted above"
+  - op: delete_certificate
+    id: teardown_scratch_certificate
+    params: {certificate_name: "${seed:akv_scratch_cert}"}
+    expect: error
+    expect_error: {status: 400, contains: "not found"}
+    transport_retries: 0
+    note: "NotFound once deleted above"
   - op: delete_secret
     id: delete_scratch_secret
     params: {vault_name: "${seed:akv_vault}", secret_name: "${seed:akv_scratch_secret}"}
     transport_retries: 0
     note: "always runs: removes the scratch secret"
 not_live_testable:
-  - item: "delete_key_vault"
-    reason: "deletes the lab vault itself (destructive to the seeded keys, secrets and certificates); no live test"
-  - item: "delete_key and delete_certificate; key and certificate creation"
-    reason: "the connector has no key or certificate create operation: tools/seed_kv.py creates them with the az CLI. Deleting the seeded example-rsa-key or example-tls-cert would remove lab data"
+  - item: "delete_key_vault and delete_key / delete_certificate on the seeded lab vault objects"
+    reason: "would remove the seeded lab vault and its example key and certificate; the live run deletes only the scratch vault, key and certificate it created (per run)"

@@ -1,3 +1,11 @@
+## 3.0.1
+
+- New operations, each for a scratch object the live test creates and deletes: `create_key_vault` (RBAC or access-policy
+  vault, soft delete on), `create_key` (RSA or EC) and `create_certificate` (self-signed, waited until Key Vault reports
+  it complete). Models, mocks and offline tests are added for each.
+- Vaults created by the live test are soft-deleted, not purged; the name stays reserved for the retention period.
+  Each run uses a new name (`soc-scratch-<hex>`), so the reserved names are lab leftovers only.
+
 ## 3.0.0
 
 Azure Key Vault v2 (named `azure-key-vault-v2`, so it installs next to the stock connector).

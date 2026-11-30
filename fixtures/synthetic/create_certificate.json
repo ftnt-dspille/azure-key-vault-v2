@@ -1,0 +1,12 @@
+{
+  "id": "https://contoso-kv.vault.azure.net/certificates/example-scratch-cert/pending",
+  "issuer": {
+    "name": "Self"
+  },
+  "csr": "MIICszCCAZsCAQAwFjEUMBIGA1UEAwwLYXBwLmV4YW1wbGUu",
+  "status": "completed",
+  "status_details": "",
+  "target": "https://contoso-kv.vault.azure.net/certificates/example-scratch-cert",
+  "request_id": "00000000000000000000000000000001",
+  "cancellation_requested": false
+}

@@ -56,7 +56,10 @@ def main(argv: list[str] | None = None) -> int:
     seed = json.loads(SEED.read_text()) if SEED.is_file() else {}
     # A fresh scratch secret name per run: a deleted secret keeps its name in the soft-deleted state.
     seed.update({"akv_vault": vault["name"], "akv_resource_group": match.group(1),
-                 "akv_scratch_secret": "soc-scratch-" + uuid.uuid4().hex[:12]})
+                 "akv_scratch_secret": "soc-scratch-" + uuid.uuid4().hex[:12],
+                 "akv_scratch_vault": "soc-scratch-" + uuid.uuid4().hex[:8],
+                 "akv_scratch_key": "soc-scratch-key-" + uuid.uuid4().hex[:8],
+                 "akv_scratch_cert": "soc-scratch-cert-" + uuid.uuid4().hex[:8]})
     SEED.parent.mkdir(parents=True, exist_ok=True)
     SEED.write_text(json.dumps(seed, indent=2) + "\n", encoding="utf-8")
     print("resolved the lab vault and its resource group into %s" % SEED)

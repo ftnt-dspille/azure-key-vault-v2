@@ -60,6 +60,14 @@ SUCCESS_CASES = [
     ("get_credential", {"secret_id": "example-db-password"}, "vault", "GET", "/secrets/example-db-password"),
     ("execute_api_request", {"plane": "vault", "endpoint": "/secrets", "method": "GET",
                              "query_params": {"maxresults": "1"}}, "vault", "GET", "/secrets"),
+    ("create_key_vault", {"vault_name": "soc-scratch-0000aaaa", "resource_group_name": RG, "location": "eastus",
+                          "enable_rbac_authorization": True}, "management", "PUT",
+     "/subscriptions/%s/resourceGroups/%s/providers/Microsoft.KeyVault/vaults/soc-scratch-0000aaaa" % (SUBSCRIPTION, RG)),
+    ("create_key", {"vault_name": VAULT, "key_name": "example-scratch-key"}, "vault", "POST",
+     "/keys/example-scratch-key/create"),
+    ("create_certificate", {"vault_name": VAULT, "certificate_name": "example-scratch-cert",
+                            "subject": "CN=app.example.com"}, "vault", "POST",
+     "/certificates/example-scratch-cert/create"),
 ]
 
 
@@ -184,7 +192,7 @@ def test_health_check_reads_the_resources_and_the_default_vault(azure, config):
 
 def test_api_request_reaches_an_endpoint_without_a_dedicated_operation(azure, config):
     azure.generic_body = {"accepted": True}
-    result = _run(config, "execute_api_request", {"plane": "vault", "endpoint": "/keys/x/create", "method": "POST",
+    result = _run(config, "execute_api_request", {"plane": "vault", "endpoint": "/keys/x/rotate", "method": "POST",
                                                   "request_body": {"kty": "RSA"}})
     assert result == {"accepted": True}
     assert azure.requests[-1]["body"] == {"kty": "RSA"}
@@ -239,3 +247,27 @@ def test_unknown_operation_is_refused(config):
 def test_every_mock_file_exists_for_its_op():
     for op, _ in OPERATION_MODELS.items():
         assert (LIVE / "errors" / (op + ".json")).exists(), op
+
+
+def test_create_key_vault_needs_a_location(azure, config):
+    with pytest.raises(ConnectorError, match="Invalid input for create_key_vault"):
+        _run(config, "create_key_vault", {"vault_name": "soc-scratch-0000aaaa", "resource_group_name": RG})
+
+
+def test_create_key_vault_refuses_an_unknown_sku(azure, config):
+    with pytest.raises(ConnectorError, match="Invalid input for create_key_vault"):
+        _run(config, "create_key_vault", {"vault_name": "soc-scratch-0000aaaa", "resource_group_name": RG,
+                                          "location": "eastus", "sku": "gold"})
+
+
+def test_create_key_refuses_an_unknown_rsa_size_and_key_type(azure, config):
+    with pytest.raises(ConnectorError, match="RSA key size"):
+        _run(config, "create_key", {"vault_name": VAULT, "key_name": "example-scratch-key", "key_size": 1024})
+    with pytest.raises(ConnectorError, match="Invalid input for create_key"):
+        _run(config, "create_key", {"vault_name": VAULT, "key_name": "example-scratch-key", "key_type": "DSA"})
+
+
+def test_create_certificate_needs_a_cn_subject(azure, config):
+    with pytest.raises(ConnectorError, match="Invalid input for create_certificate"):
+        _run(config, "create_certificate", {"vault_name": VAULT, "certificate_name": "example-scratch-cert",
+                                            "subject": "app.example.com"})

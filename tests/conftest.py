@@ -67,6 +67,9 @@ OP_ROUTES = {
     "list_key_vault": ("GET", r"^/subscriptions/[^/]+/providers/Microsoft\.KeyVault/vaults$"),
     "get_key_vault": ("GET", r"^/subscriptions/[^/]+/resourceGroups/[^/]+/providers/Microsoft\.KeyVault/vaults/[^/]+$"),
     "delete_key_vault": ("DELETE", r"^/subscriptions/[^/]+/resourceGroups/[^/]+/providers/Microsoft\.KeyVault/vaults/[^/]+$"),
+    "create_key_vault": ("PUT", r"^/subscriptions/[^/]+/resourceGroups/[^/]+/providers/Microsoft\.KeyVault/vaults/[^/]+$"),
+    "create_key": ("POST", r"^/keys/[^/]+/create$"),
+    "create_certificate": ("POST", r"^/certificates/[^/]+/create$"),
     "update_vault_access_policy": ("PUT", r"/accessPolicies/(add|replace|remove)$"),
     "list_keys": ("GET", r"^/keys$"),
     "get_key": ("GET", r"^/keys/[^/]+(/[0-9a-f]{32})?$"),
@@ -85,6 +88,7 @@ OP_ROUTES = {
 }
 #: ops whose route is matched on the method and path regex above; these also serve as the picker sources.
 PLANE_BY_OP = {"get_key_vault": "management", "delete_key_vault": "management",
+               "create_key_vault": "management",
                "update_vault_access_policy": "management", "list_key_vault": "management"}
 
 

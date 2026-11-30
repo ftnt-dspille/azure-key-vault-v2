@@ -1,53 +1,53 @@
 {
   "connector": "azure-key-vault-v2",
-  "version": "3.0.0",
-  "ops_total": 22,
+  "version": "3.0.1",
+  "ops_total": 34,
   "ops": [
     {
       "op": "list_key_vault",
-      "version": "3.0.0",
+      "version": "3.0.1",
       "status": "ok",
       "note": "subscription vault list",
       "ref": "op:1"
     },
     {
       "op": "get_key_vault",
-      "version": "3.0.0",
+      "version": "3.0.1",
       "status": "ok",
-      "note": "vault properties",
+      "note": "vault properties; the scratch vault is created in the same region",
       "ref": "op:2"
     },
     {
       "op": "list_keys",
-      "version": "3.0.0",
+      "version": "3.0.1",
       "status": "ok",
       "note": null,
       "ref": "op:3"
     },
     {
       "op": "get_key",
-      "version": "3.0.0",
+      "version": "3.0.1",
       "status": "ok",
       "note": "seeded by tools/seed_kv.py",
       "ref": "op:4"
     },
     {
       "op": "list_secret",
-      "version": "3.0.0",
+      "version": "3.0.1",
       "status": "ok",
       "note": null,
       "ref": "op:5"
     },
     {
       "op": "get_secret",
-      "version": "3.0.0",
+      "version": "3.0.1",
       "status": "ok",
       "note": "seeded by tools/seed_kv.py",
       "ref": "op:6"
     },
     {
       "op": "get_secret",
-      "version": "3.0.0",
+      "version": "3.0.1",
       "status": "expected-error",
       "note": "Key Vault 404 (SecretNotFound); FortiSOAR reports the wrapper as HTTP 400",
       "ref": "op:7",
@@ -57,63 +57,63 @@
     },
     {
       "op": "list_certificate",
-      "version": "3.0.0",
+      "version": "3.0.1",
       "status": "ok",
       "note": null,
       "ref": "op:8"
     },
     {
       "op": "get_certificate",
-      "version": "3.0.0",
+      "version": "3.0.1",
       "status": "ok",
       "note": "seeded by tools/seed_kv.py",
       "ref": "op:9"
     },
     {
       "op": "get_certificate_policy",
-      "version": "3.0.0",
+      "version": "3.0.1",
       "status": "ok",
       "note": null,
       "ref": "op:10"
     },
     {
       "op": "get_versions",
-      "version": "3.0.0",
+      "version": "3.0.1",
       "status": "ok",
       "note": null,
       "ref": "op:11"
     },
     {
       "op": "get_credentials",
-      "version": "3.0.0",
+      "version": "3.0.1",
       "status": "ok",
       "note": null,
       "ref": "op:12"
     },
     {
       "op": "get_credentials_details",
-      "version": "3.0.0",
+      "version": "3.0.1",
       "status": "ok",
       "note": null,
       "ref": "op:13"
     },
     {
       "op": "get_credential",
-      "version": "3.0.0",
+      "version": "3.0.1",
       "status": "ok",
       "note": null,
       "ref": "op:14"
     },
     {
       "op": "execute_api_request",
-      "version": "3.0.0",
+      "version": "3.0.1",
       "status": "ok",
       "note": "raw data-plane read",
       "ref": "op:15"
     },
     {
       "op": "set_secret",
-      "version": "3.0.0",
+      "version": "3.0.1",
       "status": "ok",
       "note": "create a scratch secret (name per run, from the seed)",
       "ref": "op:16",
@@ -121,7 +121,7 @@
     },
     {
       "op": "get_secret",
-      "version": "3.0.0",
+      "version": "3.0.1",
       "status": "ok",
       "note": "read-after-write",
       "ref": "op:17",
@@ -129,7 +129,7 @@
     },
     {
       "op": "set_secret",
-      "version": "3.0.0",
+      "version": "3.0.1",
       "status": "ok",
       "note": "a second set writes a new version (update)",
       "ref": "op:18",
@@ -137,7 +137,7 @@
     },
     {
       "op": "get_versions",
-      "version": "3.0.0",
+      "version": "3.0.1",
       "status": "ok",
       "note": "two versions after the update",
       "ref": "op:19",
@@ -145,7 +145,7 @@
     },
     {
       "op": "list_key_vault",
-      "version": "3.0.0",
+      "version": "3.0.1",
       "status": "expected-error",
       "note": "wrong client secret: Entra refuses it; FortiSOAR reports the wrapper as HTTP 400",
       "ref": "op:20",
@@ -155,31 +155,127 @@
     },
     {
       "op": "update_vault_access_policy",
-      "version": "3.0.0",
+      "version": "3.0.1",
       "status": "expected-error",
       "note": "refused by parameter validation before any call: no access policy is written",
       "ref": "op:21",
       "error_match": "typed",
-      "error": "HTTP 400 APIError: Invalid params provided :: Parameters Access Policies have either blank value or not provided Connector :: azure-key-vault-v2V3.0.0"
+      "error": "HTTP 400 APIError: Invalid params provided :: Parameters Access Policies have either blank value or not provided Connector :: azure-key-vault-v2V3.0.1"
+    },
+    {
+      "op": "create_key_vault",
+      "version": "3.0.1",
+      "status": "ok",
+      "note": "scratch vault (per run, deleted below); RBAC, so no access policy is copied",
+      "ref": "op:22",
+      "id": "create_scratch_vault"
+    },
+    {
+      "op": "get_key_vault",
+      "version": "3.0.1",
+      "status": "ok",
+      "note": "read-after-create",
+      "ref": "op:23",
+      "id": "get_scratch_vault"
+    },
+    {
+      "op": "create_key",
+      "version": "3.0.1",
+      "status": "ok",
+      "note": "a key this run creates in the lab vault (deleted below, never a seeded key)",
+      "ref": "op:24",
+      "id": "create_scratch_key"
+    },
+    {
+      "op": "get_key",
+      "version": "3.0.1",
+      "status": "ok",
+      "note": null,
+      "ref": "op:25",
+      "id": "get_scratch_key"
+    },
+    {
+      "op": "create_certificate",
+      "version": "3.0.1",
+      "status": "ok",
+      "note": "a self-signed certificate this run creates; Key Vault completes it asynchronously",
+      "ref": "op:26",
+      "id": "create_scratch_certificate"
+    },
+    {
+      "op": "get_certificate",
+      "version": "3.0.1",
+      "status": "ok",
+      "note": null,
+      "ref": "op:27",
+      "id": "get_scratch_certificate"
+    },
+    {
+      "op": "delete_key",
+      "version": "3.0.1",
+      "status": "ok",
+      "note": "deletes the key this run created",
+      "ref": "op:28",
+      "id": "delete_scratch_key"
+    },
+    {
+      "op": "delete_certificate",
+      "version": "3.0.1",
+      "status": "ok",
+      "note": "deletes the certificate this run created",
+      "ref": "op:29",
+      "id": "delete_scratch_certificate"
+    },
+    {
+      "op": "delete_key_vault",
+      "version": "3.0.1",
+      "status": "ok",
+      "note": "deletes the scratch vault this run created (soft delete: the name stays reserved)",
+      "ref": "op:30",
+      "id": "delete_scratch_vault"
+    },
+    {
+      "op": "delete_key_vault",
+      "version": "3.0.1",
+      "status": "ok",
+      "note": "always runs: ARM answers success for a vault already deleted above, so this is idempotent; a vault left by a failed step is deleted here",
+      "ref": "op:31",
+      "id": "teardown_scratch_vault"
+    },
+    {
+      "op": "delete_key",
+      "version": "3.0.1",
+      "status": "expected-error",
+      "note": "NotFound once deleted above",
+      "ref": "op:32",
+      "id": "teardown_scratch_key",
+      "error_match": "typed",
+      "error": "HTTP 400 APIError: DELETE /keys/soc-scratch-key-3bfa11be returned HTTP 404 KeyNotFound: A key with (name/id) soc-scratch-key-3bfa11be was not found in this key vault. If you recently deleted this key you may b..."
+    },
+    {
+      "op": "delete_certificate",
+      "version": "3.0.1",
+      "status": "expected-error",
+      "note": "NotFound once deleted above",
+      "ref": "op:33",
+      "id": "teardown_scratch_certificate",
+      "error_match": "typed",
+      "error": "HTTP 400 APIError: DELETE /<token> returned HTTP 404 CertificateNotFound: A certificate with (name/id) soc-scratch-cert-ae28f6c7 was not found in this key vault. If you recently deleted this certificate you ma..."
     },
     {
       "op": "delete_secret",
-      "version": "3.0.0",
+      "version": "3.0.1",
       "status": "ok",
       "note": "always runs: removes the scratch secret",
-      "ref": "op:22",
+      "ref": "op:34",
       "id": "delete_scratch_secret"
     }
   ],
   "branches": [],
   "not_live_testable": [
     {
-      "item": "delete_key_vault",
-      "reason": "deletes the lab vault itself (destructive to the seeded keys, secrets and certificates); no live test"
-    },
-    {
-      "item": "delete_key and delete_certificate; key and certificate creation",
-      "reason": "the connector has no key or certificate create operation: tools/seed_kv.py creates them with the az CLI. Deleting the seeded example-rsa-key or example-tls-cert would remove lab data"
+      "item": "delete_key_vault and delete_key / delete_certificate on the seeded lab vault objects",
+      "reason": "would remove the seeded lab vault and its example key and certificate; the live run deletes only the scratch vault, key and certificate it created (per run)"
     }
   ]
 }

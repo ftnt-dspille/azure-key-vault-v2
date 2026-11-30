@@ -1,0 +1,5 @@
+{
+  "op": "create_key_vault",
+  "source": "synthetic",
+  "error": "Azure returned HTTP 409 VaultAlreadyExists: The vault name is already taken, including by a vault in the soft-deleted state. Connector :: azure-key-vault-v2V3.0.1"
+}
