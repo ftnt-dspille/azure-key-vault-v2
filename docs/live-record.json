@@ -237,12 +237,10 @@
     {
       "op": "purge_deleted_key_vault",
       "version": "3.0.2",
-      "status": "expected-error",
-      "note": "typed refusal: Key Vault Contributor lacks Microsoft.KeyVault/locations/deletedVaults/purge/action, so the scratch vault stays soft-deleted (a lab leftover)",
+      "status": "ok",
+      "note": "purges the scratch vault this run deleted (subscription-scoped Key Vault Purger role); the name is free for the next run",
       "ref": "op:31",
-      "id": "purge_scratch_vault",
-      "error_match": "typed",
-      "error": "HTTP 400 APIError: POST /subscriptions/<uuid>/providers/<host>/<token> returned HTTP 403 AuthorizationFailed: The client '<uuid>' with object id '<uuid>' does not have authorization to perform action '<host>/<..."
+      "id": "purge_scratch_vault"
     },
     {
       "op": "delete_key_vault",
@@ -256,11 +254,11 @@
       "op": "purge_deleted_key_vault",
       "version": "3.0.2",
       "status": "expected-error",
-      "note": "always runs: the same typed refusal (no purge permission); a vault left soft-deleted by a failed step stays a lab leftover",
+      "note": "always runs: NotFound once the scratch vault is purged above; a vault left soft-deleted by a failed step is purged here (the run then reports it)",
       "ref": "op:33",
       "id": "teardown_purge_scratch_vault",
       "error_match": "typed",
-      "error": "HTTP 400 APIError: POST /subscriptions/<uuid>/providers/<host>/<token> returned HTTP 403 AuthorizationFailed: The client '<uuid>' with object id '<uuid>' does not have authorization to perform action '<host>/<..."
+      "error": "HTTP 400 APIError: POST /subscriptions/<uuid>/providers/<host>/<token> returned HTTP 404 DeletedVaultNotFound: The specified deleted vault '<name>' does not exist. Ensure that the vault was indeed deleted and..."
     },
     {
       "op": "delete_key",
@@ -270,7 +268,7 @@
       "ref": "op:34",
       "id": "teardown_scratch_key",
       "error_match": "typed",
-      "error": "HTTP 400 APIError: DELETE /keys/soc-scratch-key-4dcb595c returned HTTP 404 KeyNotFound: A key with (name/id) soc-scratch-key-4dcb595c was not found in this key vault. If you recently deleted this key you may b..."
+      "error": "HTTP 400 APIError: DELETE /keys/soc-scratch-key-dd8bc82e returned HTTP 404 KeyNotFound: A key with (name/id) soc-scratch-key-dd8bc82e was not found in this key vault. If you recently deleted this key you may b..."
     },
     {
       "op": "delete_certificate",
@@ -280,7 +278,7 @@
       "ref": "op:35",
       "id": "teardown_scratch_certificate",
       "error_match": "typed",
-      "error": "HTTP 400 APIError: DELETE /<token> returned HTTP 404 CertificateNotFound: A certificate with (name/id) soc-scratch-cert-553ee2d6 was not found in this key vault. If you recently deleted this certificate you ma..."
+      "error": "HTTP 400 APIError: DELETE /<token> returned HTTP 404 CertificateNotFound: A certificate with (name/id) soc-scratch-cert-18b7bd10 was not found in this key vault. If you recently deleted this certificate you ma..."
     },
     {
       "op": "delete_secret",

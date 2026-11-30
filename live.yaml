@@ -125,10 +125,8 @@ ops:
   - op: purge_deleted_key_vault
     id: purge_scratch_vault
     params: {vault_name: "${seed:akv_scratch_vault}", location: "${saved:lab_location}"}
-    expect: error
-    expect_error: {status: 400, code: AuthorizationFailed, contains: "deletedVaults/purge/action"}
     transport_retries: 0
-    note: "typed refusal: Key Vault Contributor lacks Microsoft.KeyVault/locations/deletedVaults/purge/action, so the scratch vault stays soft-deleted (a lab leftover)"
+    note: "purges the scratch vault this run deleted (subscription-scoped Key Vault Purger role); the name is free for the next run"
 teardown:
   - op: delete_key_vault
     id: teardown_scratch_vault
@@ -140,8 +138,11 @@ teardown:
     params: {vault_name: "${seed:akv_scratch_vault}", location: "${saved:lab_location}"}
     expect: error
     expect_error: {status: 400, code: AuthorizationFailed, contains: "deletedVaults/purge/action"}
+    delay_seconds: 90
+    expect: error
+    expect_error: {status: 400, code: DeletedVaultNotFound, contains: "does not exist"}
     transport_retries: 0
-    note: "always runs: the same typed refusal (no purge permission); a vault left soft-deleted by a failed step stays a lab leftover"
+    note: "always runs: NotFound once the scratch vault is purged above; a vault left soft-deleted by a failed step is purged here (the run then reports it)"
   - op: delete_key
     id: teardown_scratch_key
     params: {key_name: "${seed:akv_scratch_key}"}
