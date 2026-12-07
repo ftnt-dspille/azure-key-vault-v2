@@ -9,11 +9,11 @@
   "data": [
     {
       "@type": "WorkflowCollection",
-      "name": "Sample - Azure Key Vault v2 - 3.0.0",
+      "name": "Sample - Azure Key Vault v2 - 3.0.3",
       "description": "Use-case playbooks for the \"Azure Key Vault v2\" connector: rotating a leaked secret, listing the certificates of a vault, and checking that a vault is present in the subscription. Clone these into your own collection before editing; the sample collection is replaced on connector upgrade.",
       "visible": true,
       "image": null,
-      "uuid": "6c4bd722-558a-517d-95b5-639659aa14a1",
+      "uuid": "0993bb59-dfcd-5d8e-8bef-cd29fa7ec0be",
       "recordTags": [
         "azure-key-vault-v2",
         "Microsoft",
@@ -36,10 +36,10 @@
             "new_value"
           ],
           "synchronous": false,
-          "lastModifyDate": 1795969373,
-          "collection": "/api/3/workflow_collections/6c4bd722-558a-517d-95b5-639659aa14a1",
+          "lastModifyDate": 1796686768,
+          "collection": "/api/3/workflow_collections/0993bb59-dfcd-5d8e-8bef-cd29fa7ec0be",
           "versions": [],
-          "triggerStep": "/api/3/workflow_steps/34297944-8119-59c0-99b9-c5efa942f412",
+          "triggerStep": "/api/3/workflow_steps/db67bb42-de1a-5681-acc6-cc74f6439559",
           "steps": [
             {
               "@type": "WorkflowStep",
@@ -50,12 +50,16 @@
                   {
                     "name": "secret_name",
                     "type": "string",
-                    "label": "Secret Name"
+                    "label": "Secret Name",
+                    "formType": "text",
+                    "dataType": "text"
                   },
                   {
                     "name": "new_value",
                     "type": "string",
-                    "label": "New Value"
+                    "label": "New Value",
+                    "formType": "text",
+                    "dataType": "text"
                   }
                 ],
                 "title": "Rotate Leaked Secret",
@@ -96,7 +100,7 @@
               "left": "200",
               "stepType": "/api/3/workflow_step_types/f414d039-bb0d-4e59-9c39-a8f1e880b18a",
               "group": null,
-              "uuid": "34297944-8119-59c0-99b9-c5efa942f412"
+              "uuid": "db67bb42-de1a-5681-acc6-cc74f6439559"
             },
             {
               "@type": "WorkflowStep",
@@ -111,7 +115,7 @@
               "left": "200",
               "stepType": "/api/3/workflow_step_types/04d0cf46-b6a8-42c4-8683-60a7eaa69e8f",
               "group": null,
-              "uuid": "a699141f-9ca1-5a20-af09-7b9188d3d4eb"
+              "uuid": "0c28a527-956e-5cf0-a9cc-fe22fca880ab"
             },
             {
               "@type": "WorkflowStep",
@@ -121,12 +125,12 @@
                 "ignore_errors": true,
                 "connector": "azure-key-vault-v2",
                 "operation": "get_secret",
-                "config": "71dbc9f8-b980-4ba8-bd8f-2a80b24ca467",
+                "config": "",
                 "params": {
                   "secret_name": "{{ vars.secret_name }}"
                 },
                 "mock_result": "{\n  \"data\": {\n    \"value\": \"REPLACE-ME-placeholder\",\n    \"id\": \"https://contoso-kv.vault.azure.net/secrets/example-rotate-target/00000000000000000000000000000001\",\n    \"attributes\": {\n      \"enabled\": true\n    },\n    \"tags\": {}\n  },\n  \"status\": \"success\",\n  \"message\": \"\",\n  \"operation\": \"get_secret\"\n}",
-                "version": "3.0.0",
+                "version": "3.0.3",
                 "name": "Azure Key Vault v2",
                 "operationTitle": "Get Secret Details",
                 "step_variables": [],
@@ -137,7 +141,7 @@
               "left": "200",
               "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
               "group": null,
-              "uuid": "739679f7-ec1e-5ae9-8bb4-c0c38d1683c1"
+              "uuid": "338ac914-f5db-57e2-b4b5-bd1d4202e136"
             },
             {
               "@type": "WorkflowStep",
@@ -148,13 +152,13 @@
                   {
                     "option": "The secret has a current version",
                     "condition": "{{ (vars.steps.Read_Current_Version.data.id | default('', true)) != '' }}",
-                    "step_iri": "/api/3/workflow_steps/61ab968e-c74d-5ece-a4e0-ec629a14216d",
+                    "step_iri": "/api/3/workflow_steps/dc31e3b9-94b7-5326-8a0d-c7b2bbeebf0c",
                     "step_name": "Store New Version"
                   },
                   {
                     "option": "Else",
                     "default": true,
-                    "step_iri": "/api/3/workflow_steps/0833af79-2ea2-57a4-8532-cacc01d9fa8f",
+                    "step_iri": "/api/3/workflow_steps/0d33da85-2ff8-59fd-a1b8-94fa56c44384",
                     "step_name": "Create Secret"
                   }
                 ]
@@ -164,7 +168,7 @@
               "left": "200",
               "stepType": "/api/3/workflow_step_types/12254cf5-5db7-4b1a-8cb1-3af081924b28",
               "group": null,
-              "uuid": "1aad5c88-4cd4-5a15-9592-222e7875dfab"
+              "uuid": "e1e3f399-ef9f-5ae5-82fa-c0c8ca612605"
             },
             {
               "@type": "WorkflowStep",
@@ -173,13 +177,13 @@
               "arguments": {
                 "connector": "azure-key-vault-v2",
                 "operation": "set_secret",
-                "config": "71dbc9f8-b980-4ba8-bd8f-2a80b24ca467",
+                "config": "",
                 "params": {
                   "secret_name": "{{ vars.secret_name }}",
                   "secret_value": "{{ vars.new_value }}"
                 },
                 "mock_result": "{\n  \"data\": {\n    \"value\": \"REPLACE-ME-new\",\n    \"id\": \"https://contoso-kv.vault.azure.net/secrets/example-rotate-target/00000000000000000000000000000002\",\n    \"attributes\": {\n      \"enabled\": true\n    },\n    \"tags\": {}\n  },\n  \"status\": \"success\",\n  \"message\": \"\",\n  \"operation\": \"set_secret\"\n}",
-                "version": "3.0.0",
+                "version": "3.0.3",
                 "name": "Azure Key Vault v2",
                 "operationTitle": "Set Secret (New Version)",
                 "step_variables": [],
@@ -190,7 +194,7 @@
               "left": "540",
               "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
               "group": null,
-              "uuid": "0833af79-2ea2-57a4-8532-cacc01d9fa8f"
+              "uuid": "0d33da85-2ff8-59fd-a1b8-94fa56c44384"
             },
             {
               "@type": "WorkflowStep",
@@ -206,7 +210,7 @@
               "left": "540",
               "stepType": "/api/3/workflow_step_types/04d0cf46-b6a8-42c4-8683-60a7eaa69e8f",
               "group": null,
-              "uuid": "32df76ca-93a9-5e74-8b29-6745f93e7a9a"
+              "uuid": "fd81cb4c-39ca-5459-9e83-88a45e898bfb"
             },
             {
               "@type": "WorkflowStep",
@@ -215,13 +219,13 @@
               "arguments": {
                 "connector": "azure-key-vault-v2",
                 "operation": "set_secret",
-                "config": "71dbc9f8-b980-4ba8-bd8f-2a80b24ca467",
+                "config": "",
                 "params": {
                   "secret_name": "{{ vars.secret_name }}",
                   "secret_value": "{{ vars.new_value }}"
                 },
                 "mock_result": "{\n  \"data\": {\n    \"value\": \"REPLACE-ME-new\",\n    \"id\": \"https://contoso-kv.vault.azure.net/secrets/example-rotate-target/00000000000000000000000000000002\",\n    \"attributes\": {\n      \"enabled\": true\n    },\n    \"tags\": {}\n  },\n  \"status\": \"success\",\n  \"message\": \"\",\n  \"operation\": \"set_secret\"\n}",
-                "version": "3.0.0",
+                "version": "3.0.3",
                 "name": "Azure Key Vault v2",
                 "operationTitle": "Set Secret (New Version)",
                 "step_variables": [],
@@ -232,7 +236,7 @@
               "left": "200",
               "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
               "group": null,
-              "uuid": "61ab968e-c74d-5ece-a4e0-ec629a14216d"
+              "uuid": "dc31e3b9-94b7-5326-8a0d-c7b2bbeebf0c"
             },
             {
               "@type": "WorkflowStep",
@@ -241,12 +245,12 @@
               "arguments": {
                 "connector": "azure-key-vault-v2",
                 "operation": "get_secret",
-                "config": "71dbc9f8-b980-4ba8-bd8f-2a80b24ca467",
+                "config": "",
                 "params": {
                   "secret_name": "{{ vars.secret_name }}"
                 },
                 "mock_result": "{\n  \"data\": {\n    \"value\": \"REPLACE-ME-new\",\n    \"id\": \"https://contoso-kv.vault.azure.net/secrets/example-rotate-target/00000000000000000000000000000002\",\n    \"attributes\": {\n      \"enabled\": true\n    },\n    \"tags\": {}\n  },\n  \"status\": \"success\",\n  \"message\": \"\",\n  \"operation\": \"get_secret\"\n}",
-                "version": "3.0.0",
+                "version": "3.0.3",
                 "name": "Azure Key Vault v2",
                 "operationTitle": "Get Secret Details",
                 "step_variables": [],
@@ -257,7 +261,7 @@
               "left": "200",
               "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
               "group": null,
-              "uuid": "a0fa28b9-07bc-5c4a-a241-155377edf1e6"
+              "uuid": "9ea62c2e-3da6-5917-85e4-24ce31ce82ef"
             },
             {
               "@type": "WorkflowStep",
@@ -268,13 +272,13 @@
                   {
                     "option": "The current version holds the new value",
                     "condition": "{{ vars.steps.Read_New_Version.data.value == vars.new_value }}",
-                    "step_iri": "/api/3/workflow_steps/789eabce-cbc6-53e6-aa35-1e8543f6aec7",
+                    "step_iri": "/api/3/workflow_steps/3e804c84-82c5-54d2-b5b4-0aec6c2ed1ad",
                     "step_name": "Disable Previous Version"
                   },
                   {
                     "option": "Else",
                     "default": true,
-                    "step_iri": "/api/3/workflow_steps/89eaa3c5-bb20-5082-8506-495ac6ad7d8b",
+                    "step_iri": "/api/3/workflow_steps/6a0a0871-041e-56a6-8375-4ba62f7a2d60",
                     "step_name": "Mark Verify Failed"
                   }
                 ]
@@ -284,7 +288,7 @@
               "left": "200",
               "stepType": "/api/3/workflow_step_types/12254cf5-5db7-4b1a-8cb1-3af081924b28",
               "group": null,
-              "uuid": "12749d97-9e38-599a-ab2f-a651c1d1732c"
+              "uuid": "a50fb0e8-6ff5-543b-b4fb-855e9902629d"
             },
             {
               "@type": "WorkflowStep",
@@ -293,14 +297,14 @@
               "arguments": {
                 "connector": "azure-key-vault-v2",
                 "operation": "update_secret_version",
-                "config": "71dbc9f8-b980-4ba8-bd8f-2a80b24ca467",
+                "config": "",
                 "params": {
                   "secret_name": "{{ vars.secret_name }}",
                   "secret_version": "{{ vars.steps.Read_Current_Version.data.id | replace('/', ' ') | trim | split(' ') | last }}",
                   "enabled": false
                 },
                 "mock_result": "{\n  \"data\": {\n    \"id\": \"https://contoso-kv.vault.azure.net/secrets/example-rotate-target/00000000000000000000000000000001\",\n    \"attributes\": {\n      \"enabled\": false\n    },\n    \"tags\": {}\n  },\n  \"status\": \"success\",\n  \"message\": \"\",\n  \"operation\": \"update_secret_version\"\n}",
-                "version": "3.0.0",
+                "version": "3.0.3",
                 "name": "Azure Key Vault v2",
                 "operationTitle": "Enable or Disable Secret Version",
                 "step_variables": [],
@@ -311,7 +315,7 @@
               "left": "200",
               "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
               "group": null,
-              "uuid": "789eabce-cbc6-53e6-aa35-1e8543f6aec7"
+              "uuid": "3e804c84-82c5-54d2-b5b4-0aec6c2ed1ad"
             },
             {
               "@type": "WorkflowStep",
@@ -327,7 +331,7 @@
               "left": "200",
               "stepType": "/api/3/workflow_step_types/04d0cf46-b6a8-42c4-8683-60a7eaa69e8f",
               "group": null,
-              "uuid": "3974ccce-c7a0-5906-ad85-6138dcbf4573"
+              "uuid": "061418fb-2629-5e1c-ac7e-37d2b6497fa5"
             },
             {
               "@type": "WorkflowStep",
@@ -343,7 +347,7 @@
               "left": "540",
               "stepType": "/api/3/workflow_step_types/04d0cf46-b6a8-42c4-8683-60a7eaa69e8f",
               "group": null,
-              "uuid": "89eaa3c5-bb20-5082-8506-495ac6ad7d8b"
+              "uuid": "6a0a0871-041e-56a6-8375-4ba62f7a2d60"
             },
             {
               "@type": "WorkflowStep",
@@ -354,7 +358,7 @@
                 "operation": "no_op",
                 "config": "",
                 "params": {},
-                "version": "3.7.3",
+                "version": "3.7.2",
                 "name": "Utilities",
                 "operationTitle": "Utils: No Operation",
                 "step_variables": [],
@@ -365,156 +369,156 @@
               "left": "540",
               "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
               "group": null,
-              "uuid": "3389cc4d-ae59-58e6-beaa-0e6da03e4b5a"
+              "uuid": "9973c581-8b32-5ded-b0cb-55b66a062d7e"
             }
           ],
           "routes": [
             {
               "@type": "WorkflowRoute",
               "name": "Start -> Resolve Inputs",
-              "targetStep": "/api/3/workflow_steps/a699141f-9ca1-5a20-af09-7b9188d3d4eb",
-              "sourceStep": "/api/3/workflow_steps/34297944-8119-59c0-99b9-c5efa942f412",
+              "targetStep": "/api/3/workflow_steps/0c28a527-956e-5cf0-a9cc-fe22fca880ab",
+              "sourceStep": "/api/3/workflow_steps/db67bb42-de1a-5681-acc6-cc74f6439559",
               "label": null,
               "isExecuted": false,
               "group": null,
-              "uuid": "b366c908-0c23-57e5-b6f1-11719249463a"
+              "uuid": "7cc2f618-a336-5c0f-ae9d-6e90451b6a37"
             },
             {
               "@type": "WorkflowRoute",
               "name": "Resolve Inputs -> Read Current Version",
-              "targetStep": "/api/3/workflow_steps/739679f7-ec1e-5ae9-8bb4-c0c38d1683c1",
-              "sourceStep": "/api/3/workflow_steps/a699141f-9ca1-5a20-af09-7b9188d3d4eb",
+              "targetStep": "/api/3/workflow_steps/338ac914-f5db-57e2-b4b5-bd1d4202e136",
+              "sourceStep": "/api/3/workflow_steps/0c28a527-956e-5cf0-a9cc-fe22fca880ab",
               "label": null,
               "isExecuted": false,
               "group": null,
-              "uuid": "48e7f3ef-e005-5d3b-842f-679ceb8d1996"
+              "uuid": "c1423c85-7362-55e8-9889-c210592170e6"
             },
             {
               "@type": "WorkflowRoute",
               "name": "Read Current Version -> Secret Exists",
-              "targetStep": "/api/3/workflow_steps/1aad5c88-4cd4-5a15-9592-222e7875dfab",
-              "sourceStep": "/api/3/workflow_steps/739679f7-ec1e-5ae9-8bb4-c0c38d1683c1",
+              "targetStep": "/api/3/workflow_steps/e1e3f399-ef9f-5ae5-82fa-c0c8ca612605",
+              "sourceStep": "/api/3/workflow_steps/338ac914-f5db-57e2-b4b5-bd1d4202e136",
               "label": null,
               "isExecuted": false,
               "group": null,
-              "uuid": "025508e7-efb8-5862-b5ad-63217b3fbd91"
+              "uuid": "ce90d8ea-f921-5ea2-97ff-cd86f4dc639f"
             },
             {
               "@type": "WorkflowRoute",
               "name": "Secret Exists -> Store New Version",
-              "targetStep": "/api/3/workflow_steps/61ab968e-c74d-5ece-a4e0-ec629a14216d",
-              "sourceStep": "/api/3/workflow_steps/1aad5c88-4cd4-5a15-9592-222e7875dfab",
+              "targetStep": "/api/3/workflow_steps/dc31e3b9-94b7-5326-8a0d-c7b2bbeebf0c",
+              "sourceStep": "/api/3/workflow_steps/e1e3f399-ef9f-5ae5-82fa-c0c8ca612605",
               "label": "The secret has a current version",
               "isExecuted": false,
               "group": null,
-              "uuid": "b1ad6adc-d86e-5167-bbc8-bcbd1a05897c"
+              "uuid": "5ea2f6e9-b84c-5412-925b-0940d77560b9"
             },
             {
               "@type": "WorkflowRoute",
               "name": "Secret Exists -> Create Secret",
-              "targetStep": "/api/3/workflow_steps/0833af79-2ea2-57a4-8532-cacc01d9fa8f",
-              "sourceStep": "/api/3/workflow_steps/1aad5c88-4cd4-5a15-9592-222e7875dfab",
+              "targetStep": "/api/3/workflow_steps/0d33da85-2ff8-59fd-a1b8-94fa56c44384",
+              "sourceStep": "/api/3/workflow_steps/e1e3f399-ef9f-5ae5-82fa-c0c8ca612605",
               "label": "Else",
               "isExecuted": false,
               "group": null,
-              "uuid": "d86753ce-ac17-5ba6-ac7b-ce2569992b4c"
+              "uuid": "b918e9ee-1d05-5baf-9c2f-eda73bdceff5"
             },
             {
               "@type": "WorkflowRoute",
               "name": "Create Secret -> Mark Created",
-              "targetStep": "/api/3/workflow_steps/32df76ca-93a9-5e74-8b29-6745f93e7a9a",
-              "sourceStep": "/api/3/workflow_steps/0833af79-2ea2-57a4-8532-cacc01d9fa8f",
+              "targetStep": "/api/3/workflow_steps/fd81cb4c-39ca-5459-9e83-88a45e898bfb",
+              "sourceStep": "/api/3/workflow_steps/0d33da85-2ff8-59fd-a1b8-94fa56c44384",
               "label": null,
               "isExecuted": false,
               "group": null,
-              "uuid": "25d7dd6f-947e-592f-be9d-a8b6e4b27f08"
+              "uuid": "c02aa791-cb01-58b7-b608-c0cd1c2324b7"
             },
             {
               "@type": "WorkflowRoute",
               "name": "Mark Created -> End Rotation",
-              "targetStep": "/api/3/workflow_steps/3389cc4d-ae59-58e6-beaa-0e6da03e4b5a",
-              "sourceStep": "/api/3/workflow_steps/32df76ca-93a9-5e74-8b29-6745f93e7a9a",
+              "targetStep": "/api/3/workflow_steps/9973c581-8b32-5ded-b0cb-55b66a062d7e",
+              "sourceStep": "/api/3/workflow_steps/fd81cb4c-39ca-5459-9e83-88a45e898bfb",
               "label": null,
               "isExecuted": false,
               "group": null,
-              "uuid": "5e94db67-e297-57ef-aaa5-70e24e16daa3"
+              "uuid": "e78624a3-c05c-56d2-9c9e-61ba7e2572b4"
             },
             {
               "@type": "WorkflowRoute",
               "name": "Store New Version -> Read New Version",
-              "targetStep": "/api/3/workflow_steps/a0fa28b9-07bc-5c4a-a241-155377edf1e6",
-              "sourceStep": "/api/3/workflow_steps/61ab968e-c74d-5ece-a4e0-ec629a14216d",
+              "targetStep": "/api/3/workflow_steps/9ea62c2e-3da6-5917-85e4-24ce31ce82ef",
+              "sourceStep": "/api/3/workflow_steps/dc31e3b9-94b7-5326-8a0d-c7b2bbeebf0c",
               "label": null,
               "isExecuted": false,
               "group": null,
-              "uuid": "cd97d532-77e1-5b19-92a1-07727a8d83f2"
+              "uuid": "4c56e742-79e8-5135-88f0-4ba51814aba3"
             },
             {
               "@type": "WorkflowRoute",
               "name": "Read New Version -> New Version Matches",
-              "targetStep": "/api/3/workflow_steps/12749d97-9e38-599a-ab2f-a651c1d1732c",
-              "sourceStep": "/api/3/workflow_steps/a0fa28b9-07bc-5c4a-a241-155377edf1e6",
+              "targetStep": "/api/3/workflow_steps/a50fb0e8-6ff5-543b-b4fb-855e9902629d",
+              "sourceStep": "/api/3/workflow_steps/9ea62c2e-3da6-5917-85e4-24ce31ce82ef",
               "label": null,
               "isExecuted": false,
               "group": null,
-              "uuid": "cef2d47c-2ece-5b8a-a857-9608021853b2"
+              "uuid": "7c016e78-25b9-5aad-b329-1fac82b04cef"
             },
             {
               "@type": "WorkflowRoute",
               "name": "New Version Matches -> Disable Previous Version",
-              "targetStep": "/api/3/workflow_steps/789eabce-cbc6-53e6-aa35-1e8543f6aec7",
-              "sourceStep": "/api/3/workflow_steps/12749d97-9e38-599a-ab2f-a651c1d1732c",
+              "targetStep": "/api/3/workflow_steps/3e804c84-82c5-54d2-b5b4-0aec6c2ed1ad",
+              "sourceStep": "/api/3/workflow_steps/a50fb0e8-6ff5-543b-b4fb-855e9902629d",
               "label": "The current version holds the new value",
               "isExecuted": false,
               "group": null,
-              "uuid": "797f4ab5-abd4-5a6a-865f-f75ac0c0889d"
+              "uuid": "a0b482e0-cb00-5d0a-9205-c1a1a4e1700a"
             },
             {
               "@type": "WorkflowRoute",
               "name": "New Version Matches -> Mark Verify Failed",
-              "targetStep": "/api/3/workflow_steps/89eaa3c5-bb20-5082-8506-495ac6ad7d8b",
-              "sourceStep": "/api/3/workflow_steps/12749d97-9e38-599a-ab2f-a651c1d1732c",
+              "targetStep": "/api/3/workflow_steps/6a0a0871-041e-56a6-8375-4ba62f7a2d60",
+              "sourceStep": "/api/3/workflow_steps/a50fb0e8-6ff5-543b-b4fb-855e9902629d",
               "label": "Else",
               "isExecuted": false,
               "group": null,
-              "uuid": "32361f67-c37e-58e3-8667-814f70cb253a"
+              "uuid": "7dc05f52-5691-5358-a264-97c97ed109f4"
             },
             {
               "@type": "WorkflowRoute",
               "name": "Disable Previous Version -> Mark Rotated",
-              "targetStep": "/api/3/workflow_steps/3974ccce-c7a0-5906-ad85-6138dcbf4573",
-              "sourceStep": "/api/3/workflow_steps/789eabce-cbc6-53e6-aa35-1e8543f6aec7",
+              "targetStep": "/api/3/workflow_steps/061418fb-2629-5e1c-ac7e-37d2b6497fa5",
+              "sourceStep": "/api/3/workflow_steps/3e804c84-82c5-54d2-b5b4-0aec6c2ed1ad",
               "label": null,
               "isExecuted": false,
               "group": null,
-              "uuid": "c8ce7bf8-124f-579f-a32d-da900105c065"
+              "uuid": "12377dc6-bcde-570c-972b-d7edbb6d8591"
             },
             {
               "@type": "WorkflowRoute",
               "name": "Mark Rotated -> End Rotation",
-              "targetStep": "/api/3/workflow_steps/3389cc4d-ae59-58e6-beaa-0e6da03e4b5a",
-              "sourceStep": "/api/3/workflow_steps/3974ccce-c7a0-5906-ad85-6138dcbf4573",
+              "targetStep": "/api/3/workflow_steps/9973c581-8b32-5ded-b0cb-55b66a062d7e",
+              "sourceStep": "/api/3/workflow_steps/061418fb-2629-5e1c-ac7e-37d2b6497fa5",
               "label": null,
               "isExecuted": false,
               "group": null,
-              "uuid": "1490d37d-f879-5a08-9530-e5f1528d4ba0"
+              "uuid": "82326db9-fd8d-5b72-914b-f6bde8b99b4a"
             },
             {
               "@type": "WorkflowRoute",
               "name": "Mark Verify Failed -> End Rotation",
-              "targetStep": "/api/3/workflow_steps/3389cc4d-ae59-58e6-beaa-0e6da03e4b5a",
-              "sourceStep": "/api/3/workflow_steps/89eaa3c5-bb20-5082-8506-495ac6ad7d8b",
+              "targetStep": "/api/3/workflow_steps/9973c581-8b32-5ded-b0cb-55b66a062d7e",
+              "sourceStep": "/api/3/workflow_steps/6a0a0871-041e-56a6-8375-4ba62f7a2d60",
               "label": null,
               "isExecuted": false,
               "group": null,
-              "uuid": "40030736-0a0b-53c9-8995-2db8e2047843"
+              "uuid": "a0bf56a3-d429-5a30-8e25-3ffc22e62510"
             }
           ],
           "groups": [],
           "priority": "/api/3/picklists/9e8d41e4-8ada-4a2c-bd02-07f62c6d0a00",
           "playbookOrigin": null,
           "isEditable": true,
-          "uuid": "236e3c42-7a95-56cb-af81-fc92f870ff67",
+          "uuid": "e0440497-ef9e-5b08-8db2-4887f3ebbcc4",
           "owners": [],
           "isPrivate": false
         },
@@ -533,10 +537,10 @@
             "certificate_name"
           ],
           "synchronous": false,
-          "lastModifyDate": 1795969373,
-          "collection": "/api/3/workflow_collections/6c4bd722-558a-517d-95b5-639659aa14a1",
+          "lastModifyDate": 1796686768,
+          "collection": "/api/3/workflow_collections/0993bb59-dfcd-5d8e-8bef-cd29fa7ec0be",
           "versions": [],
-          "triggerStep": "/api/3/workflow_steps/16368fca-919c-57c6-9cbb-40cea5a6ccaf",
+          "triggerStep": "/api/3/workflow_steps/0e5f13ab-13a1-5734-9f0b-cc8389ef8801",
           "steps": [
             {
               "@type": "WorkflowStep",
@@ -547,7 +551,9 @@
                   {
                     "name": "certificate_name",
                     "type": "string",
-                    "label": "Certificate Name"
+                    "label": "Certificate Name",
+                    "formType": "text",
+                    "dataType": "text"
                   }
                 ],
                 "title": "Run Certificate Inventory",
@@ -587,7 +593,7 @@
               "left": "200",
               "stepType": "/api/3/workflow_step_types/f414d039-bb0d-4e59-9c39-a8f1e880b18a",
               "group": null,
-              "uuid": "16368fca-919c-57c6-9cbb-40cea5a6ccaf"
+              "uuid": "0e5f13ab-13a1-5734-9f0b-cc8389ef8801"
             },
             {
               "@type": "WorkflowStep",
@@ -601,7 +607,7 @@
               "left": "200",
               "stepType": "/api/3/workflow_step_types/04d0cf46-b6a8-42c4-8683-60a7eaa69e8f",
               "group": null,
-              "uuid": "5c7d9ac0-fc1a-5082-9875-b8233ce82f10"
+              "uuid": "5eb443bb-f405-5521-97b4-f173044a70bc"
             },
             {
               "@type": "WorkflowStep",
@@ -610,13 +616,13 @@
               "arguments": {
                 "connector": "azure-key-vault-v2",
                 "operation": "list_certificate",
-                "config": "71dbc9f8-b980-4ba8-bd8f-2a80b24ca467",
+                "config": "",
                 "params": {
                   "include_pending": false,
                   "size": 25
                 },
                 "mock_result": "{\n  \"data\": {\n    \"value\": [\n      {\n        \"id\": \"https://contoso-kv.vault.azure.net/certificates/example-tls-cert\",\n        \"attributes\": {\n          \"enabled\": true\n        },\n        \"tags\": {},\n        \"x5t\": \"REPLACE\"\n      }\n    ]\n  },\n  \"status\": \"success\",\n  \"message\": \"\",\n  \"operation\": \"list_certificate\"\n}",
-                "version": "3.0.0",
+                "version": "3.0.3",
                 "name": "Azure Key Vault v2",
                 "operationTitle": "Get All Certificates",
                 "step_variables": [],
@@ -627,7 +633,7 @@
               "left": "200",
               "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
               "group": null,
-              "uuid": "9ea004a8-2d89-5d75-ab43-f9461958b97a"
+              "uuid": "cfcbd946-240b-5386-820e-68f8fd9e1811"
             },
             {
               "@type": "WorkflowStep",
@@ -638,13 +644,13 @@
                   {
                     "option": "The certificate is in the vault",
                     "condition": "{{ vars.certificate_name in (vars.steps.List_Certificates.data.value | map(attribute='id') | map('split', '/') | map('last') | list) }}",
-                    "step_iri": "/api/3/workflow_steps/f1513a01-a2ff-5336-9655-e3bcff7342ab",
+                    "step_iri": "/api/3/workflow_steps/e2713e3c-9b2a-5421-8102-2964516b2c31",
                     "step_name": "Get Certificate"
                   },
                   {
                     "option": "Else",
                     "default": true,
-                    "step_iri": "/api/3/workflow_steps/896b4409-e91c-5266-a1d0-f051f0704db6",
+                    "step_iri": "/api/3/workflow_steps/cf405777-c73d-51c2-9ec9-4b938485428d",
                     "step_name": "Mark Absent"
                   }
                 ]
@@ -654,7 +660,7 @@
               "left": "200",
               "stepType": "/api/3/workflow_step_types/12254cf5-5db7-4b1a-8cb1-3af081924b28",
               "group": null,
-              "uuid": "6b410fc8-9cca-58e3-9918-a38b4d26fbf1"
+              "uuid": "1b0bcb60-abdc-5bf1-9f99-c0920cfa0b04"
             },
             {
               "@type": "WorkflowStep",
@@ -663,12 +669,12 @@
               "arguments": {
                 "connector": "azure-key-vault-v2",
                 "operation": "get_certificate",
-                "config": "71dbc9f8-b980-4ba8-bd8f-2a80b24ca467",
+                "config": "",
                 "params": {
                   "certificate_name": "{{ vars.certificate_name }}"
                 },
                 "mock_result": "{\n  \"data\": {\n    \"id\": \"https://contoso-kv.vault.azure.net/certificates/example-tls-cert/00000000000000000000000000000001\",\n    \"kid\": \"https://contoso-kv.vault.azure.net/keys/example-tls-cert/00000000000000000000000000000001\",\n    \"cer\": \"REPLACE\",\n    \"attributes\": {\n      \"enabled\": true\n    },\n    \"tags\": {}\n  },\n  \"status\": \"success\",\n  \"message\": \"\",\n  \"operation\": \"get_certificate\"\n}",
-                "version": "3.0.0",
+                "version": "3.0.3",
                 "name": "Azure Key Vault v2",
                 "operationTitle": "Get Certificate Details",
                 "step_variables": [],
@@ -679,7 +685,7 @@
               "left": "200",
               "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
               "group": null,
-              "uuid": "f1513a01-a2ff-5336-9655-e3bcff7342ab"
+              "uuid": "e2713e3c-9b2a-5421-8102-2964516b2c31"
             },
             {
               "@type": "WorkflowStep",
@@ -688,12 +694,12 @@
               "arguments": {
                 "connector": "azure-key-vault-v2",
                 "operation": "get_certificate_policy",
-                "config": "71dbc9f8-b980-4ba8-bd8f-2a80b24ca467",
+                "config": "",
                 "params": {
                   "certificate_name": "{{ vars.certificate_name }}"
                 },
                 "mock_result": "{\n  \"data\": {\n    \"id\": \"https://contoso-kv.vault.azure.net/certificates/example-tls-cert/policy\",\n    \"issuer\": {\n      \"name\": \"Self\"\n    },\n    \"keyProps\": {},\n    \"secretProps\": {},\n    \"x509Props\": {},\n    \"lifetimeActions\": [],\n    \"attributes\": {\n      \"enabled\": true\n    }\n  },\n  \"status\": \"success\",\n  \"message\": \"\",\n  \"operation\": \"get_certificate_policy\"\n}",
-                "version": "3.0.0",
+                "version": "3.0.3",
                 "name": "Azure Key Vault v2",
                 "operationTitle": "Get Certificate Policy",
                 "step_variables": [],
@@ -704,7 +710,7 @@
               "left": "200",
               "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
               "group": null,
-              "uuid": "e0ad4a6d-6d5e-532e-96e9-ea063ff35a59"
+              "uuid": "3ddffb2c-30c0-5bc1-8e87-ae8911196454"
             },
             {
               "@type": "WorkflowStep",
@@ -720,7 +726,7 @@
               "left": "200",
               "stepType": "/api/3/workflow_step_types/04d0cf46-b6a8-42c4-8683-60a7eaa69e8f",
               "group": null,
-              "uuid": "b380f03b-25b4-5afa-8945-e76ec72b83ee"
+              "uuid": "2a18d419-661d-59fa-9c65-8ad3ade24889"
             },
             {
               "@type": "WorkflowStep",
@@ -736,7 +742,7 @@
               "left": "540",
               "stepType": "/api/3/workflow_step_types/04d0cf46-b6a8-42c4-8683-60a7eaa69e8f",
               "group": null,
-              "uuid": "896b4409-e91c-5266-a1d0-f051f0704db6"
+              "uuid": "cf405777-c73d-51c2-9ec9-4b938485428d"
             },
             {
               "@type": "WorkflowStep",
@@ -747,7 +753,7 @@
                 "operation": "no_op",
                 "config": "",
                 "params": {},
-                "version": "3.7.3",
+                "version": "3.7.2",
                 "name": "Utilities",
                 "operationTitle": "Utils: No Operation",
                 "step_variables": [],
@@ -758,106 +764,106 @@
               "left": "540",
               "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
               "group": null,
-              "uuid": "0d98075b-ef3d-5c28-960d-a019d28c74cb"
+              "uuid": "6029aa94-0600-55a8-9934-09475f421861"
             }
           ],
           "routes": [
             {
               "@type": "WorkflowRoute",
               "name": "Start -> Resolve Inputs",
-              "targetStep": "/api/3/workflow_steps/5c7d9ac0-fc1a-5082-9875-b8233ce82f10",
-              "sourceStep": "/api/3/workflow_steps/16368fca-919c-57c6-9cbb-40cea5a6ccaf",
+              "targetStep": "/api/3/workflow_steps/5eb443bb-f405-5521-97b4-f173044a70bc",
+              "sourceStep": "/api/3/workflow_steps/0e5f13ab-13a1-5734-9f0b-cc8389ef8801",
               "label": null,
               "isExecuted": false,
               "group": null,
-              "uuid": "9d74aaaf-72ec-5b6f-bbe0-8f20250f45f8"
+              "uuid": "cc78ac6d-3f7b-5d3d-a8a9-53b18f0bf31b"
             },
             {
               "@type": "WorkflowRoute",
               "name": "Resolve Inputs -> List Certificates",
-              "targetStep": "/api/3/workflow_steps/9ea004a8-2d89-5d75-ab43-f9461958b97a",
-              "sourceStep": "/api/3/workflow_steps/5c7d9ac0-fc1a-5082-9875-b8233ce82f10",
+              "targetStep": "/api/3/workflow_steps/cfcbd946-240b-5386-820e-68f8fd9e1811",
+              "sourceStep": "/api/3/workflow_steps/5eb443bb-f405-5521-97b4-f173044a70bc",
               "label": null,
               "isExecuted": false,
               "group": null,
-              "uuid": "46ea7931-78a3-565c-b034-b6bc3cfbed34"
+              "uuid": "efc6b83a-d51f-5b91-b150-dcbfb5f7f124"
             },
             {
               "@type": "WorkflowRoute",
               "name": "List Certificates -> Certificate Listed",
-              "targetStep": "/api/3/workflow_steps/6b410fc8-9cca-58e3-9918-a38b4d26fbf1",
-              "sourceStep": "/api/3/workflow_steps/9ea004a8-2d89-5d75-ab43-f9461958b97a",
+              "targetStep": "/api/3/workflow_steps/1b0bcb60-abdc-5bf1-9f99-c0920cfa0b04",
+              "sourceStep": "/api/3/workflow_steps/cfcbd946-240b-5386-820e-68f8fd9e1811",
               "label": null,
               "isExecuted": false,
               "group": null,
-              "uuid": "c84bb190-5df3-55ff-a9d3-5d00a4ed2c8f"
+              "uuid": "b22a29cb-0dee-5df4-8c8e-e81b8bdc57f8"
             },
             {
               "@type": "WorkflowRoute",
               "name": "Certificate Listed -> Get Certificate",
-              "targetStep": "/api/3/workflow_steps/f1513a01-a2ff-5336-9655-e3bcff7342ab",
-              "sourceStep": "/api/3/workflow_steps/6b410fc8-9cca-58e3-9918-a38b4d26fbf1",
+              "targetStep": "/api/3/workflow_steps/e2713e3c-9b2a-5421-8102-2964516b2c31",
+              "sourceStep": "/api/3/workflow_steps/1b0bcb60-abdc-5bf1-9f99-c0920cfa0b04",
               "label": "The certificate is in the vault",
               "isExecuted": false,
               "group": null,
-              "uuid": "bacb6708-e09e-50be-9638-a38c35a93a33"
+              "uuid": "a932d67a-f2a2-59c9-aeb6-4596f463639d"
             },
             {
               "@type": "WorkflowRoute",
               "name": "Certificate Listed -> Mark Absent",
-              "targetStep": "/api/3/workflow_steps/896b4409-e91c-5266-a1d0-f051f0704db6",
-              "sourceStep": "/api/3/workflow_steps/6b410fc8-9cca-58e3-9918-a38b4d26fbf1",
+              "targetStep": "/api/3/workflow_steps/cf405777-c73d-51c2-9ec9-4b938485428d",
+              "sourceStep": "/api/3/workflow_steps/1b0bcb60-abdc-5bf1-9f99-c0920cfa0b04",
               "label": "Else",
               "isExecuted": false,
               "group": null,
-              "uuid": "1f042e05-0d5f-5ed9-8b03-e91250f3240d"
+              "uuid": "803997c2-97a6-5d44-b200-82c469434185"
             },
             {
               "@type": "WorkflowRoute",
               "name": "Get Certificate -> Get Certificate Policy",
-              "targetStep": "/api/3/workflow_steps/e0ad4a6d-6d5e-532e-96e9-ea063ff35a59",
-              "sourceStep": "/api/3/workflow_steps/f1513a01-a2ff-5336-9655-e3bcff7342ab",
+              "targetStep": "/api/3/workflow_steps/3ddffb2c-30c0-5bc1-8e87-ae8911196454",
+              "sourceStep": "/api/3/workflow_steps/e2713e3c-9b2a-5421-8102-2964516b2c31",
               "label": null,
               "isExecuted": false,
               "group": null,
-              "uuid": "fec12ea3-ef8f-5594-a966-d8200e5cbfd7"
+              "uuid": "beff7f5b-663d-5bcf-aafa-5ec09bfe9d4a"
             },
             {
               "@type": "WorkflowRoute",
               "name": "Get Certificate Policy -> Mark Present",
-              "targetStep": "/api/3/workflow_steps/b380f03b-25b4-5afa-8945-e76ec72b83ee",
-              "sourceStep": "/api/3/workflow_steps/e0ad4a6d-6d5e-532e-96e9-ea063ff35a59",
+              "targetStep": "/api/3/workflow_steps/2a18d419-661d-59fa-9c65-8ad3ade24889",
+              "sourceStep": "/api/3/workflow_steps/3ddffb2c-30c0-5bc1-8e87-ae8911196454",
               "label": null,
               "isExecuted": false,
               "group": null,
-              "uuid": "cbb8c565-4660-5400-bd83-526923fbff46"
+              "uuid": "9e2e09e5-0589-581d-91ce-c47ac0552edb"
             },
             {
               "@type": "WorkflowRoute",
               "name": "Mark Present -> End Inventory",
-              "targetStep": "/api/3/workflow_steps/0d98075b-ef3d-5c28-960d-a019d28c74cb",
-              "sourceStep": "/api/3/workflow_steps/b380f03b-25b4-5afa-8945-e76ec72b83ee",
+              "targetStep": "/api/3/workflow_steps/6029aa94-0600-55a8-9934-09475f421861",
+              "sourceStep": "/api/3/workflow_steps/2a18d419-661d-59fa-9c65-8ad3ade24889",
               "label": null,
               "isExecuted": false,
               "group": null,
-              "uuid": "5636c673-5cca-564f-9e41-2c9a4f19fcfc"
+              "uuid": "b0af71df-21ab-5ed4-9f32-d8ef041787a5"
             },
             {
               "@type": "WorkflowRoute",
               "name": "Mark Absent -> End Inventory",
-              "targetStep": "/api/3/workflow_steps/0d98075b-ef3d-5c28-960d-a019d28c74cb",
-              "sourceStep": "/api/3/workflow_steps/896b4409-e91c-5266-a1d0-f051f0704db6",
+              "targetStep": "/api/3/workflow_steps/6029aa94-0600-55a8-9934-09475f421861",
+              "sourceStep": "/api/3/workflow_steps/cf405777-c73d-51c2-9ec9-4b938485428d",
               "label": null,
               "isExecuted": false,
               "group": null,
-              "uuid": "db9070db-16b6-5939-ae23-824434fb4856"
+              "uuid": "dff02ac2-f9da-53da-b8de-41aa24ce1e1c"
             }
           ],
           "groups": [],
           "priority": "/api/3/picklists/9e8d41e4-8ada-4a2c-bd02-07f62c6d0a00",
           "playbookOrigin": null,
           "isEditable": true,
-          "uuid": "1e2864fb-0162-5617-a9e5-e89cc26af5bf",
+          "uuid": "decae6d5-79be-5b92-a474-286422aac099",
           "owners": [],
           "isPrivate": false
         },
@@ -877,10 +883,10 @@
             "resource_group_name"
           ],
           "synchronous": false,
-          "lastModifyDate": 1795969373,
-          "collection": "/api/3/workflow_collections/6c4bd722-558a-517d-95b5-639659aa14a1",
+          "lastModifyDate": 1796686768,
+          "collection": "/api/3/workflow_collections/0993bb59-dfcd-5d8e-8bef-cd29fa7ec0be",
           "versions": [],
-          "triggerStep": "/api/3/workflow_steps/bb2a6708-13fc-50d0-b0d1-1195fdb09781",
+          "triggerStep": "/api/3/workflow_steps/9957a1d5-83a8-5f9a-98e8-15c22daf30e1",
           "steps": [
             {
               "@type": "WorkflowStep",
@@ -891,12 +897,16 @@
                   {
                     "name": "vault_name",
                     "type": "string",
-                    "label": "Vault Name"
+                    "label": "Vault Name",
+                    "formType": "text",
+                    "dataType": "text"
                   },
                   {
                     "name": "resource_group_name",
                     "type": "string",
-                    "label": "Resource Group"
+                    "label": "Resource Group",
+                    "formType": "text",
+                    "dataType": "text"
                   }
                 ],
                 "title": "Check Key Vault Presence",
@@ -937,7 +947,7 @@
               "left": "200",
               "stepType": "/api/3/workflow_step_types/f414d039-bb0d-4e59-9c39-a8f1e880b18a",
               "group": null,
-              "uuid": "bb2a6708-13fc-50d0-b0d1-1195fdb09781"
+              "uuid": "9957a1d5-83a8-5f9a-98e8-15c22daf30e1"
             },
             {
               "@type": "WorkflowStep",
@@ -952,7 +962,7 @@
               "left": "200",
               "stepType": "/api/3/workflow_step_types/04d0cf46-b6a8-42c4-8683-60a7eaa69e8f",
               "group": null,
-              "uuid": "bb0af8e0-7f80-5c7e-9786-ea7762f1894c"
+              "uuid": "0c41e40a-4505-57e9-819e-2ee4d458d0cc"
             },
             {
               "@type": "WorkflowStep",
@@ -961,12 +971,12 @@
               "arguments": {
                 "connector": "azure-key-vault-v2",
                 "operation": "list_key_vault",
-                "config": "71dbc9f8-b980-4ba8-bd8f-2a80b24ca467",
+                "config": "",
                 "params": {
                   "size": 25
                 },
                 "mock_result": "{\n  \"data\": {\n    \"value\": [\n      {\n        \"id\": \"/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/rg-contoso-lab/providers/Microsoft.KeyVault/vaults/contoso-kv\",\n        \"name\": \"contoso-kv\",\n        \"type\": \"Microsoft.KeyVault/vaults\",\n        \"location\": \"eastus\"\n      }\n    ]\n  },\n  \"status\": \"success\",\n  \"message\": \"\",\n  \"operation\": \"list_key_vault\"\n}",
-                "version": "3.0.0",
+                "version": "3.0.3",
                 "name": "Azure Key Vault v2",
                 "operationTitle": "List Key Vaults",
                 "step_variables": [],
@@ -977,7 +987,7 @@
               "left": "200",
               "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
               "group": null,
-              "uuid": "e2282c39-e1e6-5e9b-b03a-3663ee6c8c84"
+              "uuid": "73476c42-b95d-5379-a833-b390c3574f8b"
             },
             {
               "@type": "WorkflowStep",
@@ -988,13 +998,13 @@
                   {
                     "option": "The vault is in the subscription",
                     "condition": "{{ vars.vault_name in (vars.steps.List_Vaults.data.value | map(attribute='name') | list) }}",
-                    "step_iri": "/api/3/workflow_steps/33e058da-f319-5d48-9422-78f053bd2bf0",
+                    "step_iri": "/api/3/workflow_steps/1ae24821-29ed-522c-8e93-a92301cdca21",
                     "step_name": "Get Vault"
                   },
                   {
                     "option": "Else",
                     "default": true,
-                    "step_iri": "/api/3/workflow_steps/fa2fa01a-8d9a-55d2-8756-32191c45de83",
+                    "step_iri": "/api/3/workflow_steps/5dc6c73f-af23-5c90-b6de-2208557201af",
                     "step_name": "Mark Absent"
                   }
                 ]
@@ -1004,7 +1014,7 @@
               "left": "200",
               "stepType": "/api/3/workflow_step_types/12254cf5-5db7-4b1a-8cb1-3af081924b28",
               "group": null,
-              "uuid": "ef2a8937-b4d4-54bb-a9c3-1f3e9490ab6c"
+              "uuid": "9f577c96-2406-5d28-9f2d-4cb5e7f65997"
             },
             {
               "@type": "WorkflowStep",
@@ -1013,13 +1023,13 @@
               "arguments": {
                 "connector": "azure-key-vault-v2",
                 "operation": "get_key_vault",
-                "config": "71dbc9f8-b980-4ba8-bd8f-2a80b24ca467",
+                "config": "",
                 "params": {
                   "vault_name": "{{ vars.vault_name }}",
                   "resource_group_name": "{{ vars.resource_group_name }}"
                 },
                 "mock_result": "{\n  \"data\": {\n    \"id\": \"/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/rg-contoso-lab/providers/Microsoft.KeyVault/vaults/contoso-kv\",\n    \"name\": \"contoso-kv\",\n    \"type\": \"Microsoft.KeyVault/vaults\",\n    \"location\": \"eastus\",\n    \"tags\": {},\n    \"properties\": {}\n  },\n  \"status\": \"success\",\n  \"message\": \"\",\n  \"operation\": \"get_key_vault\"\n}",
-                "version": "3.0.0",
+                "version": "3.0.3",
                 "name": "Azure Key Vault v2",
                 "operationTitle": "Get Key Vault",
                 "step_variables": [],
@@ -1030,7 +1040,7 @@
               "left": "200",
               "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
               "group": null,
-              "uuid": "33e058da-f319-5d48-9422-78f053bd2bf0"
+              "uuid": "1ae24821-29ed-522c-8e93-a92301cdca21"
             },
             {
               "@type": "WorkflowStep",
@@ -1046,7 +1056,7 @@
               "left": "200",
               "stepType": "/api/3/workflow_step_types/04d0cf46-b6a8-42c4-8683-60a7eaa69e8f",
               "group": null,
-              "uuid": "bec19541-32ed-5cef-9c98-005a6ad3a387"
+              "uuid": "0b7fa6d1-880a-5584-a0ef-453e8bff41f3"
             },
             {
               "@type": "WorkflowStep",
@@ -1062,7 +1072,7 @@
               "left": "540",
               "stepType": "/api/3/workflow_step_types/04d0cf46-b6a8-42c4-8683-60a7eaa69e8f",
               "group": null,
-              "uuid": "fa2fa01a-8d9a-55d2-8756-32191c45de83"
+              "uuid": "5dc6c73f-af23-5c90-b6de-2208557201af"
             },
             {
               "@type": "WorkflowStep",
@@ -1073,7 +1083,7 @@
                 "operation": "no_op",
                 "config": "",
                 "params": {},
-                "version": "3.7.3",
+                "version": "3.7.2",
                 "name": "Utilities",
                 "operationTitle": "Utils: No Operation",
                 "step_variables": [],
@@ -1084,96 +1094,3399 @@
               "left": "540",
               "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
               "group": null,
-              "uuid": "04b49e3d-c6fe-5032-9999-c9b4c37a11e0"
+              "uuid": "ed27a746-a388-5f41-a41a-19e2e8a71e75"
             }
           ],
           "routes": [
             {
               "@type": "WorkflowRoute",
               "name": "Start -> Resolve Inputs",
-              "targetStep": "/api/3/workflow_steps/bb0af8e0-7f80-5c7e-9786-ea7762f1894c",
-              "sourceStep": "/api/3/workflow_steps/bb2a6708-13fc-50d0-b0d1-1195fdb09781",
+              "targetStep": "/api/3/workflow_steps/0c41e40a-4505-57e9-819e-2ee4d458d0cc",
+              "sourceStep": "/api/3/workflow_steps/9957a1d5-83a8-5f9a-98e8-15c22daf30e1",
               "label": null,
               "isExecuted": false,
               "group": null,
-              "uuid": "46ae5a16-ee0f-51e9-bfb3-c78c782cd216"
+              "uuid": "a805e475-2708-5d37-9412-ca9be128682c"
             },
             {
               "@type": "WorkflowRoute",
               "name": "Resolve Inputs -> List Vaults",
-              "targetStep": "/api/3/workflow_steps/e2282c39-e1e6-5e9b-b03a-3663ee6c8c84",
-              "sourceStep": "/api/3/workflow_steps/bb0af8e0-7f80-5c7e-9786-ea7762f1894c",
+              "targetStep": "/api/3/workflow_steps/73476c42-b95d-5379-a833-b390c3574f8b",
+              "sourceStep": "/api/3/workflow_steps/0c41e40a-4505-57e9-819e-2ee4d458d0cc",
               "label": null,
               "isExecuted": false,
               "group": null,
-              "uuid": "fe5ab9c3-7cb3-5e6a-973c-14130d18916c"
+              "uuid": "819a7431-fe83-525e-ac9e-0dd110b8d4f7"
             },
             {
               "@type": "WorkflowRoute",
               "name": "List Vaults -> Vault Listed",
-              "targetStep": "/api/3/workflow_steps/ef2a8937-b4d4-54bb-a9c3-1f3e9490ab6c",
-              "sourceStep": "/api/3/workflow_steps/e2282c39-e1e6-5e9b-b03a-3663ee6c8c84",
+              "targetStep": "/api/3/workflow_steps/9f577c96-2406-5d28-9f2d-4cb5e7f65997",
+              "sourceStep": "/api/3/workflow_steps/73476c42-b95d-5379-a833-b390c3574f8b",
               "label": null,
               "isExecuted": false,
               "group": null,
-              "uuid": "0b4e6369-e6e3-554f-b6ad-96a1c852b2ba"
+              "uuid": "20829d0e-8ad8-5858-9b8f-e524bae2b6ae"
             },
             {
               "@type": "WorkflowRoute",
               "name": "Vault Listed -> Get Vault",
-              "targetStep": "/api/3/workflow_steps/33e058da-f319-5d48-9422-78f053bd2bf0",
-              "sourceStep": "/api/3/workflow_steps/ef2a8937-b4d4-54bb-a9c3-1f3e9490ab6c",
+              "targetStep": "/api/3/workflow_steps/1ae24821-29ed-522c-8e93-a92301cdca21",
+              "sourceStep": "/api/3/workflow_steps/9f577c96-2406-5d28-9f2d-4cb5e7f65997",
               "label": "The vault is in the subscription",
               "isExecuted": false,
               "group": null,
-              "uuid": "7d574b5f-8959-59e4-bc46-7452b1fa1413"
+              "uuid": "ac27b86a-68d6-531a-a8f8-17520ee1cd8a"
             },
             {
               "@type": "WorkflowRoute",
               "name": "Vault Listed -> Mark Absent",
-              "targetStep": "/api/3/workflow_steps/fa2fa01a-8d9a-55d2-8756-32191c45de83",
-              "sourceStep": "/api/3/workflow_steps/ef2a8937-b4d4-54bb-a9c3-1f3e9490ab6c",
+              "targetStep": "/api/3/workflow_steps/5dc6c73f-af23-5c90-b6de-2208557201af",
+              "sourceStep": "/api/3/workflow_steps/9f577c96-2406-5d28-9f2d-4cb5e7f65997",
               "label": "Else",
               "isExecuted": false,
               "group": null,
-              "uuid": "2e3eed36-40da-5031-9e62-6b3d52523bbf"
+              "uuid": "5528744f-2eaf-5fe1-ad22-9adef00de23c"
             },
             {
               "@type": "WorkflowRoute",
               "name": "Get Vault -> Mark Present",
-              "targetStep": "/api/3/workflow_steps/bec19541-32ed-5cef-9c98-005a6ad3a387",
-              "sourceStep": "/api/3/workflow_steps/33e058da-f319-5d48-9422-78f053bd2bf0",
+              "targetStep": "/api/3/workflow_steps/0b7fa6d1-880a-5584-a0ef-453e8bff41f3",
+              "sourceStep": "/api/3/workflow_steps/1ae24821-29ed-522c-8e93-a92301cdca21",
               "label": null,
               "isExecuted": false,
               "group": null,
-              "uuid": "22f72433-0f38-50f6-a852-832c83be17b3"
+              "uuid": "5722c43b-1534-5125-b961-80558c1807ec"
             },
             {
               "@type": "WorkflowRoute",
               "name": "Mark Present -> End Presence",
-              "targetStep": "/api/3/workflow_steps/04b49e3d-c6fe-5032-9999-c9b4c37a11e0",
-              "sourceStep": "/api/3/workflow_steps/bec19541-32ed-5cef-9c98-005a6ad3a387",
+              "targetStep": "/api/3/workflow_steps/ed27a746-a388-5f41-a41a-19e2e8a71e75",
+              "sourceStep": "/api/3/workflow_steps/0b7fa6d1-880a-5584-a0ef-453e8bff41f3",
               "label": null,
               "isExecuted": false,
               "group": null,
-              "uuid": "63f01c47-09cc-51b8-9c56-6b85738928b0"
+              "uuid": "9be2e024-2842-52c1-894b-fb4e88273f01"
             },
             {
               "@type": "WorkflowRoute",
               "name": "Mark Absent -> End Presence",
-              "targetStep": "/api/3/workflow_steps/04b49e3d-c6fe-5032-9999-c9b4c37a11e0",
-              "sourceStep": "/api/3/workflow_steps/fa2fa01a-8d9a-55d2-8756-32191c45de83",
+              "targetStep": "/api/3/workflow_steps/ed27a746-a388-5f41-a41a-19e2e8a71e75",
+              "sourceStep": "/api/3/workflow_steps/5dc6c73f-af23-5c90-b6de-2208557201af",
               "label": null,
               "isExecuted": false,
               "group": null,
-              "uuid": "10fde178-5c95-50c1-a03e-3dc1c559501b"
+              "uuid": "12cda023-160f-5dbe-bc8f-46cce3a4a038"
             }
           ],
           "groups": [],
           "priority": "/api/3/picklists/9e8d41e4-8ada-4a2c-bd02-07f62c6d0a00",
           "playbookOrigin": null,
           "isEditable": true,
-          "uuid": "d52759e3-e1fc-5c71-898e-15f64441d096",
+          "uuid": "3835dc85-79bf-52d1-9a55-0e5cefbc9ba3",
+          "owners": [],
+          "isPrivate": false
+        },
+        {
+          "@type": "Workflow",
+          "name": "Azure Key Vault v2: Delete Key Vault",
+          "aliasName": null,
+          "tag": "",
+          "recordTags": [],
+          "description": "Runs the Delete Key Vault operation of the Azure Key Vault v2 connector and returns a readable summary. Inputs: vault_name, resource_group_name. Blank optional inputs are sent as empty values, so fill in only what the operation needs.",
+          "isActive": true,
+          "debug": false,
+          "singleRecordExecution": false,
+          "remoteExecutableFlag": 0,
+          "parameters": [
+            "vault_name",
+            "resource_group_name"
+          ],
+          "synchronous": false,
+          "lastModifyDate": 1796686768,
+          "collection": "/api/3/workflow_collections/0993bb59-dfcd-5d8e-8bef-cd29fa7ec0be",
+          "versions": [],
+          "triggerStep": "/api/3/workflow_steps/f001b355-5096-504c-b424-3a5a74f743ac",
+          "steps": [
+            {
+              "@type": "WorkflowStep",
+              "name": "Start",
+              "description": null,
+              "arguments": {
+                "inputVariables": [
+                  {
+                    "name": "vault_name",
+                    "type": "string",
+                    "label": "Vault Name",
+                    "formType": "text",
+                    "dataType": "text"
+                  },
+                  {
+                    "name": "resource_group_name",
+                    "type": "string",
+                    "label": "Resource Group Name",
+                    "formType": "text",
+                    "dataType": "text"
+                  }
+                ],
+                "title": "Azure Key Vault v2: Delete Key Vault",
+                "resources": [
+                  "incidents"
+                ],
+                "route": "35ce13df-7789-502c-9a73-26ffbb160d98",
+                "step_variables": {
+                  "input": {
+                    "params": {
+                      "vault_name": "{{vars.request.data[\"vault_name\"]}}",
+                      "resource_group_name": "{{vars.request.data[\"resource_group_name\"]}}"
+                    },
+                    "records": "{{vars.input.records}}"
+                  }
+                },
+                "triggerOnSource": true,
+                "triggerOnReplicate": false,
+                "noRecordExecution": true,
+                "singleRecordExecution": false,
+                "__triggerLimit": true,
+                "executeButtonText": "Execute",
+                "showToasterMessage": {
+                  "visible": false,
+                  "messageVisible": true
+                },
+                "displayConditions": {
+                  "incidents": {
+                    "sort": [],
+                    "limit": 30,
+                    "logic": "AND",
+                    "filters": []
+                  }
+                }
+              },
+              "status": null,
+              "top": "120",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/f414d039-bb0d-4e59-9c39-a8f1e880b18a",
+              "group": null,
+              "uuid": "f001b355-5096-504c-b424-3a5a74f743ac"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Run Operation",
+              "description": null,
+              "arguments": {
+                "connector": "azure-key-vault-v2",
+                "operation": "delete_key_vault",
+                "params": {
+                  "vault_name": "{{ vars.input.params.vault_name }}",
+                  "resource_group_name": "{{ vars.input.params.resource_group_name }}"
+                },
+                "version": "3.0.3",
+                "name": "Azure Key Vault v2",
+                "operationTitle": "Delete Key Vault",
+                "step_variables": [],
+                "pickFromTenant": false,
+                "config": ""
+              },
+              "status": null,
+              "top": "250",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "4dab1cd5-34e1-5bb0-aef2-bda07b35afcd"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Summarise",
+              "description": null,
+              "arguments": {
+                "summary": "Delete Key Vault result: {{ (vars.steps.Run_Operation.data or vars.steps.Run_Operation) | tojson | truncate(600) }}"
+              },
+              "status": null,
+              "top": "380",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/04d0cf46-b6a8-42c4-8683-60a7eaa69e8f",
+              "group": null,
+              "uuid": "00dfb6c5-7cac-5238-bad2-f8b71df7c1e5"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "End",
+              "description": null,
+              "arguments": {
+                "connector": "cyops_utilities",
+                "operation": "no_op",
+                "config": "",
+                "params": {},
+                "version": "3.7.2",
+                "name": "Utilities",
+                "operationTitle": "Utils: No Operation",
+                "step_variables": [],
+                "pickFromTenant": false
+              },
+              "status": null,
+              "top": "510",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "cd1f8419-f1cf-5835-9a90-aab6a94d322a"
+            }
+          ],
+          "routes": [
+            {
+              "@type": "WorkflowRoute",
+              "name": "Start -> Run Operation",
+              "targetStep": "/api/3/workflow_steps/4dab1cd5-34e1-5bb0-aef2-bda07b35afcd",
+              "sourceStep": "/api/3/workflow_steps/f001b355-5096-504c-b424-3a5a74f743ac",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "5fe7f0fe-03ff-5e3e-bfba-bdea3553e9f4"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Run Operation -> Summarise",
+              "targetStep": "/api/3/workflow_steps/00dfb6c5-7cac-5238-bad2-f8b71df7c1e5",
+              "sourceStep": "/api/3/workflow_steps/4dab1cd5-34e1-5bb0-aef2-bda07b35afcd",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "c8a9b6ae-a571-5320-893c-c26e44b8cf9b"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Summarise -> End",
+              "targetStep": "/api/3/workflow_steps/cd1f8419-f1cf-5835-9a90-aab6a94d322a",
+              "sourceStep": "/api/3/workflow_steps/00dfb6c5-7cac-5238-bad2-f8b71df7c1e5",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "dcb76f68-df6b-5e2b-9410-9aa471e2fd06"
+            }
+          ],
+          "groups": [],
+          "priority": "/api/3/picklists/9e8d41e4-8ada-4a2c-bd02-07f62c6d0a00",
+          "playbookOrigin": null,
+          "isEditable": true,
+          "uuid": "04923129-7b5b-5eee-a3fd-59ff7203f85b",
+          "owners": [],
+          "isPrivate": false
+        },
+        {
+          "@type": "Workflow",
+          "name": "Azure Key Vault v2: Update Vault Access Policies",
+          "aliasName": null,
+          "tag": "",
+          "recordTags": [],
+          "description": "Runs the Update Vault Access Policies operation of the Azure Key Vault v2 connector and returns a readable summary. Inputs: vault_name, resource_group_name, operation_kind, access_policies. Blank optional inputs are sent as empty values, so fill in only what the operation needs.",
+          "isActive": true,
+          "debug": false,
+          "singleRecordExecution": false,
+          "remoteExecutableFlag": 0,
+          "parameters": [
+            "vault_name",
+            "resource_group_name",
+            "operation_kind",
+            "access_policies"
+          ],
+          "synchronous": false,
+          "lastModifyDate": 1796686768,
+          "collection": "/api/3/workflow_collections/0993bb59-dfcd-5d8e-8bef-cd29fa7ec0be",
+          "versions": [],
+          "triggerStep": "/api/3/workflow_steps/0f9c0c2c-b098-5d5b-aaf9-109773770c54",
+          "steps": [
+            {
+              "@type": "WorkflowStep",
+              "name": "Start",
+              "description": null,
+              "arguments": {
+                "inputVariables": [
+                  {
+                    "name": "vault_name",
+                    "type": "string",
+                    "label": "Vault Name",
+                    "formType": "text",
+                    "dataType": "text"
+                  },
+                  {
+                    "name": "resource_group_name",
+                    "type": "string",
+                    "label": "Resource Group Name",
+                    "formType": "text",
+                    "dataType": "text"
+                  },
+                  {
+                    "name": "operation_kind",
+                    "type": "string",
+                    "label": "Operation",
+                    "formType": "text",
+                    "dataType": "text"
+                  },
+                  {
+                    "name": "access_policies",
+                    "type": "string",
+                    "label": "Access Policies",
+                    "formType": "text",
+                    "dataType": "text"
+                  }
+                ],
+                "title": "Azure Key Vault v2: Update Vault Access Policies",
+                "resources": [
+                  "incidents"
+                ],
+                "route": "8ebe73e0-2aeb-5ed9-910e-af7a11e1b81f",
+                "step_variables": {
+                  "input": {
+                    "params": {
+                      "vault_name": "{{vars.request.data[\"vault_name\"]}}",
+                      "resource_group_name": "{{vars.request.data[\"resource_group_name\"]}}",
+                      "operation_kind": "{{vars.request.data[\"operation_kind\"]}}",
+                      "access_policies": "{{vars.request.data[\"access_policies\"]}}"
+                    },
+                    "records": "{{vars.input.records}}"
+                  }
+                },
+                "triggerOnSource": true,
+                "triggerOnReplicate": false,
+                "noRecordExecution": true,
+                "singleRecordExecution": false,
+                "__triggerLimit": true,
+                "executeButtonText": "Execute",
+                "showToasterMessage": {
+                  "visible": false,
+                  "messageVisible": true
+                },
+                "displayConditions": {
+                  "incidents": {
+                    "sort": [],
+                    "limit": 30,
+                    "logic": "AND",
+                    "filters": []
+                  }
+                }
+              },
+              "status": null,
+              "top": "120",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/f414d039-bb0d-4e59-9c39-a8f1e880b18a",
+              "group": null,
+              "uuid": "0f9c0c2c-b098-5d5b-aaf9-109773770c54"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Run Operation",
+              "description": null,
+              "arguments": {
+                "connector": "azure-key-vault-v2",
+                "operation": "update_vault_access_policy",
+                "params": {
+                  "vault_name": "{{ vars.input.params.vault_name }}",
+                  "resource_group_name": "{{ vars.input.params.resource_group_name }}",
+                  "operation_kind": "{{ vars.input.params.operation_kind }}",
+                  "access_policies": "{{ vars.input.params.access_policies }}"
+                },
+                "version": "3.0.3",
+                "name": "Azure Key Vault v2",
+                "operationTitle": "Update Vault Access Policies",
+                "step_variables": [],
+                "pickFromTenant": false,
+                "config": ""
+              },
+              "status": null,
+              "top": "250",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "3d43b88f-626c-5c2f-9aa2-32bcbb0d1e6d"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Summarise",
+              "description": null,
+              "arguments": {
+                "summary": "Update Vault Access Policies result: {{ (vars.steps.Run_Operation.data or vars.steps.Run_Operation) | tojson | truncate(600) }}"
+              },
+              "status": null,
+              "top": "380",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/04d0cf46-b6a8-42c4-8683-60a7eaa69e8f",
+              "group": null,
+              "uuid": "42dd5729-fcb7-5195-8408-72492bb82248"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "End",
+              "description": null,
+              "arguments": {
+                "connector": "cyops_utilities",
+                "operation": "no_op",
+                "config": "",
+                "params": {},
+                "version": "3.7.2",
+                "name": "Utilities",
+                "operationTitle": "Utils: No Operation",
+                "step_variables": [],
+                "pickFromTenant": false
+              },
+              "status": null,
+              "top": "510",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "8629fd14-c0f9-5da4-82ca-cf0cc6536dc9"
+            }
+          ],
+          "routes": [
+            {
+              "@type": "WorkflowRoute",
+              "name": "Start -> Run Operation",
+              "targetStep": "/api/3/workflow_steps/3d43b88f-626c-5c2f-9aa2-32bcbb0d1e6d",
+              "sourceStep": "/api/3/workflow_steps/0f9c0c2c-b098-5d5b-aaf9-109773770c54",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "a799e5a2-161a-5ef0-9904-fe6b75f8827b"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Run Operation -> Summarise",
+              "targetStep": "/api/3/workflow_steps/42dd5729-fcb7-5195-8408-72492bb82248",
+              "sourceStep": "/api/3/workflow_steps/3d43b88f-626c-5c2f-9aa2-32bcbb0d1e6d",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "fc6dffd9-852e-51c0-bd66-5c9b7e604a50"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Summarise -> End",
+              "targetStep": "/api/3/workflow_steps/8629fd14-c0f9-5da4-82ca-cf0cc6536dc9",
+              "sourceStep": "/api/3/workflow_steps/42dd5729-fcb7-5195-8408-72492bb82248",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "9cb353ff-2d38-5360-b827-e7eb793bcd6c"
+            }
+          ],
+          "groups": [],
+          "priority": "/api/3/picklists/9e8d41e4-8ada-4a2c-bd02-07f62c6d0a00",
+          "playbookOrigin": null,
+          "isEditable": true,
+          "uuid": "2dd9b37c-5538-54cb-9add-cc453406241e",
+          "owners": [],
+          "isPrivate": false
+        },
+        {
+          "@type": "Workflow",
+          "name": "Azure Key Vault v2: Get All Keys",
+          "aliasName": null,
+          "tag": "",
+          "recordTags": [],
+          "description": "Runs the Get All Keys operation of the Azure Key Vault v2 connector and returns a readable summary. Inputs: vault_name, size. Blank optional inputs are sent as empty values, so fill in only what the operation needs.",
+          "isActive": true,
+          "debug": false,
+          "singleRecordExecution": false,
+          "remoteExecutableFlag": 0,
+          "parameters": [
+            "vault_name",
+            "size"
+          ],
+          "synchronous": false,
+          "lastModifyDate": 1796686768,
+          "collection": "/api/3/workflow_collections/0993bb59-dfcd-5d8e-8bef-cd29fa7ec0be",
+          "versions": [],
+          "triggerStep": "/api/3/workflow_steps/2f0296ae-5786-5d16-9340-0e4c22e99a1d",
+          "steps": [
+            {
+              "@type": "WorkflowStep",
+              "name": "Start",
+              "description": null,
+              "arguments": {
+                "inputVariables": [
+                  {
+                    "name": "vault_name",
+                    "type": "string",
+                    "label": "Vault Name",
+                    "formType": "text",
+                    "dataType": "text"
+                  },
+                  {
+                    "name": "size",
+                    "type": "integer",
+                    "label": "Page Size",
+                    "formType": "text",
+                    "dataType": "text"
+                  }
+                ],
+                "title": "Azure Key Vault v2: Get All Keys",
+                "resources": [
+                  "incidents"
+                ],
+                "route": "8a78fd51-dbc9-519e-bf94-5a702a16d823",
+                "step_variables": {
+                  "input": {
+                    "params": {
+                      "vault_name": "{{vars.request.data[\"vault_name\"]}}",
+                      "size": "{{vars.request.data[\"size\"]}}"
+                    },
+                    "records": "{{vars.input.records}}"
+                  }
+                },
+                "triggerOnSource": true,
+                "triggerOnReplicate": false,
+                "noRecordExecution": true,
+                "singleRecordExecution": false,
+                "__triggerLimit": true,
+                "executeButtonText": "Execute",
+                "showToasterMessage": {
+                  "visible": false,
+                  "messageVisible": true
+                },
+                "displayConditions": {
+                  "incidents": {
+                    "sort": [],
+                    "limit": 30,
+                    "logic": "AND",
+                    "filters": []
+                  }
+                }
+              },
+              "status": null,
+              "top": "120",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/f414d039-bb0d-4e59-9c39-a8f1e880b18a",
+              "group": null,
+              "uuid": "2f0296ae-5786-5d16-9340-0e4c22e99a1d"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Run Operation",
+              "description": null,
+              "arguments": {
+                "connector": "azure-key-vault-v2",
+                "operation": "list_keys",
+                "params": {
+                  "vault_name": "{{ vars.input.params.vault_name }}",
+                  "size": "{{ vars.input.params.size }}"
+                },
+                "version": "3.0.3",
+                "name": "Azure Key Vault v2",
+                "operationTitle": "Get All Keys",
+                "step_variables": [],
+                "pickFromTenant": false,
+                "config": ""
+              },
+              "status": null,
+              "top": "250",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "37a90a3e-f258-5db4-b852-acb01ecec768"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Summarise",
+              "description": null,
+              "arguments": {
+                "summary": "Get All Keys: {{ (vars.steps.Run_Operation.data or vars.steps.Run_Operation).value | length }} item(s) returned. First: {{ (vars.steps.Run_Operation.data or vars.steps.Run_Operation).value[:3] | tojson | truncate(400) }}"
+              },
+              "status": null,
+              "top": "380",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/04d0cf46-b6a8-42c4-8683-60a7eaa69e8f",
+              "group": null,
+              "uuid": "07d74204-1b9b-5a0c-a490-d613de060a9f"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "End",
+              "description": null,
+              "arguments": {
+                "connector": "cyops_utilities",
+                "operation": "no_op",
+                "config": "",
+                "params": {},
+                "version": "3.7.2",
+                "name": "Utilities",
+                "operationTitle": "Utils: No Operation",
+                "step_variables": [],
+                "pickFromTenant": false
+              },
+              "status": null,
+              "top": "510",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "2f32162d-b208-56a5-837b-fbd91d8b20b9"
+            }
+          ],
+          "routes": [
+            {
+              "@type": "WorkflowRoute",
+              "name": "Start -> Run Operation",
+              "targetStep": "/api/3/workflow_steps/37a90a3e-f258-5db4-b852-acb01ecec768",
+              "sourceStep": "/api/3/workflow_steps/2f0296ae-5786-5d16-9340-0e4c22e99a1d",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "c2a1a57e-23ac-584d-b714-426588acccf0"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Run Operation -> Summarise",
+              "targetStep": "/api/3/workflow_steps/07d74204-1b9b-5a0c-a490-d613de060a9f",
+              "sourceStep": "/api/3/workflow_steps/37a90a3e-f258-5db4-b852-acb01ecec768",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "0d115213-2059-51ba-a327-3d38af051ef3"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Summarise -> End",
+              "targetStep": "/api/3/workflow_steps/2f32162d-b208-56a5-837b-fbd91d8b20b9",
+              "sourceStep": "/api/3/workflow_steps/07d74204-1b9b-5a0c-a490-d613de060a9f",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "ecd169b1-69a4-58c9-a030-e2596d3f1298"
+            }
+          ],
+          "groups": [],
+          "priority": "/api/3/picklists/9e8d41e4-8ada-4a2c-bd02-07f62c6d0a00",
+          "playbookOrigin": null,
+          "isEditable": true,
+          "uuid": "6ccf67aa-2a7e-5541-9455-73218d9194ad",
+          "owners": [],
+          "isPrivate": false
+        },
+        {
+          "@type": "Workflow",
+          "name": "Azure Key Vault v2: Get Key Details",
+          "aliasName": null,
+          "tag": "",
+          "recordTags": [],
+          "description": "Runs the Get Key Details operation of the Azure Key Vault v2 connector and returns a readable summary. Inputs: vault_name, key_name, key_version. Blank optional inputs are sent as empty values, so fill in only what the operation needs.",
+          "isActive": true,
+          "debug": false,
+          "singleRecordExecution": false,
+          "remoteExecutableFlag": 0,
+          "parameters": [
+            "vault_name",
+            "key_name",
+            "key_version"
+          ],
+          "synchronous": false,
+          "lastModifyDate": 1796686768,
+          "collection": "/api/3/workflow_collections/0993bb59-dfcd-5d8e-8bef-cd29fa7ec0be",
+          "versions": [],
+          "triggerStep": "/api/3/workflow_steps/77b10df3-e4ec-5210-aa02-320cfad2bf94",
+          "steps": [
+            {
+              "@type": "WorkflowStep",
+              "name": "Start",
+              "description": null,
+              "arguments": {
+                "inputVariables": [
+                  {
+                    "name": "vault_name",
+                    "type": "string",
+                    "label": "Vault Name",
+                    "formType": "text",
+                    "dataType": "text"
+                  },
+                  {
+                    "name": "key_name",
+                    "type": "string",
+                    "label": "Key Name",
+                    "formType": "text",
+                    "dataType": "text"
+                  },
+                  {
+                    "name": "key_version",
+                    "type": "string",
+                    "label": "Key Version",
+                    "formType": "text",
+                    "dataType": "text"
+                  }
+                ],
+                "title": "Azure Key Vault v2: Get Key Details",
+                "resources": [
+                  "incidents"
+                ],
+                "route": "4d51cab8-9825-5293-8b4a-6fdfdec26da1",
+                "step_variables": {
+                  "input": {
+                    "params": {
+                      "vault_name": "{{vars.request.data[\"vault_name\"]}}",
+                      "key_name": "{{vars.request.data[\"key_name\"]}}",
+                      "key_version": "{{vars.request.data[\"key_version\"]}}"
+                    },
+                    "records": "{{vars.input.records}}"
+                  }
+                },
+                "triggerOnSource": true,
+                "triggerOnReplicate": false,
+                "noRecordExecution": true,
+                "singleRecordExecution": false,
+                "__triggerLimit": true,
+                "executeButtonText": "Execute",
+                "showToasterMessage": {
+                  "visible": false,
+                  "messageVisible": true
+                },
+                "displayConditions": {
+                  "incidents": {
+                    "sort": [],
+                    "limit": 30,
+                    "logic": "AND",
+                    "filters": []
+                  }
+                }
+              },
+              "status": null,
+              "top": "120",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/f414d039-bb0d-4e59-9c39-a8f1e880b18a",
+              "group": null,
+              "uuid": "77b10df3-e4ec-5210-aa02-320cfad2bf94"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Run Operation",
+              "description": null,
+              "arguments": {
+                "connector": "azure-key-vault-v2",
+                "operation": "get_key",
+                "params": {
+                  "vault_name": "{{ vars.input.params.vault_name }}",
+                  "key_name": "{{ vars.input.params.key_name }}",
+                  "key_version": "{{ vars.input.params.key_version }}"
+                },
+                "version": "3.0.3",
+                "name": "Azure Key Vault v2",
+                "operationTitle": "Get Key Details",
+                "step_variables": [],
+                "pickFromTenant": false,
+                "config": ""
+              },
+              "status": null,
+              "top": "250",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "ed17cd62-60d8-558b-bd6d-ae0024971a48"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Summarise",
+              "description": null,
+              "arguments": {
+                "summary": "Get Key Details result: {{ (vars.steps.Run_Operation.data or vars.steps.Run_Operation) | tojson | truncate(600) }}"
+              },
+              "status": null,
+              "top": "380",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/04d0cf46-b6a8-42c4-8683-60a7eaa69e8f",
+              "group": null,
+              "uuid": "ea63e154-0462-537e-98be-36f7cb0c07b9"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "End",
+              "description": null,
+              "arguments": {
+                "connector": "cyops_utilities",
+                "operation": "no_op",
+                "config": "",
+                "params": {},
+                "version": "3.7.2",
+                "name": "Utilities",
+                "operationTitle": "Utils: No Operation",
+                "step_variables": [],
+                "pickFromTenant": false
+              },
+              "status": null,
+              "top": "510",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "e0c9c3bb-6099-5b1a-a4de-f276756ba22a"
+            }
+          ],
+          "routes": [
+            {
+              "@type": "WorkflowRoute",
+              "name": "Start -> Run Operation",
+              "targetStep": "/api/3/workflow_steps/ed17cd62-60d8-558b-bd6d-ae0024971a48",
+              "sourceStep": "/api/3/workflow_steps/77b10df3-e4ec-5210-aa02-320cfad2bf94",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "154a7c17-c77d-54e8-8b53-b058d367cdca"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Run Operation -> Summarise",
+              "targetStep": "/api/3/workflow_steps/ea63e154-0462-537e-98be-36f7cb0c07b9",
+              "sourceStep": "/api/3/workflow_steps/ed17cd62-60d8-558b-bd6d-ae0024971a48",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "47c3dc7a-32d7-53b4-9e3b-b05b26b07fbb"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Summarise -> End",
+              "targetStep": "/api/3/workflow_steps/e0c9c3bb-6099-5b1a-a4de-f276756ba22a",
+              "sourceStep": "/api/3/workflow_steps/ea63e154-0462-537e-98be-36f7cb0c07b9",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "8f082672-e377-5bbd-b650-a15c0464415b"
+            }
+          ],
+          "groups": [],
+          "priority": "/api/3/picklists/9e8d41e4-8ada-4a2c-bd02-07f62c6d0a00",
+          "playbookOrigin": null,
+          "isEditable": true,
+          "uuid": "ecdcfbf2-6a8e-5edf-af76-d51033c6b576",
+          "owners": [],
+          "isPrivate": false
+        },
+        {
+          "@type": "Workflow",
+          "name": "Azure Key Vault v2: Delete Key",
+          "aliasName": null,
+          "tag": "",
+          "recordTags": [],
+          "description": "Runs the Delete Key operation of the Azure Key Vault v2 connector and returns a readable summary. Inputs: vault_name, key_name. Blank optional inputs are sent as empty values, so fill in only what the operation needs.",
+          "isActive": true,
+          "debug": false,
+          "singleRecordExecution": false,
+          "remoteExecutableFlag": 0,
+          "parameters": [
+            "vault_name",
+            "key_name"
+          ],
+          "synchronous": false,
+          "lastModifyDate": 1796686768,
+          "collection": "/api/3/workflow_collections/0993bb59-dfcd-5d8e-8bef-cd29fa7ec0be",
+          "versions": [],
+          "triggerStep": "/api/3/workflow_steps/ee88c88e-f6e8-5acd-a9f8-915f3bfd1c62",
+          "steps": [
+            {
+              "@type": "WorkflowStep",
+              "name": "Start",
+              "description": null,
+              "arguments": {
+                "inputVariables": [
+                  {
+                    "name": "vault_name",
+                    "type": "string",
+                    "label": "Vault Name",
+                    "formType": "text",
+                    "dataType": "text"
+                  },
+                  {
+                    "name": "key_name",
+                    "type": "string",
+                    "label": "Key Name",
+                    "formType": "text",
+                    "dataType": "text"
+                  }
+                ],
+                "title": "Azure Key Vault v2: Delete Key",
+                "resources": [
+                  "incidents"
+                ],
+                "route": "9fdfd074-beb1-5913-b9c2-c45c66f46a5a",
+                "step_variables": {
+                  "input": {
+                    "params": {
+                      "vault_name": "{{vars.request.data[\"vault_name\"]}}",
+                      "key_name": "{{vars.request.data[\"key_name\"]}}"
+                    },
+                    "records": "{{vars.input.records}}"
+                  }
+                },
+                "triggerOnSource": true,
+                "triggerOnReplicate": false,
+                "noRecordExecution": true,
+                "singleRecordExecution": false,
+                "__triggerLimit": true,
+                "executeButtonText": "Execute",
+                "showToasterMessage": {
+                  "visible": false,
+                  "messageVisible": true
+                },
+                "displayConditions": {
+                  "incidents": {
+                    "sort": [],
+                    "limit": 30,
+                    "logic": "AND",
+                    "filters": []
+                  }
+                }
+              },
+              "status": null,
+              "top": "120",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/f414d039-bb0d-4e59-9c39-a8f1e880b18a",
+              "group": null,
+              "uuid": "ee88c88e-f6e8-5acd-a9f8-915f3bfd1c62"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Run Operation",
+              "description": null,
+              "arguments": {
+                "connector": "azure-key-vault-v2",
+                "operation": "delete_key",
+                "params": {
+                  "vault_name": "{{ vars.input.params.vault_name }}",
+                  "key_name": "{{ vars.input.params.key_name }}"
+                },
+                "version": "3.0.3",
+                "name": "Azure Key Vault v2",
+                "operationTitle": "Delete Key",
+                "step_variables": [],
+                "pickFromTenant": false,
+                "config": ""
+              },
+              "status": null,
+              "top": "250",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "3550b068-68fd-5792-b7b4-7f8a87c2c298"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Summarise",
+              "description": null,
+              "arguments": {
+                "summary": "Delete Key result: {{ (vars.steps.Run_Operation.data or vars.steps.Run_Operation) | tojson | truncate(600) }}"
+              },
+              "status": null,
+              "top": "380",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/04d0cf46-b6a8-42c4-8683-60a7eaa69e8f",
+              "group": null,
+              "uuid": "3a775b54-84f6-5a4e-b66a-0a413f12024a"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "End",
+              "description": null,
+              "arguments": {
+                "connector": "cyops_utilities",
+                "operation": "no_op",
+                "config": "",
+                "params": {},
+                "version": "3.7.2",
+                "name": "Utilities",
+                "operationTitle": "Utils: No Operation",
+                "step_variables": [],
+                "pickFromTenant": false
+              },
+              "status": null,
+              "top": "510",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "7ee20f98-00e2-590f-815a-ad438681edcb"
+            }
+          ],
+          "routes": [
+            {
+              "@type": "WorkflowRoute",
+              "name": "Start -> Run Operation",
+              "targetStep": "/api/3/workflow_steps/3550b068-68fd-5792-b7b4-7f8a87c2c298",
+              "sourceStep": "/api/3/workflow_steps/ee88c88e-f6e8-5acd-a9f8-915f3bfd1c62",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "987ee217-90c8-5a50-8837-6f2798a99163"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Run Operation -> Summarise",
+              "targetStep": "/api/3/workflow_steps/3a775b54-84f6-5a4e-b66a-0a413f12024a",
+              "sourceStep": "/api/3/workflow_steps/3550b068-68fd-5792-b7b4-7f8a87c2c298",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "85d99a4f-6114-501f-8d07-a81ba0bbf169"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Summarise -> End",
+              "targetStep": "/api/3/workflow_steps/7ee20f98-00e2-590f-815a-ad438681edcb",
+              "sourceStep": "/api/3/workflow_steps/3a775b54-84f6-5a4e-b66a-0a413f12024a",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "49b1f73b-6b2b-5ced-90e4-2b9167e0b711"
+            }
+          ],
+          "groups": [],
+          "priority": "/api/3/picklists/9e8d41e4-8ada-4a2c-bd02-07f62c6d0a00",
+          "playbookOrigin": null,
+          "isEditable": true,
+          "uuid": "d7031f95-36bb-5700-8bc5-afa6cc22df58",
+          "owners": [],
+          "isPrivate": false
+        },
+        {
+          "@type": "Workflow",
+          "name": "Azure Key Vault v2: Get All Secrets",
+          "aliasName": null,
+          "tag": "",
+          "recordTags": [],
+          "description": "Runs the Get All Secrets operation of the Azure Key Vault v2 connector and returns a readable summary. Inputs: vault_name, size. Blank optional inputs are sent as empty values, so fill in only what the operation needs.",
+          "isActive": true,
+          "debug": false,
+          "singleRecordExecution": false,
+          "remoteExecutableFlag": 0,
+          "parameters": [
+            "vault_name",
+            "size"
+          ],
+          "synchronous": false,
+          "lastModifyDate": 1796686768,
+          "collection": "/api/3/workflow_collections/0993bb59-dfcd-5d8e-8bef-cd29fa7ec0be",
+          "versions": [],
+          "triggerStep": "/api/3/workflow_steps/d7196a2b-1d52-53a0-a07c-e77e92da56f5",
+          "steps": [
+            {
+              "@type": "WorkflowStep",
+              "name": "Start",
+              "description": null,
+              "arguments": {
+                "inputVariables": [
+                  {
+                    "name": "vault_name",
+                    "type": "string",
+                    "label": "Vault Name",
+                    "formType": "text",
+                    "dataType": "text"
+                  },
+                  {
+                    "name": "size",
+                    "type": "integer",
+                    "label": "Page Size",
+                    "formType": "text",
+                    "dataType": "text"
+                  }
+                ],
+                "title": "Azure Key Vault v2: Get All Secrets",
+                "resources": [
+                  "incidents"
+                ],
+                "route": "d98a6cb4-f896-50bd-8696-7283348a8bc1",
+                "step_variables": {
+                  "input": {
+                    "params": {
+                      "vault_name": "{{vars.request.data[\"vault_name\"]}}",
+                      "size": "{{vars.request.data[\"size\"]}}"
+                    },
+                    "records": "{{vars.input.records}}"
+                  }
+                },
+                "triggerOnSource": true,
+                "triggerOnReplicate": false,
+                "noRecordExecution": true,
+                "singleRecordExecution": false,
+                "__triggerLimit": true,
+                "executeButtonText": "Execute",
+                "showToasterMessage": {
+                  "visible": false,
+                  "messageVisible": true
+                },
+                "displayConditions": {
+                  "incidents": {
+                    "sort": [],
+                    "limit": 30,
+                    "logic": "AND",
+                    "filters": []
+                  }
+                }
+              },
+              "status": null,
+              "top": "120",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/f414d039-bb0d-4e59-9c39-a8f1e880b18a",
+              "group": null,
+              "uuid": "d7196a2b-1d52-53a0-a07c-e77e92da56f5"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Run Operation",
+              "description": null,
+              "arguments": {
+                "connector": "azure-key-vault-v2",
+                "operation": "list_secret",
+                "params": {
+                  "vault_name": "{{ vars.input.params.vault_name }}",
+                  "size": "{{ vars.input.params.size }}"
+                },
+                "version": "3.0.3",
+                "name": "Azure Key Vault v2",
+                "operationTitle": "Get All Secrets",
+                "step_variables": [],
+                "pickFromTenant": false,
+                "config": ""
+              },
+              "status": null,
+              "top": "250",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "3750d46b-b771-5230-a98b-eb6eb9162384"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Summarise",
+              "description": null,
+              "arguments": {
+                "summary": "Get All Secrets: {{ (vars.steps.Run_Operation.data or vars.steps.Run_Operation).value | length }} item(s) returned. First: {{ (vars.steps.Run_Operation.data or vars.steps.Run_Operation).value[:3] | tojson | truncate(400) }}"
+              },
+              "status": null,
+              "top": "380",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/04d0cf46-b6a8-42c4-8683-60a7eaa69e8f",
+              "group": null,
+              "uuid": "af434fb6-013f-5c16-a734-c0073dffd60a"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "End",
+              "description": null,
+              "arguments": {
+                "connector": "cyops_utilities",
+                "operation": "no_op",
+                "config": "",
+                "params": {},
+                "version": "3.7.2",
+                "name": "Utilities",
+                "operationTitle": "Utils: No Operation",
+                "step_variables": [],
+                "pickFromTenant": false
+              },
+              "status": null,
+              "top": "510",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "45ed8d98-40d9-5412-907a-a558066432b8"
+            }
+          ],
+          "routes": [
+            {
+              "@type": "WorkflowRoute",
+              "name": "Start -> Run Operation",
+              "targetStep": "/api/3/workflow_steps/3750d46b-b771-5230-a98b-eb6eb9162384",
+              "sourceStep": "/api/3/workflow_steps/d7196a2b-1d52-53a0-a07c-e77e92da56f5",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "eebb47da-7a33-5359-a3cd-2ee96db8459f"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Run Operation -> Summarise",
+              "targetStep": "/api/3/workflow_steps/af434fb6-013f-5c16-a734-c0073dffd60a",
+              "sourceStep": "/api/3/workflow_steps/3750d46b-b771-5230-a98b-eb6eb9162384",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "32f891cc-0728-509c-aa0d-63eea7b6c36a"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Summarise -> End",
+              "targetStep": "/api/3/workflow_steps/45ed8d98-40d9-5412-907a-a558066432b8",
+              "sourceStep": "/api/3/workflow_steps/af434fb6-013f-5c16-a734-c0073dffd60a",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "c624b44c-4f53-5e2d-83b4-a91c991bbd6b"
+            }
+          ],
+          "groups": [],
+          "priority": "/api/3/picklists/9e8d41e4-8ada-4a2c-bd02-07f62c6d0a00",
+          "playbookOrigin": null,
+          "isEditable": true,
+          "uuid": "00495354-d21c-5213-a687-83816206e02c",
+          "owners": [],
+          "isPrivate": false
+        },
+        {
+          "@type": "Workflow",
+          "name": "Azure Key Vault v2: Delete Secret",
+          "aliasName": null,
+          "tag": "",
+          "recordTags": [],
+          "description": "Runs the Delete Secret operation of the Azure Key Vault v2 connector and returns a readable summary. Inputs: vault_name, secret_name. Blank optional inputs are sent as empty values, so fill in only what the operation needs.",
+          "isActive": true,
+          "debug": false,
+          "singleRecordExecution": false,
+          "remoteExecutableFlag": 0,
+          "parameters": [
+            "vault_name",
+            "secret_name"
+          ],
+          "synchronous": false,
+          "lastModifyDate": 1796686768,
+          "collection": "/api/3/workflow_collections/0993bb59-dfcd-5d8e-8bef-cd29fa7ec0be",
+          "versions": [],
+          "triggerStep": "/api/3/workflow_steps/e6921ae4-5ed9-59b8-9316-56cb55642c49",
+          "steps": [
+            {
+              "@type": "WorkflowStep",
+              "name": "Start",
+              "description": null,
+              "arguments": {
+                "inputVariables": [
+                  {
+                    "name": "vault_name",
+                    "type": "string",
+                    "label": "Vault Name",
+                    "formType": "text",
+                    "dataType": "text"
+                  },
+                  {
+                    "name": "secret_name",
+                    "type": "string",
+                    "label": "Secret Name",
+                    "formType": "text",
+                    "dataType": "text"
+                  }
+                ],
+                "title": "Azure Key Vault v2: Delete Secret",
+                "resources": [
+                  "incidents"
+                ],
+                "route": "69261266-1ba3-528b-8ddb-55b1d9215e78",
+                "step_variables": {
+                  "input": {
+                    "params": {
+                      "vault_name": "{{vars.request.data[\"vault_name\"]}}",
+                      "secret_name": "{{vars.request.data[\"secret_name\"]}}"
+                    },
+                    "records": "{{vars.input.records}}"
+                  }
+                },
+                "triggerOnSource": true,
+                "triggerOnReplicate": false,
+                "noRecordExecution": true,
+                "singleRecordExecution": false,
+                "__triggerLimit": true,
+                "executeButtonText": "Execute",
+                "showToasterMessage": {
+                  "visible": false,
+                  "messageVisible": true
+                },
+                "displayConditions": {
+                  "incidents": {
+                    "sort": [],
+                    "limit": 30,
+                    "logic": "AND",
+                    "filters": []
+                  }
+                }
+              },
+              "status": null,
+              "top": "120",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/f414d039-bb0d-4e59-9c39-a8f1e880b18a",
+              "group": null,
+              "uuid": "e6921ae4-5ed9-59b8-9316-56cb55642c49"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Run Operation",
+              "description": null,
+              "arguments": {
+                "connector": "azure-key-vault-v2",
+                "operation": "delete_secret",
+                "params": {
+                  "vault_name": "{{ vars.input.params.vault_name }}",
+                  "secret_name": "{{ vars.input.params.secret_name }}"
+                },
+                "version": "3.0.3",
+                "name": "Azure Key Vault v2",
+                "operationTitle": "Delete Secret",
+                "step_variables": [],
+                "pickFromTenant": false,
+                "config": ""
+              },
+              "status": null,
+              "top": "250",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "296f86de-3c78-5233-8c6a-c119b63807c4"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Summarise",
+              "description": null,
+              "arguments": {
+                "summary": "Delete Secret result: {{ (vars.steps.Run_Operation.data or vars.steps.Run_Operation) | tojson | truncate(600) }}"
+              },
+              "status": null,
+              "top": "380",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/04d0cf46-b6a8-42c4-8683-60a7eaa69e8f",
+              "group": null,
+              "uuid": "be88991b-0eb2-57fc-ba35-28272040d76e"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "End",
+              "description": null,
+              "arguments": {
+                "connector": "cyops_utilities",
+                "operation": "no_op",
+                "config": "",
+                "params": {},
+                "version": "3.7.2",
+                "name": "Utilities",
+                "operationTitle": "Utils: No Operation",
+                "step_variables": [],
+                "pickFromTenant": false
+              },
+              "status": null,
+              "top": "510",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "075c1816-80a7-5879-9fd2-2bbcfa4e354b"
+            }
+          ],
+          "routes": [
+            {
+              "@type": "WorkflowRoute",
+              "name": "Start -> Run Operation",
+              "targetStep": "/api/3/workflow_steps/296f86de-3c78-5233-8c6a-c119b63807c4",
+              "sourceStep": "/api/3/workflow_steps/e6921ae4-5ed9-59b8-9316-56cb55642c49",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "ce98e9c7-73d9-5578-8bd8-9aed3c4622f7"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Run Operation -> Summarise",
+              "targetStep": "/api/3/workflow_steps/be88991b-0eb2-57fc-ba35-28272040d76e",
+              "sourceStep": "/api/3/workflow_steps/296f86de-3c78-5233-8c6a-c119b63807c4",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "6dcfb92f-8122-5649-a010-7d82a4fcc4c0"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Summarise -> End",
+              "targetStep": "/api/3/workflow_steps/075c1816-80a7-5879-9fd2-2bbcfa4e354b",
+              "sourceStep": "/api/3/workflow_steps/be88991b-0eb2-57fc-ba35-28272040d76e",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "691a152e-04bb-5ab4-a482-0cdfbd58e4cb"
+            }
+          ],
+          "groups": [],
+          "priority": "/api/3/picklists/9e8d41e4-8ada-4a2c-bd02-07f62c6d0a00",
+          "playbookOrigin": null,
+          "isEditable": true,
+          "uuid": "8854f23b-fa7f-55dd-bc92-a73e73e55a22",
+          "owners": [],
+          "isPrivate": false
+        },
+        {
+          "@type": "Workflow",
+          "name": "Azure Key Vault v2: Delete Certificate",
+          "aliasName": null,
+          "tag": "",
+          "recordTags": [],
+          "description": "Runs the Delete Certificate operation of the Azure Key Vault v2 connector and returns a readable summary. Inputs: vault_name, certificate_name. Blank optional inputs are sent as empty values, so fill in only what the operation needs.",
+          "isActive": true,
+          "debug": false,
+          "singleRecordExecution": false,
+          "remoteExecutableFlag": 0,
+          "parameters": [
+            "vault_name",
+            "certificate_name"
+          ],
+          "synchronous": false,
+          "lastModifyDate": 1796686768,
+          "collection": "/api/3/workflow_collections/0993bb59-dfcd-5d8e-8bef-cd29fa7ec0be",
+          "versions": [],
+          "triggerStep": "/api/3/workflow_steps/33e721eb-54e8-5f73-b90a-f705622abc7e",
+          "steps": [
+            {
+              "@type": "WorkflowStep",
+              "name": "Start",
+              "description": null,
+              "arguments": {
+                "inputVariables": [
+                  {
+                    "name": "vault_name",
+                    "type": "string",
+                    "label": "Vault Name",
+                    "formType": "text",
+                    "dataType": "text"
+                  },
+                  {
+                    "name": "certificate_name",
+                    "type": "string",
+                    "label": "Certificate Name",
+                    "formType": "text",
+                    "dataType": "text"
+                  }
+                ],
+                "title": "Azure Key Vault v2: Delete Certificate",
+                "resources": [
+                  "incidents"
+                ],
+                "route": "4d4b3ee1-dd72-5f90-8e0d-9031ef69b90c",
+                "step_variables": {
+                  "input": {
+                    "params": {
+                      "vault_name": "{{vars.request.data[\"vault_name\"]}}",
+                      "certificate_name": "{{vars.request.data[\"certificate_name\"]}}"
+                    },
+                    "records": "{{vars.input.records}}"
+                  }
+                },
+                "triggerOnSource": true,
+                "triggerOnReplicate": false,
+                "noRecordExecution": true,
+                "singleRecordExecution": false,
+                "__triggerLimit": true,
+                "executeButtonText": "Execute",
+                "showToasterMessage": {
+                  "visible": false,
+                  "messageVisible": true
+                },
+                "displayConditions": {
+                  "incidents": {
+                    "sort": [],
+                    "limit": 30,
+                    "logic": "AND",
+                    "filters": []
+                  }
+                }
+              },
+              "status": null,
+              "top": "120",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/f414d039-bb0d-4e59-9c39-a8f1e880b18a",
+              "group": null,
+              "uuid": "33e721eb-54e8-5f73-b90a-f705622abc7e"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Run Operation",
+              "description": null,
+              "arguments": {
+                "connector": "azure-key-vault-v2",
+                "operation": "delete_certificate",
+                "params": {
+                  "vault_name": "{{ vars.input.params.vault_name }}",
+                  "certificate_name": "{{ vars.input.params.certificate_name }}"
+                },
+                "version": "3.0.3",
+                "name": "Azure Key Vault v2",
+                "operationTitle": "Delete Certificate",
+                "step_variables": [],
+                "pickFromTenant": false,
+                "config": ""
+              },
+              "status": null,
+              "top": "250",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "c81bf93d-09a8-5e17-9225-190ef59f135c"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Summarise",
+              "description": null,
+              "arguments": {
+                "summary": "Delete Certificate result: {{ (vars.steps.Run_Operation.data or vars.steps.Run_Operation) | tojson | truncate(600) }}"
+              },
+              "status": null,
+              "top": "380",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/04d0cf46-b6a8-42c4-8683-60a7eaa69e8f",
+              "group": null,
+              "uuid": "538afa3b-45a5-571c-981e-0d815609f958"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "End",
+              "description": null,
+              "arguments": {
+                "connector": "cyops_utilities",
+                "operation": "no_op",
+                "config": "",
+                "params": {},
+                "version": "3.7.2",
+                "name": "Utilities",
+                "operationTitle": "Utils: No Operation",
+                "step_variables": [],
+                "pickFromTenant": false
+              },
+              "status": null,
+              "top": "510",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "b4c9f7c4-7602-572a-ab88-c1330ff65be4"
+            }
+          ],
+          "routes": [
+            {
+              "@type": "WorkflowRoute",
+              "name": "Start -> Run Operation",
+              "targetStep": "/api/3/workflow_steps/c81bf93d-09a8-5e17-9225-190ef59f135c",
+              "sourceStep": "/api/3/workflow_steps/33e721eb-54e8-5f73-b90a-f705622abc7e",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "7c8e3843-c42c-550f-8042-b8a66d42c5a4"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Run Operation -> Summarise",
+              "targetStep": "/api/3/workflow_steps/538afa3b-45a5-571c-981e-0d815609f958",
+              "sourceStep": "/api/3/workflow_steps/c81bf93d-09a8-5e17-9225-190ef59f135c",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "1087ec52-acb5-53a2-aead-57349cebd31b"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Summarise -> End",
+              "targetStep": "/api/3/workflow_steps/b4c9f7c4-7602-572a-ab88-c1330ff65be4",
+              "sourceStep": "/api/3/workflow_steps/538afa3b-45a5-571c-981e-0d815609f958",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "accd08ad-0aae-5727-929c-bf7492ecd457"
+            }
+          ],
+          "groups": [],
+          "priority": "/api/3/picklists/9e8d41e4-8ada-4a2c-bd02-07f62c6d0a00",
+          "playbookOrigin": null,
+          "isEditable": true,
+          "uuid": "a5222c00-f5f4-5ab9-b455-72189dfd56d6",
+          "owners": [],
+          "isPrivate": false
+        },
+        {
+          "@type": "Workflow",
+          "name": "Azure Key Vault v2: Get Versions",
+          "aliasName": null,
+          "tag": "",
+          "recordTags": [],
+          "description": "Runs the Get Versions operation of the Azure Key Vault v2 connector and returns a readable summary. Inputs: vault_name, object_type, name, size. Blank optional inputs are sent as empty values, so fill in only what the operation needs.",
+          "isActive": true,
+          "debug": false,
+          "singleRecordExecution": false,
+          "remoteExecutableFlag": 0,
+          "parameters": [
+            "vault_name",
+            "object_type",
+            "name",
+            "size"
+          ],
+          "synchronous": false,
+          "lastModifyDate": 1796686768,
+          "collection": "/api/3/workflow_collections/0993bb59-dfcd-5d8e-8bef-cd29fa7ec0be",
+          "versions": [],
+          "triggerStep": "/api/3/workflow_steps/0ddb0cf2-5857-5aee-823e-ec722e301ab7",
+          "steps": [
+            {
+              "@type": "WorkflowStep",
+              "name": "Start",
+              "description": null,
+              "arguments": {
+                "inputVariables": [
+                  {
+                    "name": "vault_name",
+                    "type": "string",
+                    "label": "Vault Name",
+                    "formType": "text",
+                    "dataType": "text"
+                  },
+                  {
+                    "name": "object_type",
+                    "type": "string",
+                    "label": "Object Type",
+                    "formType": "text",
+                    "dataType": "text"
+                  },
+                  {
+                    "name": "name",
+                    "type": "string",
+                    "label": "Object Name",
+                    "formType": "text",
+                    "dataType": "text"
+                  },
+                  {
+                    "name": "size",
+                    "type": "integer",
+                    "label": "Page Size",
+                    "formType": "text",
+                    "dataType": "text"
+                  }
+                ],
+                "title": "Azure Key Vault v2: Get Versions",
+                "resources": [
+                  "incidents"
+                ],
+                "route": "912a18e0-3c6c-56cb-b908-8ccf32fa5a45",
+                "step_variables": {
+                  "input": {
+                    "params": {
+                      "vault_name": "{{vars.request.data[\"vault_name\"]}}",
+                      "object_type": "{{vars.request.data[\"object_type\"]}}",
+                      "name": "{{vars.request.data[\"name\"]}}",
+                      "size": "{{vars.request.data[\"size\"]}}"
+                    },
+                    "records": "{{vars.input.records}}"
+                  }
+                },
+                "triggerOnSource": true,
+                "triggerOnReplicate": false,
+                "noRecordExecution": true,
+                "singleRecordExecution": false,
+                "__triggerLimit": true,
+                "executeButtonText": "Execute",
+                "showToasterMessage": {
+                  "visible": false,
+                  "messageVisible": true
+                },
+                "displayConditions": {
+                  "incidents": {
+                    "sort": [],
+                    "limit": 30,
+                    "logic": "AND",
+                    "filters": []
+                  }
+                }
+              },
+              "status": null,
+              "top": "120",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/f414d039-bb0d-4e59-9c39-a8f1e880b18a",
+              "group": null,
+              "uuid": "0ddb0cf2-5857-5aee-823e-ec722e301ab7"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Run Operation",
+              "description": null,
+              "arguments": {
+                "connector": "azure-key-vault-v2",
+                "operation": "get_versions",
+                "params": {
+                  "vault_name": "{{ vars.input.params.vault_name }}",
+                  "object_type": "{{ vars.input.params.object_type }}",
+                  "name": "{{ vars.input.params.name }}",
+                  "size": "{{ vars.input.params.size }}"
+                },
+                "version": "3.0.3",
+                "name": "Azure Key Vault v2",
+                "operationTitle": "Get Versions",
+                "step_variables": [],
+                "pickFromTenant": false,
+                "config": ""
+              },
+              "status": null,
+              "top": "250",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "9a06547c-a226-5be0-9e72-12fed9732117"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Summarise",
+              "description": null,
+              "arguments": {
+                "summary": "Get Versions: {{ (vars.steps.Run_Operation.data or vars.steps.Run_Operation).value | length }} item(s) returned. First: {{ (vars.steps.Run_Operation.data or vars.steps.Run_Operation).value[:3] | tojson | truncate(400) }}"
+              },
+              "status": null,
+              "top": "380",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/04d0cf46-b6a8-42c4-8683-60a7eaa69e8f",
+              "group": null,
+              "uuid": "5c78d86f-a859-5cb8-a179-17f981f0b6cf"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "End",
+              "description": null,
+              "arguments": {
+                "connector": "cyops_utilities",
+                "operation": "no_op",
+                "config": "",
+                "params": {},
+                "version": "3.7.2",
+                "name": "Utilities",
+                "operationTitle": "Utils: No Operation",
+                "step_variables": [],
+                "pickFromTenant": false
+              },
+              "status": null,
+              "top": "510",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "ce1fbd0b-d537-53b0-9c9c-57acd4ce021c"
+            }
+          ],
+          "routes": [
+            {
+              "@type": "WorkflowRoute",
+              "name": "Start -> Run Operation",
+              "targetStep": "/api/3/workflow_steps/9a06547c-a226-5be0-9e72-12fed9732117",
+              "sourceStep": "/api/3/workflow_steps/0ddb0cf2-5857-5aee-823e-ec722e301ab7",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "46d7c489-fe7a-51b7-84bd-09232ba5d15d"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Run Operation -> Summarise",
+              "targetStep": "/api/3/workflow_steps/5c78d86f-a859-5cb8-a179-17f981f0b6cf",
+              "sourceStep": "/api/3/workflow_steps/9a06547c-a226-5be0-9e72-12fed9732117",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "68400ad1-dce8-5dad-b9e1-5393d4608036"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Summarise -> End",
+              "targetStep": "/api/3/workflow_steps/ce1fbd0b-d537-53b0-9c9c-57acd4ce021c",
+              "sourceStep": "/api/3/workflow_steps/5c78d86f-a859-5cb8-a179-17f981f0b6cf",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "58efdeae-ba96-5e52-8af3-bb16508fe223"
+            }
+          ],
+          "groups": [],
+          "priority": "/api/3/picklists/9e8d41e4-8ada-4a2c-bd02-07f62c6d0a00",
+          "playbookOrigin": null,
+          "isEditable": true,
+          "uuid": "5146c133-e4e9-5d89-a486-823b0e3241e1",
+          "owners": [],
+          "isPrivate": false
+        },
+        {
+          "@type": "Workflow",
+          "name": "Azure Key Vault v2: Get Credentials",
+          "aliasName": null,
+          "tag": "",
+          "recordTags": [],
+          "description": "Runs the Get Credentials operation of the Azure Key Vault v2 connector and returns a readable summary. Inputs: none. Blank optional inputs are sent as empty values, so fill in only what the operation needs.",
+          "isActive": true,
+          "debug": false,
+          "singleRecordExecution": false,
+          "remoteExecutableFlag": 0,
+          "parameters": [],
+          "synchronous": false,
+          "lastModifyDate": 1796686768,
+          "collection": "/api/3/workflow_collections/0993bb59-dfcd-5d8e-8bef-cd29fa7ec0be",
+          "versions": [],
+          "triggerStep": "/api/3/workflow_steps/86c2f073-973d-507f-9df0-61741f92619b",
+          "steps": [
+            {
+              "@type": "WorkflowStep",
+              "name": "Start",
+              "description": null,
+              "arguments": {
+                "title": "Azure Key Vault v2: Get Credentials",
+                "resources": [
+                  "incidents"
+                ],
+                "route": "a495951b-ed72-5668-85fb-db79a256a0f1",
+                "inputVariables": [],
+                "step_variables": {
+                  "input": {
+                    "params": [],
+                    "records": "{{vars.input.records}}"
+                  }
+                },
+                "triggerOnSource": true,
+                "triggerOnReplicate": false,
+                "noRecordExecution": true,
+                "singleRecordExecution": false,
+                "__triggerLimit": true,
+                "executeButtonText": "Execute",
+                "showToasterMessage": {
+                  "visible": false,
+                  "messageVisible": true
+                },
+                "displayConditions": {
+                  "incidents": {
+                    "sort": [],
+                    "limit": 30,
+                    "logic": "AND",
+                    "filters": []
+                  }
+                }
+              },
+              "status": null,
+              "top": "120",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/f414d039-bb0d-4e59-9c39-a8f1e880b18a",
+              "group": null,
+              "uuid": "86c2f073-973d-507f-9df0-61741f92619b"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Run Operation",
+              "description": null,
+              "arguments": {
+                "connector": "azure-key-vault-v2",
+                "operation": "get_credentials",
+                "version": "3.0.3",
+                "name": "Azure Key Vault v2",
+                "operationTitle": "Get Credentials",
+                "step_variables": [],
+                "pickFromTenant": false,
+                "config": ""
+              },
+              "status": null,
+              "top": "250",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "cf96b093-178e-5d50-b352-f11f63d95a33"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Summarise",
+              "description": null,
+              "arguments": {
+                "summary": "Get Credentials result: {{ (vars.steps.Run_Operation.data or vars.steps.Run_Operation) | tojson | truncate(600) }}"
+              },
+              "status": null,
+              "top": "380",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/04d0cf46-b6a8-42c4-8683-60a7eaa69e8f",
+              "group": null,
+              "uuid": "148d12c2-768b-5c1f-a1b5-cf20c0f54eda"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "End",
+              "description": null,
+              "arguments": {
+                "connector": "cyops_utilities",
+                "operation": "no_op",
+                "config": "",
+                "params": {},
+                "version": "3.7.2",
+                "name": "Utilities",
+                "operationTitle": "Utils: No Operation",
+                "step_variables": [],
+                "pickFromTenant": false
+              },
+              "status": null,
+              "top": "510",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "145403b5-ab2f-526c-bb51-8dc15a9b496b"
+            }
+          ],
+          "routes": [
+            {
+              "@type": "WorkflowRoute",
+              "name": "Start -> Run Operation",
+              "targetStep": "/api/3/workflow_steps/cf96b093-178e-5d50-b352-f11f63d95a33",
+              "sourceStep": "/api/3/workflow_steps/86c2f073-973d-507f-9df0-61741f92619b",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "754dc84d-143b-5a9f-a590-113045f4dfd0"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Run Operation -> Summarise",
+              "targetStep": "/api/3/workflow_steps/148d12c2-768b-5c1f-a1b5-cf20c0f54eda",
+              "sourceStep": "/api/3/workflow_steps/cf96b093-178e-5d50-b352-f11f63d95a33",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "ab878c6e-650c-537e-a4a7-fe0215ea71b6"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Summarise -> End",
+              "targetStep": "/api/3/workflow_steps/145403b5-ab2f-526c-bb51-8dc15a9b496b",
+              "sourceStep": "/api/3/workflow_steps/148d12c2-768b-5c1f-a1b5-cf20c0f54eda",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "10143c30-7fa4-5329-8ad2-ec33a7c004ec"
+            }
+          ],
+          "groups": [],
+          "priority": "/api/3/picklists/9e8d41e4-8ada-4a2c-bd02-07f62c6d0a00",
+          "playbookOrigin": null,
+          "isEditable": true,
+          "uuid": "2524dac9-8660-5f7d-ad0f-fc754b128bd8",
+          "owners": [],
+          "isPrivate": false
+        },
+        {
+          "@type": "Workflow",
+          "name": "Azure Key Vault v2: Get Credentials Details",
+          "aliasName": null,
+          "tag": "",
+          "recordTags": [],
+          "description": "Runs the Get Credentials Details operation of the Azure Key Vault v2 connector and returns a readable summary. Inputs: secret_id. Blank optional inputs are sent as empty values, so fill in only what the operation needs.",
+          "isActive": true,
+          "debug": false,
+          "singleRecordExecution": false,
+          "remoteExecutableFlag": 0,
+          "parameters": [
+            "secret_id"
+          ],
+          "synchronous": false,
+          "lastModifyDate": 1796686768,
+          "collection": "/api/3/workflow_collections/0993bb59-dfcd-5d8e-8bef-cd29fa7ec0be",
+          "versions": [],
+          "triggerStep": "/api/3/workflow_steps/e470b87d-d8da-5614-9afa-bd7730979102",
+          "steps": [
+            {
+              "@type": "WorkflowStep",
+              "name": "Start",
+              "description": null,
+              "arguments": {
+                "inputVariables": [
+                  {
+                    "name": "secret_id",
+                    "type": "string",
+                    "label": "Secret ID",
+                    "formType": "text",
+                    "dataType": "text"
+                  }
+                ],
+                "title": "Azure Key Vault v2: Get Credentials Details",
+                "resources": [
+                  "incidents"
+                ],
+                "route": "900a83d4-8823-5ff7-af9b-72aaf64578ac",
+                "step_variables": {
+                  "input": {
+                    "params": {
+                      "secret_id": "{{vars.request.data[\"secret_id\"]}}"
+                    },
+                    "records": "{{vars.input.records}}"
+                  }
+                },
+                "triggerOnSource": true,
+                "triggerOnReplicate": false,
+                "noRecordExecution": true,
+                "singleRecordExecution": false,
+                "__triggerLimit": true,
+                "executeButtonText": "Execute",
+                "showToasterMessage": {
+                  "visible": false,
+                  "messageVisible": true
+                },
+                "displayConditions": {
+                  "incidents": {
+                    "sort": [],
+                    "limit": 30,
+                    "logic": "AND",
+                    "filters": []
+                  }
+                }
+              },
+              "status": null,
+              "top": "120",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/f414d039-bb0d-4e59-9c39-a8f1e880b18a",
+              "group": null,
+              "uuid": "e470b87d-d8da-5614-9afa-bd7730979102"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Run Operation",
+              "description": null,
+              "arguments": {
+                "connector": "azure-key-vault-v2",
+                "operation": "get_credentials_details",
+                "params": {
+                  "secret_id": "{{ vars.input.params.secret_id }}"
+                },
+                "version": "3.0.3",
+                "name": "Azure Key Vault v2",
+                "operationTitle": "Get Credentials Details",
+                "step_variables": [],
+                "pickFromTenant": false,
+                "config": ""
+              },
+              "status": null,
+              "top": "250",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "a936740e-da86-576b-9355-e5a871be2f04"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Summarise",
+              "description": null,
+              "arguments": {
+                "summary": "Get Credentials Details result: {{ (vars.steps.Run_Operation.data or vars.steps.Run_Operation) | tojson | truncate(600) }}"
+              },
+              "status": null,
+              "top": "380",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/04d0cf46-b6a8-42c4-8683-60a7eaa69e8f",
+              "group": null,
+              "uuid": "e514bda5-7cbd-5827-a78d-ea5b5392564f"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "End",
+              "description": null,
+              "arguments": {
+                "connector": "cyops_utilities",
+                "operation": "no_op",
+                "config": "",
+                "params": {},
+                "version": "3.7.2",
+                "name": "Utilities",
+                "operationTitle": "Utils: No Operation",
+                "step_variables": [],
+                "pickFromTenant": false
+              },
+              "status": null,
+              "top": "510",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "3e978740-4f37-5d2b-9129-16be17d90dfc"
+            }
+          ],
+          "routes": [
+            {
+              "@type": "WorkflowRoute",
+              "name": "Start -> Run Operation",
+              "targetStep": "/api/3/workflow_steps/a936740e-da86-576b-9355-e5a871be2f04",
+              "sourceStep": "/api/3/workflow_steps/e470b87d-d8da-5614-9afa-bd7730979102",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "8996102d-c393-501b-9e96-508d8e614ac9"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Run Operation -> Summarise",
+              "targetStep": "/api/3/workflow_steps/e514bda5-7cbd-5827-a78d-ea5b5392564f",
+              "sourceStep": "/api/3/workflow_steps/a936740e-da86-576b-9355-e5a871be2f04",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "e946e33c-5127-580d-81ce-e7cd9dbec115"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Summarise -> End",
+              "targetStep": "/api/3/workflow_steps/3e978740-4f37-5d2b-9129-16be17d90dfc",
+              "sourceStep": "/api/3/workflow_steps/e514bda5-7cbd-5827-a78d-ea5b5392564f",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "00a66f6b-eaba-55bc-b37a-ca229c766573"
+            }
+          ],
+          "groups": [],
+          "priority": "/api/3/picklists/9e8d41e4-8ada-4a2c-bd02-07f62c6d0a00",
+          "playbookOrigin": null,
+          "isEditable": true,
+          "uuid": "06f6d9d4-5435-5df3-952e-aea815ae1fc6",
+          "owners": [],
+          "isPrivate": false
+        },
+        {
+          "@type": "Workflow",
+          "name": "Azure Key Vault v2: Get Credential",
+          "aliasName": null,
+          "tag": "",
+          "recordTags": [],
+          "description": "Runs the Get Credential operation of the Azure Key Vault v2 connector and returns a readable summary. Inputs: vault_name, secret_id. Blank optional inputs are sent as empty values, so fill in only what the operation needs.",
+          "isActive": true,
+          "debug": false,
+          "singleRecordExecution": false,
+          "remoteExecutableFlag": 0,
+          "parameters": [
+            "vault_name",
+            "secret_id"
+          ],
+          "synchronous": false,
+          "lastModifyDate": 1796686768,
+          "collection": "/api/3/workflow_collections/0993bb59-dfcd-5d8e-8bef-cd29fa7ec0be",
+          "versions": [],
+          "triggerStep": "/api/3/workflow_steps/9669f089-9510-537c-86af-010e73e062b0",
+          "steps": [
+            {
+              "@type": "WorkflowStep",
+              "name": "Start",
+              "description": null,
+              "arguments": {
+                "inputVariables": [
+                  {
+                    "name": "vault_name",
+                    "type": "string",
+                    "label": "Vault Name",
+                    "formType": "text",
+                    "dataType": "text"
+                  },
+                  {
+                    "name": "secret_id",
+                    "type": "string",
+                    "label": "Secret ID",
+                    "formType": "text",
+                    "dataType": "text"
+                  }
+                ],
+                "title": "Azure Key Vault v2: Get Credential",
+                "resources": [
+                  "incidents"
+                ],
+                "route": "2b4013e6-9adc-503c-91a1-e019e13351e0",
+                "step_variables": {
+                  "input": {
+                    "params": {
+                      "vault_name": "{{vars.request.data[\"vault_name\"]}}",
+                      "secret_id": "{{vars.request.data[\"secret_id\"]}}"
+                    },
+                    "records": "{{vars.input.records}}"
+                  }
+                },
+                "triggerOnSource": true,
+                "triggerOnReplicate": false,
+                "noRecordExecution": true,
+                "singleRecordExecution": false,
+                "__triggerLimit": true,
+                "executeButtonText": "Execute",
+                "showToasterMessage": {
+                  "visible": false,
+                  "messageVisible": true
+                },
+                "displayConditions": {
+                  "incidents": {
+                    "sort": [],
+                    "limit": 30,
+                    "logic": "AND",
+                    "filters": []
+                  }
+                }
+              },
+              "status": null,
+              "top": "120",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/f414d039-bb0d-4e59-9c39-a8f1e880b18a",
+              "group": null,
+              "uuid": "9669f089-9510-537c-86af-010e73e062b0"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Run Operation",
+              "description": null,
+              "arguments": {
+                "connector": "azure-key-vault-v2",
+                "operation": "get_credential",
+                "params": {
+                  "vault_name": "{{ vars.input.params.vault_name }}",
+                  "secret_id": "{{ vars.input.params.secret_id }}"
+                },
+                "version": "3.0.3",
+                "name": "Azure Key Vault v2",
+                "operationTitle": "Get Credential",
+                "step_variables": [],
+                "pickFromTenant": false,
+                "config": ""
+              },
+              "status": null,
+              "top": "250",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "c2c4371c-e787-5b25-b956-25a5ae87049c"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Summarise",
+              "description": null,
+              "arguments": {
+                "summary": "Get Credential result: {{ (vars.steps.Run_Operation.data or vars.steps.Run_Operation) | tojson | truncate(600) }}"
+              },
+              "status": null,
+              "top": "380",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/04d0cf46-b6a8-42c4-8683-60a7eaa69e8f",
+              "group": null,
+              "uuid": "9c112ad2-a261-5901-9d87-42f7fc1e60bc"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "End",
+              "description": null,
+              "arguments": {
+                "connector": "cyops_utilities",
+                "operation": "no_op",
+                "config": "",
+                "params": {},
+                "version": "3.7.2",
+                "name": "Utilities",
+                "operationTitle": "Utils: No Operation",
+                "step_variables": [],
+                "pickFromTenant": false
+              },
+              "status": null,
+              "top": "510",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "62ea4780-303b-51dd-93a1-11e65f9a8e83"
+            }
+          ],
+          "routes": [
+            {
+              "@type": "WorkflowRoute",
+              "name": "Start -> Run Operation",
+              "targetStep": "/api/3/workflow_steps/c2c4371c-e787-5b25-b956-25a5ae87049c",
+              "sourceStep": "/api/3/workflow_steps/9669f089-9510-537c-86af-010e73e062b0",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "86114025-ca46-5877-a77f-6042fe796ed8"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Run Operation -> Summarise",
+              "targetStep": "/api/3/workflow_steps/9c112ad2-a261-5901-9d87-42f7fc1e60bc",
+              "sourceStep": "/api/3/workflow_steps/c2c4371c-e787-5b25-b956-25a5ae87049c",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "b4196458-ba44-5a26-899e-29cad3a9037e"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Summarise -> End",
+              "targetStep": "/api/3/workflow_steps/62ea4780-303b-51dd-93a1-11e65f9a8e83",
+              "sourceStep": "/api/3/workflow_steps/9c112ad2-a261-5901-9d87-42f7fc1e60bc",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "63ec855f-9645-5204-ac8d-5470961e7885"
+            }
+          ],
+          "groups": [],
+          "priority": "/api/3/picklists/9e8d41e4-8ada-4a2c-bd02-07f62c6d0a00",
+          "playbookOrigin": null,
+          "isEditable": true,
+          "uuid": "fae7ff8f-9167-5aec-93aa-e2246e6a77d7",
+          "owners": [],
+          "isPrivate": false
+        },
+        {
+          "@type": "Workflow",
+          "name": "Azure Key Vault v2: Execute API Request",
+          "aliasName": null,
+          "tag": "",
+          "recordTags": [],
+          "description": "Runs the Execute API Request operation of the Azure Key Vault v2 connector and returns a readable summary. Inputs: plane, vault_name, endpoint, method, query_params, request_body, api_version, extra_headers. Blank optional inputs are sent as empty values, so fill in only what the operation needs.",
+          "isActive": true,
+          "debug": false,
+          "singleRecordExecution": false,
+          "remoteExecutableFlag": 0,
+          "parameters": [
+            "plane",
+            "vault_name",
+            "endpoint",
+            "method",
+            "query_params",
+            "request_body",
+            "api_version",
+            "extra_headers"
+          ],
+          "synchronous": false,
+          "lastModifyDate": 1796686768,
+          "collection": "/api/3/workflow_collections/0993bb59-dfcd-5d8e-8bef-cd29fa7ec0be",
+          "versions": [],
+          "triggerStep": "/api/3/workflow_steps/b1c78c93-958d-5aef-847e-f108e71aee1f",
+          "steps": [
+            {
+              "@type": "WorkflowStep",
+              "name": "Start",
+              "description": null,
+              "arguments": {
+                "inputVariables": [
+                  {
+                    "name": "plane",
+                    "type": "string",
+                    "label": "API Plane",
+                    "formType": "text",
+                    "dataType": "text"
+                  },
+                  {
+                    "name": "vault_name",
+                    "type": "string",
+                    "label": "Vault Name",
+                    "formType": "text",
+                    "dataType": "text"
+                  },
+                  {
+                    "name": "endpoint",
+                    "type": "string",
+                    "label": "Endpoint",
+                    "formType": "text",
+                    "dataType": "text"
+                  },
+                  {
+                    "name": "method",
+                    "type": "string",
+                    "label": "HTTP Method",
+                    "formType": "text",
+                    "dataType": "text"
+                  },
+                  {
+                    "name": "query_params",
+                    "type": "string",
+                    "label": "Query Parameters",
+                    "formType": "text",
+                    "dataType": "text"
+                  },
+                  {
+                    "name": "request_body",
+                    "type": "string",
+                    "label": "Request Body",
+                    "formType": "text",
+                    "dataType": "text"
+                  },
+                  {
+                    "name": "api_version",
+                    "type": "string",
+                    "label": "API Version",
+                    "formType": "text",
+                    "dataType": "text"
+                  },
+                  {
+                    "name": "extra_headers",
+                    "type": "string",
+                    "label": "Extra Headers",
+                    "formType": "text",
+                    "dataType": "text"
+                  }
+                ],
+                "title": "Azure Key Vault v2: Execute API Request",
+                "resources": [
+                  "incidents"
+                ],
+                "route": "149e5062-3eb1-5e87-824d-2bb6a92ee043",
+                "step_variables": {
+                  "input": {
+                    "params": {
+                      "plane": "{{vars.request.data[\"plane\"]}}",
+                      "vault_name": "{{vars.request.data[\"vault_name\"]}}",
+                      "endpoint": "{{vars.request.data[\"endpoint\"]}}",
+                      "method": "{{vars.request.data[\"method\"]}}",
+                      "query_params": "{{vars.request.data[\"query_params\"]}}",
+                      "request_body": "{{vars.request.data[\"request_body\"]}}",
+                      "api_version": "{{vars.request.data[\"api_version\"]}}",
+                      "extra_headers": "{{vars.request.data[\"extra_headers\"]}}"
+                    },
+                    "records": "{{vars.input.records}}"
+                  }
+                },
+                "triggerOnSource": true,
+                "triggerOnReplicate": false,
+                "noRecordExecution": true,
+                "singleRecordExecution": false,
+                "__triggerLimit": true,
+                "executeButtonText": "Execute",
+                "showToasterMessage": {
+                  "visible": false,
+                  "messageVisible": true
+                },
+                "displayConditions": {
+                  "incidents": {
+                    "sort": [],
+                    "limit": 30,
+                    "logic": "AND",
+                    "filters": []
+                  }
+                }
+              },
+              "status": null,
+              "top": "120",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/f414d039-bb0d-4e59-9c39-a8f1e880b18a",
+              "group": null,
+              "uuid": "b1c78c93-958d-5aef-847e-f108e71aee1f"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Run Operation",
+              "description": null,
+              "arguments": {
+                "connector": "azure-key-vault-v2",
+                "operation": "execute_api_request",
+                "params": {
+                  "plane": "{{ vars.input.params.plane }}",
+                  "vault_name": "{{ vars.input.params.vault_name }}",
+                  "endpoint": "{{ vars.input.params.endpoint }}",
+                  "method": "{{ vars.input.params.method }}",
+                  "query_params": "{{ vars.input.params.query_params }}",
+                  "request_body": "{{ vars.input.params.request_body }}",
+                  "api_version": "{{ vars.input.params.api_version }}",
+                  "extra_headers": "{{ vars.input.params.extra_headers }}"
+                },
+                "version": "3.0.3",
+                "name": "Azure Key Vault v2",
+                "operationTitle": "Execute API Request",
+                "step_variables": [],
+                "pickFromTenant": false,
+                "config": ""
+              },
+              "status": null,
+              "top": "250",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "878b2683-21a0-5e5d-b9dc-8573a6bdac1e"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Summarise",
+              "description": null,
+              "arguments": {
+                "summary": "Execute API Request: {{ (vars.steps.Run_Operation.data or vars.steps.Run_Operation).value | length }} item(s) returned. First: {{ (vars.steps.Run_Operation.data or vars.steps.Run_Operation).value[:3] | tojson | truncate(400) }}"
+              },
+              "status": null,
+              "top": "380",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/04d0cf46-b6a8-42c4-8683-60a7eaa69e8f",
+              "group": null,
+              "uuid": "c7375114-0108-59c5-8a17-7bd754ec650d"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "End",
+              "description": null,
+              "arguments": {
+                "connector": "cyops_utilities",
+                "operation": "no_op",
+                "config": "",
+                "params": {},
+                "version": "3.7.2",
+                "name": "Utilities",
+                "operationTitle": "Utils: No Operation",
+                "step_variables": [],
+                "pickFromTenant": false
+              },
+              "status": null,
+              "top": "510",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "59dd3b77-6f5d-5902-a5a8-e67a4456d415"
+            }
+          ],
+          "routes": [
+            {
+              "@type": "WorkflowRoute",
+              "name": "Start -> Run Operation",
+              "targetStep": "/api/3/workflow_steps/878b2683-21a0-5e5d-b9dc-8573a6bdac1e",
+              "sourceStep": "/api/3/workflow_steps/b1c78c93-958d-5aef-847e-f108e71aee1f",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "c76da4db-7dc0-58f5-ac1b-4142f979cbee"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Run Operation -> Summarise",
+              "targetStep": "/api/3/workflow_steps/c7375114-0108-59c5-8a17-7bd754ec650d",
+              "sourceStep": "/api/3/workflow_steps/878b2683-21a0-5e5d-b9dc-8573a6bdac1e",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "e5021abf-b24d-5d10-b33e-f48e09b7d0c7"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Summarise -> End",
+              "targetStep": "/api/3/workflow_steps/59dd3b77-6f5d-5902-a5a8-e67a4456d415",
+              "sourceStep": "/api/3/workflow_steps/c7375114-0108-59c5-8a17-7bd754ec650d",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "ee30b042-9e2a-5695-8bb7-6f56754d5e81"
+            }
+          ],
+          "groups": [],
+          "priority": "/api/3/picklists/9e8d41e4-8ada-4a2c-bd02-07f62c6d0a00",
+          "playbookOrigin": null,
+          "isEditable": true,
+          "uuid": "328ba5c5-8a39-5238-ba7b-fbc97aaf29d1",
+          "owners": [],
+          "isPrivate": false
+        },
+        {
+          "@type": "Workflow",
+          "name": "Azure Key Vault v2: Create Key Vault",
+          "aliasName": null,
+          "tag": "",
+          "recordTags": [],
+          "description": "Runs the Create Key Vault operation of the Azure Key Vault v2 connector and returns a readable summary. Inputs: vault_name, resource_group_name, location, sku, access_policies, enable_rbac_authorization. Blank optional inputs are sent as empty values, so fill in only what the operation needs.",
+          "isActive": true,
+          "debug": false,
+          "singleRecordExecution": false,
+          "remoteExecutableFlag": 0,
+          "parameters": [
+            "vault_name",
+            "resource_group_name",
+            "location",
+            "sku",
+            "access_policies",
+            "enable_rbac_authorization"
+          ],
+          "synchronous": false,
+          "lastModifyDate": 1796686768,
+          "collection": "/api/3/workflow_collections/0993bb59-dfcd-5d8e-8bef-cd29fa7ec0be",
+          "versions": [],
+          "triggerStep": "/api/3/workflow_steps/d70e74c6-c782-552e-8297-46efa5bcb663",
+          "steps": [
+            {
+              "@type": "WorkflowStep",
+              "name": "Start",
+              "description": null,
+              "arguments": {
+                "inputVariables": [
+                  {
+                    "name": "vault_name",
+                    "type": "string",
+                    "label": "Vault Name",
+                    "formType": "text",
+                    "dataType": "text"
+                  },
+                  {
+                    "name": "resource_group_name",
+                    "type": "string",
+                    "label": "Resource Group Name",
+                    "formType": "text",
+                    "dataType": "text"
+                  },
+                  {
+                    "name": "location",
+                    "type": "string",
+                    "label": "Location",
+                    "formType": "text",
+                    "dataType": "text"
+                  },
+                  {
+                    "name": "sku",
+                    "type": "string",
+                    "label": "SKU",
+                    "formType": "text",
+                    "dataType": "text"
+                  },
+                  {
+                    "name": "access_policies",
+                    "type": "string",
+                    "label": "Access Policies",
+                    "formType": "text",
+                    "dataType": "text"
+                  },
+                  {
+                    "name": "enable_rbac_authorization",
+                    "type": "boolean",
+                    "label": "Enable RBAC Authorization",
+                    "formType": "text",
+                    "dataType": "text"
+                  }
+                ],
+                "title": "Azure Key Vault v2: Create Key Vault",
+                "resources": [
+                  "incidents"
+                ],
+                "route": "a3ba7bdd-9d62-5516-9f0e-de045df005f3",
+                "step_variables": {
+                  "input": {
+                    "params": {
+                      "vault_name": "{{vars.request.data[\"vault_name\"]}}",
+                      "resource_group_name": "{{vars.request.data[\"resource_group_name\"]}}",
+                      "location": "{{vars.request.data[\"location\"]}}",
+                      "sku": "{{vars.request.data[\"sku\"]}}",
+                      "access_policies": "{{vars.request.data[\"access_policies\"]}}",
+                      "enable_rbac_authorization": "{{vars.request.data[\"enable_rbac_authorization\"]}}"
+                    },
+                    "records": "{{vars.input.records}}"
+                  }
+                },
+                "triggerOnSource": true,
+                "triggerOnReplicate": false,
+                "noRecordExecution": true,
+                "singleRecordExecution": false,
+                "__triggerLimit": true,
+                "executeButtonText": "Execute",
+                "showToasterMessage": {
+                  "visible": false,
+                  "messageVisible": true
+                },
+                "displayConditions": {
+                  "incidents": {
+                    "sort": [],
+                    "limit": 30,
+                    "logic": "AND",
+                    "filters": []
+                  }
+                }
+              },
+              "status": null,
+              "top": "120",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/f414d039-bb0d-4e59-9c39-a8f1e880b18a",
+              "group": null,
+              "uuid": "d70e74c6-c782-552e-8297-46efa5bcb663"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Run Operation",
+              "description": null,
+              "arguments": {
+                "connector": "azure-key-vault-v2",
+                "operation": "create_key_vault",
+                "params": {
+                  "vault_name": "{{ vars.input.params.vault_name }}",
+                  "resource_group_name": "{{ vars.input.params.resource_group_name }}",
+                  "location": "{{ vars.input.params.location }}",
+                  "sku": "{{ vars.input.params.sku }}",
+                  "access_policies": "{{ vars.input.params.access_policies }}",
+                  "enable_rbac_authorization": "{{ vars.input.params.enable_rbac_authorization }}"
+                },
+                "version": "3.0.3",
+                "name": "Azure Key Vault v2",
+                "operationTitle": "Create Key Vault",
+                "step_variables": [],
+                "pickFromTenant": false,
+                "config": ""
+              },
+              "status": null,
+              "top": "250",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "af46a882-c00e-5001-baff-4ce6a0fc2eb1"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Summarise",
+              "description": null,
+              "arguments": {
+                "summary": "Create Key Vault result: {{ (vars.steps.Run_Operation.data or vars.steps.Run_Operation) | tojson | truncate(600) }}"
+              },
+              "status": null,
+              "top": "380",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/04d0cf46-b6a8-42c4-8683-60a7eaa69e8f",
+              "group": null,
+              "uuid": "3869455d-9138-5be1-b2d3-0714754bba7b"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "End",
+              "description": null,
+              "arguments": {
+                "connector": "cyops_utilities",
+                "operation": "no_op",
+                "config": "",
+                "params": {},
+                "version": "3.7.2",
+                "name": "Utilities",
+                "operationTitle": "Utils: No Operation",
+                "step_variables": [],
+                "pickFromTenant": false
+              },
+              "status": null,
+              "top": "510",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "5a53e6ed-544a-5d78-8479-99149a81e3d2"
+            }
+          ],
+          "routes": [
+            {
+              "@type": "WorkflowRoute",
+              "name": "Start -> Run Operation",
+              "targetStep": "/api/3/workflow_steps/af46a882-c00e-5001-baff-4ce6a0fc2eb1",
+              "sourceStep": "/api/3/workflow_steps/d70e74c6-c782-552e-8297-46efa5bcb663",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "64b8fe47-2a21-5269-850d-6d352de2cd8c"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Run Operation -> Summarise",
+              "targetStep": "/api/3/workflow_steps/3869455d-9138-5be1-b2d3-0714754bba7b",
+              "sourceStep": "/api/3/workflow_steps/af46a882-c00e-5001-baff-4ce6a0fc2eb1",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "1676ffe0-ab2e-5210-bd88-dc23f803f77b"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Summarise -> End",
+              "targetStep": "/api/3/workflow_steps/5a53e6ed-544a-5d78-8479-99149a81e3d2",
+              "sourceStep": "/api/3/workflow_steps/3869455d-9138-5be1-b2d3-0714754bba7b",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "035f13f5-5bc0-51fc-a773-2ad7cfaa4fbd"
+            }
+          ],
+          "groups": [],
+          "priority": "/api/3/picklists/9e8d41e4-8ada-4a2c-bd02-07f62c6d0a00",
+          "playbookOrigin": null,
+          "isEditable": true,
+          "uuid": "225c377f-5e6e-5563-855e-77a89f78f7d3",
+          "owners": [],
+          "isPrivate": false
+        },
+        {
+          "@type": "Workflow",
+          "name": "Azure Key Vault v2: Create Key",
+          "aliasName": null,
+          "tag": "",
+          "recordTags": [],
+          "description": "Runs the Create Key operation of the Azure Key Vault v2 connector and returns a readable summary. Inputs: vault_name, key_name, key_type, key_size, curve. Blank optional inputs are sent as empty values, so fill in only what the operation needs.",
+          "isActive": true,
+          "debug": false,
+          "singleRecordExecution": false,
+          "remoteExecutableFlag": 0,
+          "parameters": [
+            "vault_name",
+            "key_name",
+            "key_type",
+            "key_size",
+            "curve"
+          ],
+          "synchronous": false,
+          "lastModifyDate": 1796686768,
+          "collection": "/api/3/workflow_collections/0993bb59-dfcd-5d8e-8bef-cd29fa7ec0be",
+          "versions": [],
+          "triggerStep": "/api/3/workflow_steps/a81735e2-f3e4-5ff5-9db0-556fff25716a",
+          "steps": [
+            {
+              "@type": "WorkflowStep",
+              "name": "Start",
+              "description": null,
+              "arguments": {
+                "inputVariables": [
+                  {
+                    "name": "vault_name",
+                    "type": "string",
+                    "label": "Vault Name",
+                    "formType": "text",
+                    "dataType": "text"
+                  },
+                  {
+                    "name": "key_name",
+                    "type": "string",
+                    "label": "Key Name",
+                    "formType": "text",
+                    "dataType": "text"
+                  },
+                  {
+                    "name": "key_type",
+                    "type": "string",
+                    "label": "Key Type",
+                    "formType": "text",
+                    "dataType": "text"
+                  },
+                  {
+                    "name": "key_size",
+                    "type": "integer",
+                    "label": "RSA Key Size",
+                    "formType": "text",
+                    "dataType": "text"
+                  },
+                  {
+                    "name": "curve",
+                    "type": "string",
+                    "label": "EC Curve",
+                    "formType": "text",
+                    "dataType": "text"
+                  }
+                ],
+                "title": "Azure Key Vault v2: Create Key",
+                "resources": [
+                  "incidents"
+                ],
+                "route": "fa713b64-1d1c-54b2-bdcd-a4da190608ab",
+                "step_variables": {
+                  "input": {
+                    "params": {
+                      "vault_name": "{{vars.request.data[\"vault_name\"]}}",
+                      "key_name": "{{vars.request.data[\"key_name\"]}}",
+                      "key_type": "{{vars.request.data[\"key_type\"]}}",
+                      "key_size": "{{vars.request.data[\"key_size\"]}}",
+                      "curve": "{{vars.request.data[\"curve\"]}}"
+                    },
+                    "records": "{{vars.input.records}}"
+                  }
+                },
+                "triggerOnSource": true,
+                "triggerOnReplicate": false,
+                "noRecordExecution": true,
+                "singleRecordExecution": false,
+                "__triggerLimit": true,
+                "executeButtonText": "Execute",
+                "showToasterMessage": {
+                  "visible": false,
+                  "messageVisible": true
+                },
+                "displayConditions": {
+                  "incidents": {
+                    "sort": [],
+                    "limit": 30,
+                    "logic": "AND",
+                    "filters": []
+                  }
+                }
+              },
+              "status": null,
+              "top": "120",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/f414d039-bb0d-4e59-9c39-a8f1e880b18a",
+              "group": null,
+              "uuid": "a81735e2-f3e4-5ff5-9db0-556fff25716a"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Run Operation",
+              "description": null,
+              "arguments": {
+                "connector": "azure-key-vault-v2",
+                "operation": "create_key",
+                "params": {
+                  "vault_name": "{{ vars.input.params.vault_name }}",
+                  "key_name": "{{ vars.input.params.key_name }}",
+                  "key_type": "{{ vars.input.params.key_type }}",
+                  "key_size": "{{ vars.input.params.key_size }}",
+                  "curve": "{{ vars.input.params.curve }}"
+                },
+                "version": "3.0.3",
+                "name": "Azure Key Vault v2",
+                "operationTitle": "Create Key",
+                "step_variables": [],
+                "pickFromTenant": false,
+                "config": ""
+              },
+              "status": null,
+              "top": "250",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "f4f8f47b-07f3-566d-bc82-8f5361203d61"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Summarise",
+              "description": null,
+              "arguments": {
+                "summary": "Create Key result: {{ (vars.steps.Run_Operation.data or vars.steps.Run_Operation) | tojson | truncate(600) }}"
+              },
+              "status": null,
+              "top": "380",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/04d0cf46-b6a8-42c4-8683-60a7eaa69e8f",
+              "group": null,
+              "uuid": "e0d44f8a-295b-59ed-9dcc-5019419fc5d1"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "End",
+              "description": null,
+              "arguments": {
+                "connector": "cyops_utilities",
+                "operation": "no_op",
+                "config": "",
+                "params": {},
+                "version": "3.7.2",
+                "name": "Utilities",
+                "operationTitle": "Utils: No Operation",
+                "step_variables": [],
+                "pickFromTenant": false
+              },
+              "status": null,
+              "top": "510",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "e52ea90e-46d9-58ad-8d65-e98976929565"
+            }
+          ],
+          "routes": [
+            {
+              "@type": "WorkflowRoute",
+              "name": "Start -> Run Operation",
+              "targetStep": "/api/3/workflow_steps/f4f8f47b-07f3-566d-bc82-8f5361203d61",
+              "sourceStep": "/api/3/workflow_steps/a81735e2-f3e4-5ff5-9db0-556fff25716a",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "c16cd1cf-101e-5bc2-971d-567ef0532a70"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Run Operation -> Summarise",
+              "targetStep": "/api/3/workflow_steps/e0d44f8a-295b-59ed-9dcc-5019419fc5d1",
+              "sourceStep": "/api/3/workflow_steps/f4f8f47b-07f3-566d-bc82-8f5361203d61",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "28f15f64-f8fc-50e3-bcb9-54930cae525c"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Summarise -> End",
+              "targetStep": "/api/3/workflow_steps/e52ea90e-46d9-58ad-8d65-e98976929565",
+              "sourceStep": "/api/3/workflow_steps/e0d44f8a-295b-59ed-9dcc-5019419fc5d1",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "fb1c794e-8ee2-5b80-aeab-b970ae056581"
+            }
+          ],
+          "groups": [],
+          "priority": "/api/3/picklists/9e8d41e4-8ada-4a2c-bd02-07f62c6d0a00",
+          "playbookOrigin": null,
+          "isEditable": true,
+          "uuid": "c146e3b6-e22e-53d0-bfae-1eda34da41e3",
+          "owners": [],
+          "isPrivate": false
+        },
+        {
+          "@type": "Workflow",
+          "name": "Azure Key Vault v2: Create Certificate",
+          "aliasName": null,
+          "tag": "",
+          "recordTags": [],
+          "description": "Runs the Create Certificate operation of the Azure Key Vault v2 connector and returns a readable summary. Inputs: vault_name, certificate_name, subject, validity_months, key_size. Blank optional inputs are sent as empty values, so fill in only what the operation needs.",
+          "isActive": true,
+          "debug": false,
+          "singleRecordExecution": false,
+          "remoteExecutableFlag": 0,
+          "parameters": [
+            "vault_name",
+            "certificate_name",
+            "subject",
+            "validity_months",
+            "key_size"
+          ],
+          "synchronous": false,
+          "lastModifyDate": 1796686768,
+          "collection": "/api/3/workflow_collections/0993bb59-dfcd-5d8e-8bef-cd29fa7ec0be",
+          "versions": [],
+          "triggerStep": "/api/3/workflow_steps/fd2adb11-f42b-5acf-8d46-0b3e7519f22a",
+          "steps": [
+            {
+              "@type": "WorkflowStep",
+              "name": "Start",
+              "description": null,
+              "arguments": {
+                "inputVariables": [
+                  {
+                    "name": "vault_name",
+                    "type": "string",
+                    "label": "Vault Name",
+                    "formType": "text",
+                    "dataType": "text"
+                  },
+                  {
+                    "name": "certificate_name",
+                    "type": "string",
+                    "label": "Certificate Name",
+                    "formType": "text",
+                    "dataType": "text"
+                  },
+                  {
+                    "name": "subject",
+                    "type": "string",
+                    "label": "Subject",
+                    "formType": "text",
+                    "dataType": "text"
+                  },
+                  {
+                    "name": "validity_months",
+                    "type": "integer",
+                    "label": "Validity (months)",
+                    "formType": "text",
+                    "dataType": "text"
+                  },
+                  {
+                    "name": "key_size",
+                    "type": "integer",
+                    "label": "RSA Key Size",
+                    "formType": "text",
+                    "dataType": "text"
+                  }
+                ],
+                "title": "Azure Key Vault v2: Create Certificate",
+                "resources": [
+                  "incidents"
+                ],
+                "route": "0acc382d-ea27-5dd6-9604-769fd1011b5b",
+                "step_variables": {
+                  "input": {
+                    "params": {
+                      "vault_name": "{{vars.request.data[\"vault_name\"]}}",
+                      "certificate_name": "{{vars.request.data[\"certificate_name\"]}}",
+                      "subject": "{{vars.request.data[\"subject\"]}}",
+                      "validity_months": "{{vars.request.data[\"validity_months\"]}}",
+                      "key_size": "{{vars.request.data[\"key_size\"]}}"
+                    },
+                    "records": "{{vars.input.records}}"
+                  }
+                },
+                "triggerOnSource": true,
+                "triggerOnReplicate": false,
+                "noRecordExecution": true,
+                "singleRecordExecution": false,
+                "__triggerLimit": true,
+                "executeButtonText": "Execute",
+                "showToasterMessage": {
+                  "visible": false,
+                  "messageVisible": true
+                },
+                "displayConditions": {
+                  "incidents": {
+                    "sort": [],
+                    "limit": 30,
+                    "logic": "AND",
+                    "filters": []
+                  }
+                }
+              },
+              "status": null,
+              "top": "120",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/f414d039-bb0d-4e59-9c39-a8f1e880b18a",
+              "group": null,
+              "uuid": "fd2adb11-f42b-5acf-8d46-0b3e7519f22a"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Run Operation",
+              "description": null,
+              "arguments": {
+                "connector": "azure-key-vault-v2",
+                "operation": "create_certificate",
+                "params": {
+                  "vault_name": "{{ vars.input.params.vault_name }}",
+                  "certificate_name": "{{ vars.input.params.certificate_name }}",
+                  "subject": "{{ vars.input.params.subject }}",
+                  "validity_months": "{{ vars.input.params.validity_months }}",
+                  "key_size": "{{ vars.input.params.key_size }}"
+                },
+                "version": "3.0.3",
+                "name": "Azure Key Vault v2",
+                "operationTitle": "Create Certificate",
+                "step_variables": [],
+                "pickFromTenant": false,
+                "config": ""
+              },
+              "status": null,
+              "top": "250",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "a4dff09c-cd0f-532a-8101-1e9d6f155396"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Summarise",
+              "description": null,
+              "arguments": {
+                "summary": "Create Certificate result: {{ (vars.steps.Run_Operation.data or vars.steps.Run_Operation) | tojson | truncate(600) }}"
+              },
+              "status": null,
+              "top": "380",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/04d0cf46-b6a8-42c4-8683-60a7eaa69e8f",
+              "group": null,
+              "uuid": "997db8bb-2c28-5e91-8788-590a278f7621"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "End",
+              "description": null,
+              "arguments": {
+                "connector": "cyops_utilities",
+                "operation": "no_op",
+                "config": "",
+                "params": {},
+                "version": "3.7.2",
+                "name": "Utilities",
+                "operationTitle": "Utils: No Operation",
+                "step_variables": [],
+                "pickFromTenant": false
+              },
+              "status": null,
+              "top": "510",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "27c62141-d28d-5f9a-832d-3ab15ae2d4e1"
+            }
+          ],
+          "routes": [
+            {
+              "@type": "WorkflowRoute",
+              "name": "Start -> Run Operation",
+              "targetStep": "/api/3/workflow_steps/a4dff09c-cd0f-532a-8101-1e9d6f155396",
+              "sourceStep": "/api/3/workflow_steps/fd2adb11-f42b-5acf-8d46-0b3e7519f22a",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "936dc566-7507-5400-bb6a-8b8f04ce02dc"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Run Operation -> Summarise",
+              "targetStep": "/api/3/workflow_steps/997db8bb-2c28-5e91-8788-590a278f7621",
+              "sourceStep": "/api/3/workflow_steps/a4dff09c-cd0f-532a-8101-1e9d6f155396",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "8598c3d3-ce90-5161-bc59-7c09df2382b7"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Summarise -> End",
+              "targetStep": "/api/3/workflow_steps/27c62141-d28d-5f9a-832d-3ab15ae2d4e1",
+              "sourceStep": "/api/3/workflow_steps/997db8bb-2c28-5e91-8788-590a278f7621",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "09deaf28-3fa5-50a3-96f3-c47492e70089"
+            }
+          ],
+          "groups": [],
+          "priority": "/api/3/picklists/9e8d41e4-8ada-4a2c-bd02-07f62c6d0a00",
+          "playbookOrigin": null,
+          "isEditable": true,
+          "uuid": "a8206b6d-80a4-5c76-a400-916876a9d4aa",
+          "owners": [],
+          "isPrivate": false
+        },
+        {
+          "@type": "Workflow",
+          "name": "Azure Key Vault v2: Purge Deleted Key Vault",
+          "aliasName": null,
+          "tag": "",
+          "recordTags": [],
+          "description": "Runs the Purge Deleted Key Vault operation of the Azure Key Vault v2 connector and returns a readable summary. Inputs: vault_name, location. Blank optional inputs are sent as empty values, so fill in only what the operation needs.",
+          "isActive": true,
+          "debug": false,
+          "singleRecordExecution": false,
+          "remoteExecutableFlag": 0,
+          "parameters": [
+            "vault_name",
+            "location"
+          ],
+          "synchronous": false,
+          "lastModifyDate": 1796686768,
+          "collection": "/api/3/workflow_collections/0993bb59-dfcd-5d8e-8bef-cd29fa7ec0be",
+          "versions": [],
+          "triggerStep": "/api/3/workflow_steps/1ffe2892-fb98-5a1e-a2ba-25042ca631f4",
+          "steps": [
+            {
+              "@type": "WorkflowStep",
+              "name": "Start",
+              "description": null,
+              "arguments": {
+                "inputVariables": [
+                  {
+                    "name": "vault_name",
+                    "type": "string",
+                    "label": "Vault Name",
+                    "formType": "text",
+                    "dataType": "text"
+                  },
+                  {
+                    "name": "location",
+                    "type": "string",
+                    "label": "Location",
+                    "formType": "text",
+                    "dataType": "text"
+                  }
+                ],
+                "title": "Azure Key Vault v2: Purge Deleted Key Vault",
+                "resources": [
+                  "incidents"
+                ],
+                "route": "a2633206-90cd-58fd-bbb9-a723b88dbf88",
+                "step_variables": {
+                  "input": {
+                    "params": {
+                      "vault_name": "{{vars.request.data[\"vault_name\"]}}",
+                      "location": "{{vars.request.data[\"location\"]}}"
+                    },
+                    "records": "{{vars.input.records}}"
+                  }
+                },
+                "triggerOnSource": true,
+                "triggerOnReplicate": false,
+                "noRecordExecution": true,
+                "singleRecordExecution": false,
+                "__triggerLimit": true,
+                "executeButtonText": "Execute",
+                "showToasterMessage": {
+                  "visible": false,
+                  "messageVisible": true
+                },
+                "displayConditions": {
+                  "incidents": {
+                    "sort": [],
+                    "limit": 30,
+                    "logic": "AND",
+                    "filters": []
+                  }
+                }
+              },
+              "status": null,
+              "top": "120",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/f414d039-bb0d-4e59-9c39-a8f1e880b18a",
+              "group": null,
+              "uuid": "1ffe2892-fb98-5a1e-a2ba-25042ca631f4"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Run Operation",
+              "description": null,
+              "arguments": {
+                "connector": "azure-key-vault-v2",
+                "operation": "purge_deleted_key_vault",
+                "params": {
+                  "vault_name": "{{ vars.input.params.vault_name }}",
+                  "location": "{{ vars.input.params.location }}"
+                },
+                "version": "3.0.3",
+                "name": "Azure Key Vault v2",
+                "operationTitle": "Purge Deleted Key Vault",
+                "step_variables": [],
+                "pickFromTenant": false,
+                "config": ""
+              },
+              "status": null,
+              "top": "250",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "0c801f58-7966-5689-995d-d1308ad4115f"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Summarise",
+              "description": null,
+              "arguments": {
+                "summary": "Purge Deleted Key Vault result: {{ (vars.steps.Run_Operation.data or vars.steps.Run_Operation) | tojson | truncate(600) }}"
+              },
+              "status": null,
+              "top": "380",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/04d0cf46-b6a8-42c4-8683-60a7eaa69e8f",
+              "group": null,
+              "uuid": "1e7f7eed-e4a2-5f66-96da-62bc9baff9aa"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "End",
+              "description": null,
+              "arguments": {
+                "connector": "cyops_utilities",
+                "operation": "no_op",
+                "config": "",
+                "params": {},
+                "version": "3.7.2",
+                "name": "Utilities",
+                "operationTitle": "Utils: No Operation",
+                "step_variables": [],
+                "pickFromTenant": false
+              },
+              "status": null,
+              "top": "510",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "f27d01ee-9333-5f43-8347-f11e02b9a76b"
+            }
+          ],
+          "routes": [
+            {
+              "@type": "WorkflowRoute",
+              "name": "Start -> Run Operation",
+              "targetStep": "/api/3/workflow_steps/0c801f58-7966-5689-995d-d1308ad4115f",
+              "sourceStep": "/api/3/workflow_steps/1ffe2892-fb98-5a1e-a2ba-25042ca631f4",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "533d057e-3911-51f1-b45c-733ddfb3e2dd"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Run Operation -> Summarise",
+              "targetStep": "/api/3/workflow_steps/1e7f7eed-e4a2-5f66-96da-62bc9baff9aa",
+              "sourceStep": "/api/3/workflow_steps/0c801f58-7966-5689-995d-d1308ad4115f",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "de7d00e0-a48e-5d27-be06-aa79234908ee"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Summarise -> End",
+              "targetStep": "/api/3/workflow_steps/f27d01ee-9333-5f43-8347-f11e02b9a76b",
+              "sourceStep": "/api/3/workflow_steps/1e7f7eed-e4a2-5f66-96da-62bc9baff9aa",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "c4f71da2-94de-5eab-a317-39b37a65d70e"
+            }
+          ],
+          "groups": [],
+          "priority": "/api/3/picklists/9e8d41e4-8ada-4a2c-bd02-07f62c6d0a00",
+          "playbookOrigin": null,
+          "isEditable": true,
+          "uuid": "261ec99d-4065-5b8d-a2d9-3d22b5d83798",
           "owners": [],
           "isPrivate": false
         }
