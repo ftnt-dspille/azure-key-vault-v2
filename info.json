@@ -94,7 +94,41 @@
       "description": "Lists the key vaults in the subscription (Azure Resource Manager).",
       "category": "investigation",
       "annotation": "list_key_vault",
-      "output_schema": {},
+      "output_schema": {
+        "value": [
+          {
+            "id": "",
+            "name": "",
+            "type": "",
+            "location": "",
+            "tags": {},
+            "systemData": {
+              "createdBy": "",
+              "createdByType": "",
+              "createdAt": "",
+              "lastModifiedBy": "",
+              "lastModifiedByType": "",
+              "lastModifiedAt": ""
+            },
+            "properties": {
+              "sku": {
+                "family": "",
+                "name": ""
+              },
+              "tenantId": "",
+              "accessPolicies": [],
+              "enabledForDeployment": false,
+              "enableSoftDelete": false,
+              "softDeleteRetentionInDays": 0,
+              "enableRbacAuthorization": false,
+              "vaultUri": "",
+              "provisioningState": "",
+              "publicNetworkAccess": ""
+            }
+          }
+        ],
+        "nextLink": ""
+      },
       "enabled": true,
       "parameters": [
         {
@@ -115,7 +149,36 @@
       "description": "Returns the Azure Resource Manager record of one key vault.",
       "category": "investigation",
       "annotation": "get_key_vault",
-      "output_schema": {},
+      "output_schema": {
+        "id": "",
+        "name": "",
+        "type": "",
+        "location": "",
+        "tags": {},
+        "systemData": {
+          "createdBy": "",
+          "createdByType": "",
+          "createdAt": "",
+          "lastModifiedBy": "",
+          "lastModifiedByType": "",
+          "lastModifiedAt": ""
+        },
+        "properties": {
+          "sku": {
+            "family": "",
+            "name": ""
+          },
+          "tenantId": "",
+          "accessPolicies": [],
+          "enabledForDeployment": false,
+          "enableSoftDelete": false,
+          "softDeleteRetentionInDays": 0,
+          "enableRbacAuthorization": false,
+          "vaultUri": "",
+          "provisioningState": "",
+          "publicNetworkAccess": ""
+        }
+      },
       "enabled": true,
       "parameters": [
         {
@@ -146,7 +209,10 @@
       "description": "Deletes a key vault. The vault is soft-deleted and can be recovered for the retention period.",
       "category": "investigation",
       "annotation": "delete_key_vault",
-      "output_schema": {},
+      "output_schema": {
+        "status": 0,
+        "result": ""
+      },
       "enabled": true,
       "parameters": [
         {
@@ -177,7 +243,52 @@
       "description": "Adds, replaces or removes access policy entries of a key vault. Fails on a vault that uses Azure RBAC for data access.",
       "category": "investigation",
       "annotation": "update_vault_access_policy",
-      "output_schema": {},
+      "output_schema": {
+        "id": "",
+        "name": "",
+        "type": "",
+        "location": "",
+        "tags": {},
+        "systemData": {
+          "createdBy": "",
+          "createdByType": "",
+          "createdAt": "",
+          "lastModifiedBy": "",
+          "lastModifiedByType": "",
+          "lastModifiedAt": ""
+        },
+        "properties": {
+          "sku": {
+            "family": "",
+            "name": ""
+          },
+          "tenantId": "",
+          "accessPolicies": [
+            {
+              "tenantId": "",
+              "objectId": "",
+              "permissions": {
+                "keys": [
+                  ""
+                ],
+                "secrets": [
+                  ""
+                ],
+                "certificates": [
+                  ""
+                ]
+              }
+            }
+          ],
+          "enabledForDeployment": false,
+          "enableSoftDelete": false,
+          "softDeleteRetentionInDays": 0,
+          "enableRbacAuthorization": false,
+          "vaultUri": "",
+          "provisioningState": "",
+          "publicNetworkAccess": ""
+        }
+      },
       "enabled": true,
       "parameters": [
         {
@@ -233,7 +344,23 @@
       "description": "Lists the keys of a key vault.",
       "category": "investigation",
       "annotation": "list_keys",
-      "output_schema": {},
+      "output_schema": {
+        "value": [
+          {
+            "kid": "",
+            "attributes": {
+              "enabled": false,
+              "key_size": 0,
+              "created": 0,
+              "updated": 0,
+              "recoveryLevel": "",
+              "recoverableDays": 0,
+              "exportable": false
+            }
+          }
+        ],
+        "nextLink": null
+      },
       "enabled": true,
       "parameters": [
         {
@@ -264,7 +391,26 @@
       "description": "Returns one key of a key vault, the current version unless a version is given.",
       "category": "investigation",
       "annotation": "get_key",
-      "output_schema": {},
+      "output_schema": {
+        "key": {
+          "kid": "",
+          "kty": "",
+          "key_ops": [
+            ""
+          ],
+          "n": "",
+          "e": ""
+        },
+        "attributes": {
+          "enabled": false,
+          "key_size": 0,
+          "created": 0,
+          "updated": 0,
+          "recoveryLevel": "",
+          "recoverableDays": 0,
+          "exportable": false
+        }
+      },
       "enabled": true,
       "parameters": [
         {
@@ -305,7 +451,29 @@
       "description": "Deletes a key. The key is soft-deleted and can be recovered for the retention period.",
       "category": "investigation",
       "annotation": "delete_key",
-      "output_schema": {},
+      "output_schema": {
+        "recoveryId": "",
+        "deletedDate": 0,
+        "scheduledPurgeDate": 0,
+        "key": {
+          "kid": "",
+          "kty": "",
+          "key_ops": [
+            ""
+          ],
+          "n": "",
+          "e": ""
+        },
+        "attributes": {
+          "enabled": false,
+          "key_size": 0,
+          "created": 0,
+          "updated": 0,
+          "recoveryLevel": "",
+          "recoverableDays": 0,
+          "exportable": false
+        }
+      },
       "enabled": true,
       "parameters": [
         {
@@ -336,7 +504,22 @@
       "description": "Lists the secrets of a key vault (values are not returned).",
       "category": "investigation",
       "annotation": "list_secret",
-      "output_schema": {},
+      "output_schema": {
+        "value": [
+          {
+            "id": "",
+            "attributes": {
+              "enabled": false,
+              "created": 0,
+              "updated": 0,
+              "recoveryLevel": "",
+              "recoverableDays": 0
+            },
+            "tags": {}
+          }
+        ],
+        "nextLink": null
+      },
       "enabled": true,
       "parameters": [
         {
@@ -367,7 +550,18 @@
       "description": "Returns one secret of a key vault with its value, the current version unless a version is given.",
       "category": "investigation",
       "annotation": "get_secret",
-      "output_schema": {},
+      "output_schema": {
+        "value": "",
+        "id": "",
+        "attributes": {
+          "enabled": false,
+          "created": 0,
+          "updated": 0,
+          "recoveryLevel": "",
+          "recoverableDays": 0
+        },
+        "tags": {}
+      },
       "enabled": true,
       "parameters": [
         {
@@ -408,7 +602,19 @@
       "description": "Stores a new version of a secret. Used to rotate a secret: the new version becomes the current one.",
       "category": "investigation",
       "annotation": "set_secret",
-      "output_schema": {},
+      "output_schema": {
+        "value": "",
+        "contentType": "",
+        "id": "",
+        "attributes": {
+          "enabled": false,
+          "created": 0,
+          "updated": 0,
+          "recoveryLevel": "",
+          "recoverableDays": 0
+        },
+        "tags": {}
+      },
       "enabled": true,
       "parameters": [
         {
@@ -469,7 +675,18 @@
       "description": "Enables or disables one version of a secret. A disabled version cannot be read.",
       "category": "investigation",
       "annotation": "update_secret_version",
-      "output_schema": {},
+      "output_schema": {
+        "contentType": "",
+        "id": "",
+        "attributes": {
+          "enabled": false,
+          "created": 0,
+          "updated": 0,
+          "recoveryLevel": "",
+          "recoverableDays": 0
+        },
+        "tags": {}
+      },
       "enabled": true,
       "parameters": [
         {
@@ -520,7 +737,21 @@
       "description": "Deletes a secret. The secret is soft-deleted and can be recovered for the retention period.",
       "category": "investigation",
       "annotation": "delete_secret",
-      "output_schema": {},
+      "output_schema": {
+        "recoveryId": "",
+        "deletedDate": 0,
+        "scheduledPurgeDate": 0,
+        "contentType": "",
+        "id": "",
+        "attributes": {
+          "enabled": false,
+          "created": 0,
+          "updated": 0,
+          "recoveryLevel": "",
+          "recoverableDays": 0
+        },
+        "tags": {}
+      },
       "enabled": true,
       "parameters": [
         {
@@ -551,7 +782,23 @@
       "description": "Lists the certificates of a key vault.",
       "category": "investigation",
       "annotation": "list_certificate",
-      "output_schema": {},
+      "output_schema": {
+        "value": [
+          {
+            "id": "",
+            "x5t": "",
+            "attributes": {
+              "enabled": false,
+              "nbf": 0,
+              "exp": 0,
+              "created": 0,
+              "updated": 0
+            },
+            "subject": ""
+          }
+        ],
+        "nextLink": null
+      },
       "enabled": true,
       "parameters": [
         {
@@ -592,7 +839,73 @@
       "description": "Returns one certificate of a key vault, the current version unless a version is given.",
       "category": "investigation",
       "annotation": "get_certificate",
-      "output_schema": {},
+      "output_schema": {
+        "id": "",
+        "kid": "",
+        "sid": "",
+        "x5t": "",
+        "cer": "",
+        "attributes": {
+          "enabled": false,
+          "nbf": 0,
+          "exp": 0,
+          "created": 0,
+          "updated": 0,
+          "recoveryLevel": "",
+          "recoverableDays": 0
+        },
+        "policy": {
+          "id": "",
+          "key_props": {
+            "exportable": false,
+            "kty": "",
+            "key_size": 0,
+            "reuse_key": false
+          },
+          "secret_props": {
+            "contentType": ""
+          },
+          "x509_props": {
+            "subject": "",
+            "sans": {
+              "dns_names": [
+                ""
+              ]
+            },
+            "ekus": [
+              ""
+            ],
+            "key_usage": [
+              ""
+            ],
+            "validity_months": 0,
+            "basic_constraints": {
+              "ca": false
+            }
+          },
+          "lifetime_actions": [
+            {
+              "trigger": {
+                "lifetime_percentage": 0
+              },
+              "action": {
+                "action_type": ""
+              }
+            }
+          ],
+          "issuer": {
+            "name": ""
+          },
+          "attributes": {
+            "enabled": false,
+            "created": 0,
+            "updated": 0
+          }
+        },
+        "pending": {
+          "id": ""
+        }
+      },
       "enabled": true,
       "parameters": [
         {
@@ -633,7 +946,71 @@
       "description": "Deletes a certificate. The certificate is soft-deleted and can be recovered for the retention period.",
       "category": "investigation",
       "annotation": "delete_certificate",
-      "output_schema": {},
+      "output_schema": {
+        "recoveryId": "",
+        "deletedDate": 0,
+        "scheduledPurgeDate": 0,
+        "id": "",
+        "kid": "",
+        "sid": "",
+        "x5t": "",
+        "cer": "",
+        "attributes": {
+          "enabled": false,
+          "nbf": 0,
+          "exp": 0,
+          "created": 0,
+          "updated": 0,
+          "recoveryLevel": "",
+          "recoverableDays": 0
+        },
+        "policy": {
+          "id": "",
+          "key_props": {
+            "exportable": false,
+            "kty": "",
+            "key_size": 0,
+            "reuse_key": false
+          },
+          "secret_props": {
+            "contentType": ""
+          },
+          "x509_props": {
+            "subject": "",
+            "ekus": [
+              ""
+            ],
+            "key_usage": [
+              ""
+            ],
+            "validity_months": 0,
+            "basic_constraints": {
+              "ca": false
+            }
+          },
+          "lifetime_actions": [
+            {
+              "trigger": {
+                "lifetime_percentage": 0
+              },
+              "action": {
+                "action_type": ""
+              }
+            }
+          ],
+          "issuer": {
+            "name": ""
+          },
+          "attributes": {
+            "enabled": false,
+            "created": 0,
+            "updated": 0
+          }
+        },
+        "pending": {
+          "id": ""
+        }
+      },
       "enabled": true,
       "parameters": [
         {
@@ -664,7 +1041,54 @@
       "description": "Returns the issuance policy of a certificate.",
       "category": "investigation",
       "annotation": "get_certificate_policy",
-      "output_schema": {},
+      "output_schema": {
+        "id": "",
+        "key_props": {
+          "exportable": false,
+          "kty": "",
+          "key_size": 0,
+          "reuse_key": false
+        },
+        "secret_props": {
+          "contentType": ""
+        },
+        "x509_props": {
+          "subject": "",
+          "sans": {
+            "dns_names": [
+              ""
+            ]
+          },
+          "ekus": [
+            ""
+          ],
+          "key_usage": [
+            ""
+          ],
+          "validity_months": 0,
+          "basic_constraints": {
+            "ca": false
+          }
+        },
+        "lifetime_actions": [
+          {
+            "trigger": {
+              "lifetime_percentage": 0
+            },
+            "action": {
+              "action_type": ""
+            }
+          }
+        ],
+        "issuer": {
+          "name": ""
+        },
+        "attributes": {
+          "enabled": false,
+          "created": 0,
+          "updated": 0
+        }
+      },
       "enabled": true,
       "parameters": [
         {
@@ -695,7 +1119,22 @@
       "description": "Lists the versions of a secret, key or certificate.",
       "category": "investigation",
       "annotation": "get_versions",
-      "output_schema": {},
+      "output_schema": {
+        "value": [
+          {
+            "id": "",
+            "attributes": {
+              "enabled": false,
+              "created": 0,
+              "updated": 0,
+              "recoveryLevel": "",
+              "recoverableDays": 0
+            },
+            "tags": {}
+          }
+        ],
+        "nextLink": null
+      },
       "enabled": true,
       "parameters": [
         {
@@ -751,7 +1190,12 @@
       "description": "Picker source: lists the secrets of the configured vault for the FortiSOAR password vault.",
       "category": "investigation",
       "annotation": "get_credentials",
-      "output_schema": {},
+      "output_schema": [
+        {
+          "key": "",
+          "display_name": ""
+        }
+      ],
       "enabled": true,
       "parameters": []
     },
@@ -761,7 +1205,12 @@
       "description": "Picker details for a credential. The value is always masked.",
       "category": "investigation",
       "annotation": "get_credentials_details",
-      "output_schema": {},
+      "output_schema": [
+        {
+          "field_name": "",
+          "value": ""
+        }
+      ],
       "enabled": true,
       "parameters": [
         {
@@ -782,7 +1231,9 @@
       "description": "Returns the value of a secret as a password (FortiSOAR password vault).",
       "category": "investigation",
       "annotation": "get_credential",
-      "output_schema": {},
+      "output_schema": {
+        "password": ""
+      },
       "enabled": true,
       "parameters": [
         {
@@ -813,7 +1264,22 @@
       "description": "Calls any Key Vault data-plane or Azure Resource Manager endpoint with the connector's own credentials. Use it for operations this connector has no dedicated action for.",
       "category": "investigation",
       "annotation": "execute_api_request",
-      "output_schema": {},
+      "output_schema": {
+        "value": [
+          {
+            "id": "",
+            "attributes": {
+              "enabled": false,
+              "created": 0,
+              "updated": 0,
+              "recoveryLevel": "",
+              "recoverableDays": 0
+            },
+            "tags": {}
+          }
+        ],
+        "nextLink": ""
+      },
       "enabled": true,
       "parameters": [
         {
@@ -915,7 +1381,36 @@
       "description": "Creates a key vault in a resource group. Soft delete is on; the vault is not purged by this connector.",
       "category": "investigation",
       "annotation": "create_key_vault",
-      "output_schema": {},
+      "output_schema": {
+        "id": "",
+        "name": "",
+        "type": "",
+        "location": "",
+        "tags": {},
+        "systemData": {
+          "createdBy": "",
+          "createdByType": "",
+          "createdAt": "",
+          "lastModifiedBy": "",
+          "lastModifiedByType": "",
+          "lastModifiedAt": ""
+        },
+        "properties": {
+          "sku": {
+            "family": "",
+            "name": ""
+          },
+          "tenantId": "",
+          "accessPolicies": [],
+          "enabledForDeployment": false,
+          "enableSoftDelete": false,
+          "softDeleteRetentionInDays": 0,
+          "enableRbacAuthorization": false,
+          "vaultUri": "",
+          "provisioningState": "",
+          "publicNetworkAccess": ""
+        }
+      },
       "enabled": true,
       "parameters": [
         {
@@ -986,7 +1481,26 @@
       "description": "Creates an RSA or EC key in the vault.",
       "category": "investigation",
       "annotation": "create_key",
-      "output_schema": {},
+      "output_schema": {
+        "key": {
+          "kid": "",
+          "kty": "",
+          "key_ops": [
+            ""
+          ],
+          "n": "",
+          "e": ""
+        },
+        "attributes": {
+          "enabled": false,
+          "key_size": 0,
+          "created": 0,
+          "updated": 0,
+          "recoveryLevel": "",
+          "recoverableDays": 0,
+          "exportable": false
+        }
+      },
       "enabled": true,
       "parameters": [
         {
@@ -1047,7 +1561,18 @@
       "description": "Creates a self-signed certificate (issuer Self) in the vault and waits until Key Vault reports it complete.",
       "category": "investigation",
       "annotation": "create_certificate",
-      "output_schema": {},
+      "output_schema": {
+        "id": "",
+        "issuer": {
+          "name": ""
+        },
+        "csr": "",
+        "status": "",
+        "status_details": "",
+        "target": "",
+        "request_id": "",
+        "cancellation_requested": false
+      },
       "enabled": true,
       "parameters": [
         {
@@ -1108,7 +1633,10 @@
       "description": "Purges a soft-deleted key vault so its name can be used again. Irreversible.",
       "category": "investigation",
       "annotation": "purge_deleted_key_vault",
-      "output_schema": {},
+      "output_schema": {
+        "status": 0,
+        "result": ""
+      },
       "enabled": true,
       "parameters": [
         {

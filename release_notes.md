@@ -6,6 +6,8 @@ Sample playbooks now cover every operation: 17 per-operation playbooks were adde
 
 No connector code changed. Verification: offline tests and compile/validate. The new playbooks have not been run against a live box.
 
+- Every operation now declares an `output_schema`: a blanked skeleton of its recorded response (the live or synthetic mock in `fixtures/`), so the result shape is visible in the designer. Scalars are blank and user-defined tag names are not listed. No operation behaviour changed.
+
 ## 3.0.2
 
 - New operation `purge_deleted_key_vault` (irreversible): purges a soft-deleted vault so its name is free again. The live
