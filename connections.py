@@ -19,7 +19,7 @@ import json
 import re
 import threading
 import time
-from urllib.parse import quote
+from urllib.parse import quote, urlsplit
 
 import requests
 
@@ -45,6 +45,24 @@ _SUBSCRIPTION = re.compile(r'^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a
 
 _token_cache: dict = {}
 _token_lock = threading.Lock()
+
+
+def override_base(value, default: str, label: str) -> str:
+    """The base URL of an optional override field. Empty means the real service (``default``); anything else
+    must be an http(s) URL with no credentials, query or fragment, so a mock server or proxy can stand in."""
+    value = str(value or '').strip()
+    if not value:
+        return default
+    try:
+        parts = urlsplit(value)
+        valid = (parts.scheme in ('http', 'https') and bool(parts.hostname) and not parts.username
+                 and not parts.password and not parts.query and not parts.fragment)
+    except ValueError:
+        valid = False
+    if not valid:
+        raise ConnectorError('%s must be an http or https URL without credentials, query or fragment: %r'
+                             % (label, value))
+    return value.rstrip('/')
 
 
 def check_vault_name(name: str) -> str:
@@ -131,7 +149,8 @@ def _error_text(method: str, path: str, response) -> str:
 
 class KeyVaultClient:
     def __init__(self, tenant_id, client_id, client_secret, subscription_id=None, vault_name=None,
-                 verify_ssl=True, timeout=DEFAULT_TIMEOUT):
+                 verify_ssl=True, timeout=DEFAULT_TIMEOUT, auth_base_url=None, api_base_url=None,
+                 vault_base_url=None):
         if not tenant_id:
             raise ConnectorError('Tenant ID is required')
         if not client_id:
@@ -145,19 +164,23 @@ class KeyVaultClient:
         self.vault_name = check_vault_name(vault_name) if vault_name else None
         self.verify_ssl = verify_ssl
         self.timeout = timeout
+        # Optional overrides (empty = the real Azure hosts) so a mock server can stand in for demos and tests.
+        self.authority = override_base(auth_base_url, AUTHORITY_HOST, 'Authority base URL (override)')
+        self.arm_base = override_base(api_base_url, ARM_BASE, 'API base URL (override)')
+        self.vault_base = override_base(vault_base_url, '', 'Vault base URL (override)')
 
     # --- auth ----------------------------------------------------------------
     def token(self, scope: str) -> str:
         # The secret is part of the key: two configurations of the same app must not share a token, and the
         # cache never holds the secret itself, only its digest.
         secret_digest = hashlib.sha256(self.client_secret.encode('utf-8')).hexdigest()
-        key = (self.tenant_id, self.client_id, secret_digest, scope)
+        key = (self.authority, self.tenant_id, self.client_id, secret_digest, scope)
         now = time.time()
         with _token_lock:
             cached = _token_cache.get(key)
             if cached and cached['expires_at'] - _TOKEN_REFRESH_MARGIN > now:
                 return cached['access_token']
-        url = '%s/%s/oauth2/v2.0/token' % (AUTHORITY_HOST, self.tenant_id)
+        url = '%s/%s/oauth2/v2.0/token' % (self.authority, self.tenant_id)
         data = {'grant_type': 'client_credentials', 'client_id': self.client_id,
                 'client_secret': self.client_secret, 'scope': scope}
         try:
@@ -186,9 +209,10 @@ class KeyVaultClient:
     # --- transport -----------------------------------------------------------
     def _base(self, plane: str, vault_name: str = None) -> tuple:
         if plane == 'management':
-            return ARM_BASE, ARM_SCOPE, ARM_API_VERSION
+            return self.arm_base, ARM_SCOPE, ARM_API_VERSION
         vault = check_vault_name(vault_name or self.vault_name or '')
-        return 'https://%s.%s' % (vault, VAULT_DOMAIN), VAULT_SCOPE, VAULT_API_VERSION
+        # A vault override replaces the per-vault host; the vault name is still validated above.
+        return self.vault_base or 'https://%s.%s' % (vault, VAULT_DOMAIN), VAULT_SCOPE, VAULT_API_VERSION
 
     def send(self, method: str, plane: str, endpoint: str, params: dict = None, body=None,
              vault_name: str = None, api_version: str = None, extra_headers: dict = None) -> tuple:

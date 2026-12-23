@@ -1,0 +1,155 @@
+{
+  "name": "execute_api_request ok-normal step 1",
+  "priority": 5,
+  "request": {
+    "method": "GET",
+    "urlPath": "/secrets",
+    "queryParameters": {
+      "api-version": {
+        "equalTo": "7.4"
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "x-ms-request-id": "9386484c-1efd-5f5d-b4b0-6d01f3963481"
+    },
+    "jsonBody": {
+      "value": [
+        {
+          "id": "{{pack.base_url}}/vault/secrets/example-api-token",
+          "attributes": {
+            "enabled": true,
+            "created": 1795967640,
+            "updated": 1795967640,
+            "recoveryLevel": "CustomizedRecoverable+Purgeable",
+            "recoverableDays": 7
+          },
+          "tags": {
+            "file-encoding": "utf-8"
+          }
+        },
+        {
+          "id": "{{pack.base_url}}/vault/secrets/example-db-password",
+          "attributes": {
+            "enabled": true,
+            "created": 1795967631,
+            "updated": 1795967631,
+            "recoveryLevel": "CustomizedRecoverable+Purgeable",
+            "recoverableDays": 7
+          },
+          "tags": {
+            "file-encoding": "utf-8"
+          }
+        },
+        {
+          "id": "{{pack.base_url}}/vault/secrets/example-rotate-created-1",
+          "attributes": {
+            "enabled": true,
+            "created": 1795969463,
+            "updated": 1795969463,
+            "recoveryLevel": "CustomizedRecoverable+Purgeable",
+            "recoverableDays": 7
+          }
+        },
+        {
+          "id": "{{pack.base_url}}/vault/secrets/example-rotate-created-2",
+          "attributes": {
+            "enabled": true,
+            "created": 1795969497,
+            "updated": 1795969497,
+            "recoveryLevel": "CustomizedRecoverable+Purgeable",
+            "recoverableDays": 7
+          }
+        },
+        {
+          "id": "{{pack.base_url}}/vault/secrets/example-rotate-target",
+          "attributes": {
+            "enabled": true,
+            "created": 1795969452,
+            "updated": 1795969452,
+            "recoveryLevel": "CustomizedRecoverable+Purgeable",
+            "recoverableDays": 7
+          }
+        },
+        {
+          "id": "{{pack.base_url}}/vault/secrets/example-service-client-secret",
+          "attributes": {
+            "enabled": true,
+            "created": 1795967643,
+            "updated": 1795967643,
+            "recoveryLevel": "CustomizedRecoverable+Purgeable",
+            "recoverableDays": 7
+          },
+          "tags": {
+            "file-encoding": "utf-8"
+          }
+        },
+        {
+          "contentType": "application/x-pkcs12",
+          "id": "{{pack.base_url}}/vault/secrets/example-tls-cert",
+          "managed": true,
+          "attributes": {
+            "enabled": true,
+            "nbf": 1795967052,
+            "exp": 1827503652,
+            "created": 1795967652,
+            "updated": 1795967652,
+            "recoveryLevel": "CustomizedRecoverable+Purgeable",
+            "recoverableDays": 7
+          }
+        },
+        {
+          "id": "{{pack.base_url}}/vault/secrets/mockpack-throwaway-secret",
+          "attributes": {
+            "enabled": true,
+            "created": 1797608672,
+            "updated": 1797608672,
+            "recoveryLevel": "CustomizedRecoverable+Purgeable",
+            "recoverableDays": 7
+          }
+        },
+        {
+          "id": "{{pack.base_url}}/vault/secrets/soarshelf-test-secret",
+          "attributes": {
+            "enabled": true,
+            "created": 1796854088,
+            "updated": 1796854088,
+            "recoveryLevel": "CustomizedRecoverable+Purgeable",
+            "recoverableDays": 7
+          }
+        }
+      ],
+      "nextLink": null
+    },
+    "transformers": [
+      "response-template"
+    ]
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "execute_api_request",
+      "case": "ok-normal",
+      "step": 1,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {
+          "api-version": "7.4"
+        },
+        "request_headers": {
+          "accept": "*/*",
+          "content-type": "application/json"
+        },
+        "request_body": null
+      },
+      "host": "vault"
+    }
+  },
+  "scenarioName": "execute_api_request--ok-normal",
+  "requiredScenarioState": "step-1",
+  "newScenarioState": "step-2"
+}

@@ -1,0 +1,74 @@
+{
+  "name": "create_certificate ok-normal step 0",
+  "priority": 5,
+  "request": {
+    "method": "POST",
+    "urlPath": "/7b5e151a-0dc4-50fd-b691-360f35f13756/oauth2/v2.0/token"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "x-ms-request-id": "7bb7491d-da4d-57bd-9651-1f9169b1ed4a"
+    },
+    "jsonBody": {
+      "token_type": "Bearer",
+      "expires_in": 3599,
+      "ext_expires_in": 3599,
+      "access_token": "REDACTED"
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "create_certificate",
+      "case": "ok-normal",
+      "step": 0,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": false,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "*/*",
+          "content-type": "application/x-www-form-urlencoded"
+        },
+        "request_body": "grant_type=client_credentials&client_id=dad70caa-d6ff-5f0d-91a5-5132280a09d1&client_secret=REDACTED&scope=https%3A%2F%2Fvault.azure.net%2F.default"
+      },
+      "host": "login",
+      "case_meta": {
+        "config": {
+          "tenant_id": "7b5e151a-0dc4-50fd-b691-360f35f13756",
+          "client_id": "dad70caa-d6ff-5f0d-91a5-5132280a09d1",
+          "client_secret": "REDACTED",
+          "subscription_id": "be6619e1-31f6-52d3-8184-eb63f10fa183",
+          "vault_name": "kv-example",
+          "verify_ssl": true
+        },
+        "params": {
+          "certificate_name": "mockpack-throwaway-cert",
+          "subject": "CN=mockpack.example",
+          "validity_months": 1,
+          "key_size": 2048
+        },
+        "variant": "normal",
+        "data_class": "tenant",
+        "note": "Key Vault completes the certificate asynchronously.",
+        "result": {
+          "id": "https://kv-example.vault.azure.net/certificates/mockpack-throwaway-cert/pending",
+          "issuer": {
+            "name": "Self"
+          },
+          "csr": "MIICqzCCAZMCAQAwGzEZMBcGA1UEAxMQbW9ja3BhY2suZXhhbXBsZTCCASIwDQYJKoZIhvcNAQEBBQADggEPADCCAQoCggEBALj3bnzHSKkDqE+8/vHkSI7ThhyDhY7Rft2xxMXlqQqG2fzBdOLZWNbbiZNykTVF70Uw1o45i/1chg1RqbBO4yTy5SmEfmosiYzO9TwY+r2CGTf7kdMoilxOggrq5qkQ5Tznv4ZhDYi3VC2od8XpR90kLb4QIJGeVXoHE9VWo+252ZUbyK0RFJghRHDidd5dAIVtrlmncYPXUQUgk43tkhL5Wa3YvIkZ0vTY9tPSgihCNDRkhlt6cr5+9z4qF3UKqX+igmR29ywI7vzm5An0drNBZRDV/xbvUEWltzs8SgynvFlqeOdQu5a5L6UvSOS+BFZUaQHJzkHaJtZzKwnpS0kCAwEAAaBLMEkGCSqGSIb3DQEJDjE8MDowDgYDVR0PAQH/BAQDAgWgMB0GA1UdJQQWMBQGCCsGAQUFBwMBBggrBgEFBQcDAjAJBgNVHRMEAjAAMA0GCSqGSIb3DQEBCwUAA4IBAQCcIO/gc6k5bZGmY9KuIXu7y/Fc5YFMDUG3dvdAyvAYPZYJ0tF0b4XR6+hSwEnlzb931qYU5PH614sJhibbTBCXK4XP9rWf+uta5bgVvCkHQ+qudhixrefF5nneC1IzJDfM3P3o2Me2viyLcuoFqoO+RFsl5EASq9qJ589nQ+0uUsRBrDAtBMVccuVlQMWXt3QAwpqRbGa/RCDT6AEyJZhM7oYMGedzNt+O8Ado6llyKnhknoeqmtU/Bz4sGh1GrJqVR+LhgC4PFijaofVo147qmKj7fRwmuF2CLmIP8E7VpYT/EBg9G6mktfUtsyL1xt4jbr/MliddPXQjVGob7YM+",
+          "cancellation_requested": false,
+          "status": "completed",
+          "target": "https://kv-example.vault.azure.net/certificates/mockpack-throwaway-cert",
+          "request_id": "9c92fd0642f95b3b8478cadff5ff4410"
+        },
+        "error": null
+      }
+    }
+  },
+  "scenarioName": "create_certificate--ok-normal",
+  "requiredScenarioState": "Started",
+  "newScenarioState": "step-1"
+}

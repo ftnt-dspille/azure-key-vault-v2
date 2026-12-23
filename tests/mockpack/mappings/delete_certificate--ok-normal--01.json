@@ -1,0 +1,112 @@
+{
+  "name": "delete_certificate ok-normal step 1",
+  "priority": 5,
+  "request": {
+    "method": "DELETE",
+    "urlPath": "/certificates/mockpack-throwaway-cert",
+    "queryParameters": {
+      "api-version": {
+        "equalTo": "7.4"
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "x-ms-request-id": "578e94e6-5cb9-5d5d-b3c7-22f95bf9f69f"
+    },
+    "jsonBody": {
+      "recoveryId": "{{pack.base_url}}/vault/deletedcertificates/mockpack-throwaway-cert",
+      "deletedDate": 1797608715,
+      "scheduledPurgeDate": 1798213515,
+      "id": "{{pack.base_url}}/vault/certificates/mockpack-throwaway-cert/60edc2ce72e15d84871d3e36b7bfbd55",
+      "kid": "{{pack.base_url}}/vault/keys/mockpack-throwaway-cert/60edc2ce72e15d84871d3e36b7bfbd55",
+      "sid": "{{pack.base_url}}/vault/secrets/mockpack-throwaway-cert/60edc2ce72e15d84871d3e36b7bfbd55",
+      "x5t": "_panexQkRObxviBpq5g3CBYTS4M",
+      "cer": "MIIDPDCCAiSgAwIBAgIQYnLsmmsIT6+vUaYqnWZ62zANBgkqhkiG9w0BAQsFADAbMRkwFwYDVQQDExBtb2NrcGFjay5leGFtcGxlMB4XDTI2MTIxODE1MzUxMFoXDTI3MDExODE1NDUxMFowGzEZMBcGA1UEAxMQbW9ja3BhY2suZXhhbXBsZTCCASIwDQYJKoZIhvcNAQEBBQADggEPADCCAQoCggEBALj3bnzHSKkDqE+8/vHkSI7ThhyDhY7Rft2xxMXlqQqG2fzBdOLZWNbbiZNykTVF70Uw1o45i/1chg1RqbBO4yTy5SmEfmosiYzO9TwY+r2CGTf7kdMoilxOggrq5qkQ5Tznv4ZhDYi3VC2od8XpR90kLb4QIJGeVXoHE9VWo+252ZUbyK0RFJghRHDidd5dAIVtrlmncYPXUQUgk43tkhL5Wa3YvIkZ0vTY9tPSgihCNDRkhlt6cr5+9z4qF3UKqX+igmR29ywI7vzm5An0drNBZRDV/xbvUEWltzs8SgynvFlqeOdQu5a5L6UvSOS+BFZUaQHJzkHaJtZzKwnpS0kCAwEAAaN8MHowDgYDVR0PAQH/BAQDAgWgMAkGA1UdEwQCMAAwHQYDVR0lBBYwFAYIKwYBBQUHAwEGCCsGAQUFBwMCMB8GA1UdIwQYMBaAFNLjAbg0OlO6raNfwFUxcFyI1a/9MB0GA1UdDgQWBBTS4wG4NDpTuq2jX8BVMXBciNWv/TANBgkqhkiG9w0BAQsFAAOCAQEAcBCae7Ksn8zeK9t+VhnzuLZA5KPGYU3VDobUGNDrZpc5O8LFNncqbFPquBOpReOn7cfetSZy7t4TCDzih3YDdeJJPl35pl+5twNc5z5IA4k4Mu1ZQDz/9Dxi1aJXwUjOKU5zF+2PDLlW392Gfqkv3cPsfwHClGA0xn5Rqgv0TFXgI8ku7qol4/skjeLkaiqrn19+IaDhkwlgAGEYOOd5SJYnSHShR39oRUWPk082M8i0yYaM4RnRONro+B9jrmSqMje8rIboabuVOm9cUczu0NFty2I57k25Qj03P0SCA4k/d8Ro6nU6rpqLX+A0umgOPBCxtiwGRsOZaULqMcHSAA==",
+      "attributes": {
+        "enabled": true,
+        "nbf": 1797608110,
+        "exp": 1800287110,
+        "created": 1797608710,
+        "updated": 1797608710,
+        "recoveryLevel": "CustomizedRecoverable+Purgeable",
+        "recoverableDays": 7
+      },
+      "policy": {
+        "id": "{{pack.base_url}}/vault/certificates/mockpack-throwaway-cert/policy",
+        "key_props": {
+          "exportable": false,
+          "kty": "RSA",
+          "key_size": 2048,
+          "reuse_key": false
+        },
+        "secret_props": "REDACTED",
+        "x509_props": {
+          "subject": "CN=mockpack.example",
+          "ekus": [
+            "198.51.100.105.198.51.100.175.1",
+            "198.51.100.105.198.51.100.175.2"
+          ],
+          "key_usage": [
+            "digitalSignature",
+            "keyEncipherment"
+          ],
+          "validity_months": 1,
+          "basic_constraints": {
+            "ca": false
+          }
+        },
+        "lifetime_actions": [
+          {
+            "trigger": {
+              "lifetime_percentage": 80
+            },
+            "action": {
+              "action_type": "AutoRenew"
+            }
+          }
+        ],
+        "issuer": {
+          "name": "Self"
+        },
+        "attributes": {
+          "enabled": true,
+          "created": 1797608709,
+          "updated": 1797608709
+        }
+      },
+      "pending": {
+        "id": "{{pack.base_url}}/vault/certificates/mockpack-throwaway-cert/pending"
+      }
+    },
+    "transformers": [
+      "response-template"
+    ]
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "delete_certificate",
+      "case": "ok-normal",
+      "step": 1,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {
+          "api-version": "7.4"
+        },
+        "request_headers": {
+          "accept": "*/*",
+          "content-type": "application/json"
+        },
+        "request_body": null
+      },
+      "host": "vault"
+    }
+  },
+  "scenarioName": "delete_certificate--ok-normal",
+  "requiredScenarioState": "step-1",
+  "newScenarioState": "step-2"
+}

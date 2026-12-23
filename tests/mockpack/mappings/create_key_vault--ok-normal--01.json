@@ -1,0 +1,74 @@
+{
+  "name": "create_key_vault ok-normal step 1",
+  "priority": 5,
+  "request": {
+    "method": "PUT",
+    "urlPath": "/subscriptions/be6619e1-31f6-52d3-8184-eb63f10fa183/resourceGroups/rg-example/providers/Microsoft.KeyVault/vaults/kv-mockpack-tw1",
+    "queryParameters": {
+      "api-version": {
+        "equalTo": "2023-07-01"
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "x-ms-request-id": "8de9ea17-f11e-5574-9c60-2f41826c4433"
+    },
+    "jsonBody": {
+      "id": "/subscriptions/be6619e1-31f6-52d3-8184-eb63f10fa183/resourceGroups/rg-example/providers/Microsoft.KeyVault/vaults/kv-mockpack-tw1",
+      "name": "kv-mockpack-tw1",
+      "type": "Microsoft.KeyVault/vaults",
+      "location": "eastus",
+      "tags": {},
+      "systemData": {
+        "createdBy": "dad70caa-d6ff-5f0d-91a5-5132280a09d1",
+        "createdByType": "Application",
+        "createdAt": "1970-01-01T15:43:49.771Z",
+        "lastModifiedBy": "dad70caa-d6ff-5f0d-91a5-5132280a09d1",
+        "lastModifiedByType": "Application",
+        "lastModifiedAt": "1970-01-01T15:45:23.961Z"
+      },
+      "properties": {
+        "sku": {
+          "family": "A",
+          "name": "standard"
+        },
+        "tenantId": "7b5e151a-0dc4-50fd-b691-360f35f13756",
+        "accessPolicies": [],
+        "enabledForDeployment": false,
+        "enableSoftDelete": true,
+        "softDeleteRetentionInDays": 90,
+        "enableRbacAuthorization": "REDACTED",
+        "vaultUri": "https://kv-mockpack-tw1.vault.azure.net",
+        "provisioningState": "RegisteringDns",
+        "publicNetworkAccess": "Enabled"
+      }
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "create_key_vault",
+      "case": "ok-normal",
+      "step": 1,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {
+          "api-version": "2023-07-01"
+        },
+        "request_headers": {
+          "accept": "*/*",
+          "content-type": "application/json"
+        },
+        "request_body": "{\"location\": \"eastus\", \"properties\": {\"tenantId\": \"7b5e151a-0dc4-50fd-b691-360f35f13756\", \"sku\": {\"family\": \"A\", \"name\": \"standard\"}, \"enableSoftDelete\": true, \"enableRbacAuthorization\": true, \"accessPolicies\": []}}"
+      },
+      "host": "arm"
+    }
+  },
+  "scenarioName": "create_key_vault--ok-normal",
+  "requiredScenarioState": "step-1",
+  "newScenarioState": "step-2"
+}

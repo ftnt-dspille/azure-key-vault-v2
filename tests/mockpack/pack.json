@@ -1,0 +1,52 @@
+{
+  "schema_version": "1",
+  "name": "azure-key-vault-v2",
+  "version": "3.0.3",
+  "vendor": "Azure Key Vault",
+  "product": "Azure Key Vault (data plane and ARM)",
+  "connector": "manage-azure-key-vault-secrets-keys-and-certificates",
+  "operations": [
+    "list_key_vault",
+    "get_key_vault",
+    "delete_key_vault",
+    "update_vault_access_policy",
+    "list_keys",
+    "get_key",
+    "delete_key",
+    "list_secret",
+    "get_secret",
+    "set_secret",
+    "update_secret_version",
+    "delete_secret",
+    "list_certificate",
+    "get_certificate",
+    "delete_certificate",
+    "get_certificate_policy",
+    "get_versions",
+    "get_credentials",
+    "get_credentials_details",
+    "get_credential",
+    "execute_api_request",
+    "create_key_vault",
+    "create_key",
+    "create_certificate",
+    "purge_deleted_key_vault"
+  ],
+  "data_class": "tenant",
+  "recorded_at": null,
+  "sources": [
+    {
+      "vendor": "Azure Key Vault",
+      "api_version": "7.4"
+    }
+  ],
+  "api_version": "7.4",
+  "hosts": {
+    "login": "https://login.microsoftonline.com",
+    "arm": "https://management.azure.com",
+    "vault": "https://kv-example.vault.azure.net"
+  },
+  "match": {
+    "query": "relaxed"
+  }
+}

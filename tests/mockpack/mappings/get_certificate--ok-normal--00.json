@@ -1,0 +1,127 @@
+{
+  "name": "get_certificate ok-normal step 0",
+  "priority": 5,
+  "request": {
+    "method": "POST",
+    "urlPath": "/7b5e151a-0dc4-50fd-b691-360f35f13756/oauth2/v2.0/token"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "x-ms-request-id": "e60c23b0-6cde-5c8a-a868-f8a9ac9192c8"
+    },
+    "jsonBody": {
+      "token_type": "Bearer",
+      "expires_in": 3599,
+      "ext_expires_in": 3599,
+      "access_token": "REDACTED"
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "get_certificate",
+      "case": "ok-normal",
+      "step": 0,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": false,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "*/*",
+          "content-type": "application/x-www-form-urlencoded"
+        },
+        "request_body": "grant_type=client_credentials&client_id=dad70caa-d6ff-5f0d-91a5-5132280a09d1&client_secret=REDACTED&scope=https%3A%2F%2Fvault.azure.net%2F.default"
+      },
+      "host": "login",
+      "case_meta": {
+        "config": {
+          "tenant_id": "7b5e151a-0dc4-50fd-b691-360f35f13756",
+          "client_id": "dad70caa-d6ff-5f0d-91a5-5132280a09d1",
+          "client_secret": "REDACTED",
+          "subscription_id": "be6619e1-31f6-52d3-8184-eb63f10fa183",
+          "vault_name": "kv-example",
+          "verify_ssl": true
+        },
+        "params": {
+          "certificate_name": "example-tls-cert"
+        },
+        "variant": "normal",
+        "data_class": "tenant",
+        "note": "",
+        "result": {
+          "id": "https://kv-example.vault.azure.net/certificates/example-tls-cert/9a8aca85d5955fa6861a260dceee8a87",
+          "kid": "https://kv-example.vault.azure.net/keys/example-tls-cert/9a8aca85d5955fa6861a260dceee8a87",
+          "sid": "https://kv-example.vault.azure.net/secrets/example-tls-cert/9a8aca85d5955fa6861a260dceee8a87",
+          "x5t": "FJTVGweENAXQCAQCKIj-0com524",
+          "cer": "MIIDWDCCAkCgAwIBAgIQO16BYkefTZ+IJahi0/FsmjANBgkqhkiG9w0BAQsFADAaMRgwFgYDVQQDEw9hcHAuZXhhbXBsZS5jb20wHhcNMjYxMTI5MTU0NDEyWhcNMjcxMTI5MTU1NDEyWjAaMRgwFgYDVQQDEw9hcHAuZXhhbXBsZS5jb20wggEiMA0GCSqGSIb3DQEBAQUAA4IBDwAwggEKAoIBAQDIr+PjDAhI5/HybmIDAEeCm8pi1m33rNtd0r3i+KWgWvk+0i1j3709DyNMbRj+y974CoIVC2O2GriG22ShZ6NGt55v961LfYCC7T8bD2TYMSmSYt9YP6OeeLrhIe+VH9PfqPMnZPACN6C2VUGzQfHk2a3MWp/wHWdt+Vwwp2r7HIf8lqiJSrup00K/nQrAgt/YbQ1owhvGe4TfHbSTeMtInVf6AcKQat6qRUnARD+kQhgxHAe6gIZX8n6SGJY4qBWL5YTXxxfPklX2fmg+162VxZwhfu84nSjbFF/g/JQHY5o24dHkuuuVPnvDiAw1TAE3uN0QwbYKxbAoqAtT7Te1AgMBAAGjgZkwgZYwDgYDVR0PAQH/BAQDAgWgMAkGA1UdEwQCMAAwHQYDVR0lBBYwFAYIKwYBBQUHAwEGCCsGAQUFBwMCMBoGA1UdEQQTMBGCD2FwcC5leGFtcGxlLmNvbTAfBgNVHSMEGDAWgBR39vXkTTmZ8Cx82Znu+jlOm9AOGTAdBgNVHQ4EFgQUd/b15E05mfAsfNmZ7vo5TpvQDhkwDQYJKoZIhvcNAQELBQADggEBALMx6dMmyEC8RxxfQLtZKPLP1v/PaNJ4fhMnZCLKlBTQuDS54K3w8vzdFDhDayV44v8zf4WNQal/iLwVq7cX17fb3AyoIyfJj21smA4mGuwvQQcuHlkiO1Myq4g1zXSGksGh1WY21XcNTGDawetI1PV6BvqUvYzVL040bkEsOI74pBx3xUhqOCkvftN77N7PftpI2rLT/Gfq+yPwNssUuyCIe4bUcSpvxhTdXZDMaBDwz1eyJjFcC85f8iODUXwBT3cQfq6aaBF55JjcL0g/t3ihqLz5JpW6hiUksbMFV/WJzhnK/es5WaPNQ1K6yr9zeKo2WnUqcs9+f/7enL2GQGU=",
+          "attributes": {
+            "enabled": true,
+            "nbf": 1795967052,
+            "exp": 1827503652,
+            "created": 1795967652,
+            "updated": 1795967652,
+            "recoveryLevel": "CustomizedRecoverable+Purgeable",
+            "recoverableDays": 7
+          },
+          "policy": {
+            "id": "https://kv-example.vault.azure.net/certificates/example-tls-cert/policy",
+            "key_props": {
+              "exportable": true,
+              "kty": "RSA",
+              "key_size": 2048,
+              "reuse_key": false
+            },
+            "secret_props": "REDACTED",
+            "x509_props": {
+              "subject": "CN=app.example.com",
+              "sans": {
+                "dns_names": [
+                  "app.example.com"
+                ]
+              },
+              "ekus": [
+                "198.51.100.105.198.51.100.175.1",
+                "198.51.100.105.198.51.100.175.2"
+              ],
+              "key_usage": [
+                "digitalSignature",
+                "keyEncipherment"
+              ],
+              "validity_months": 12,
+              "basic_constraints": {
+                "ca": false
+              }
+            },
+            "lifetime_actions": [
+              {
+                "trigger": {
+                  "lifetime_percentage": 80
+                },
+                "action": {
+                  "action_type": "AutoRenew"
+                }
+              }
+            ],
+            "issuer": {
+              "name": "Self"
+            },
+            "attributes": {
+              "enabled": true,
+              "created": 1795967650,
+              "updated": 1795967650
+            }
+          },
+          "pending": {
+            "id": "https://kv-example.vault.azure.net/certificates/example-tls-cert/pending"
+          }
+        },
+        "error": null
+      }
+    }
+  },
+  "scenarioName": "get_certificate--ok-normal",
+  "requiredScenarioState": "Started",
+  "newScenarioState": "step-1"
+}

@@ -1,0 +1,48 @@
+{
+  "name": "get_versions ok-empty step 1",
+  "priority": 5,
+  "request": {
+    "method": "GET",
+    "urlPath": "/secrets/example-no-such-secret/versions",
+    "queryParameters": {
+      "api-version": {
+        "equalTo": "7.4"
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "x-ms-request-id": "4e072cfb-39b9-51af-8a5b-a7c953313066"
+    },
+    "jsonBody": {
+      "value": [],
+      "nextLink": null
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "get_versions",
+      "case": "ok-empty",
+      "step": 1,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {
+          "api-version": "7.4"
+        },
+        "request_headers": {
+          "accept": "*/*",
+          "content-type": "application/json"
+        },
+        "request_body": null
+      },
+      "host": "vault"
+    }
+  },
+  "scenarioName": "get_versions--ok-empty",
+  "requiredScenarioState": "step-1",
+  "newScenarioState": "step-2"
+}

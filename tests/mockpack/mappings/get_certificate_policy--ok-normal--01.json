@@ -1,0 +1,95 @@
+{
+  "name": "get_certificate_policy ok-normal step 1",
+  "priority": 5,
+  "request": {
+    "method": "GET",
+    "urlPath": "/certificates/example-tls-cert/policy",
+    "queryParameters": {
+      "api-version": {
+        "equalTo": "7.4"
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "x-ms-request-id": "0107b025-69c0-51d8-801b-b57a5a456e62"
+    },
+    "jsonBody": {
+      "id": "{{pack.base_url}}/vault/certificates/example-tls-cert/policy",
+      "key_props": {
+        "exportable": true,
+        "kty": "RSA",
+        "key_size": 2048,
+        "reuse_key": false
+      },
+      "secret_props": "REDACTED",
+      "x509_props": {
+        "subject": "CN=app.example.com",
+        "sans": {
+          "dns_names": [
+            "app.example.com"
+          ]
+        },
+        "ekus": [
+          "198.51.100.105.198.51.100.175.1",
+          "198.51.100.105.198.51.100.175.2"
+        ],
+        "key_usage": [
+          "digitalSignature",
+          "keyEncipherment"
+        ],
+        "validity_months": 12,
+        "basic_constraints": {
+          "ca": false
+        }
+      },
+      "lifetime_actions": [
+        {
+          "trigger": {
+            "lifetime_percentage": 80
+          },
+          "action": {
+            "action_type": "AutoRenew"
+          }
+        }
+      ],
+      "issuer": {
+        "name": "Self"
+      },
+      "attributes": {
+        "enabled": true,
+        "created": 1795967650,
+        "updated": 1795967650
+      }
+    },
+    "transformers": [
+      "response-template"
+    ]
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "get_certificate_policy",
+      "case": "ok-normal",
+      "step": 1,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {
+          "api-version": "7.4"
+        },
+        "request_headers": {
+          "accept": "*/*",
+          "content-type": "application/json"
+        },
+        "request_body": null
+      },
+      "host": "vault"
+    }
+  },
+  "scenarioName": "get_certificate_policy--ok-normal",
+  "requiredScenarioState": "step-1",
+  "newScenarioState": "step-2"
+}

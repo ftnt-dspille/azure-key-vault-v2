@@ -1,0 +1,68 @@
+{
+  "name": "list_certificate ok-normal step 1",
+  "priority": 5,
+  "request": {
+    "method": "GET",
+    "urlPath": "/certificates",
+    "queryParameters": {
+      "includePending": {
+        "equalTo": "false"
+      },
+      "api-version": {
+        "equalTo": "7.4"
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "x-ms-request-id": "28c094af-29c0-5bf3-adc2-46289d0bb6dd"
+    },
+    "jsonBody": {
+      "value": [
+        {
+          "id": "{{pack.base_url}}/vault/certificates/example-tls-cert",
+          "x5t": "FJTVGweENAXQCAQCKIj-0com524",
+          "attributes": {
+            "enabled": true,
+            "nbf": 1795967052,
+            "exp": 1827503652,
+            "created": 1795967652,
+            "updated": 1795967652
+          },
+          "subject": ""
+        }
+      ],
+      "nextLink": null
+    },
+    "transformers": [
+      "response-template"
+    ]
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "list_certificate",
+      "case": "ok-normal",
+      "step": 1,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {
+          "includePending": "false",
+          "api-version": "7.4"
+        },
+        "request_headers": {
+          "accept": "*/*",
+          "content-type": "application/json"
+        },
+        "request_body": null
+      },
+      "host": "vault"
+    }
+  },
+  "scenarioName": "list_certificate--ok-normal",
+  "requiredScenarioState": "step-1",
+  "newScenarioState": "step-2"
+}

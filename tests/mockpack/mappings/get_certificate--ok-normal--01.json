@@ -1,0 +1,114 @@
+{
+  "name": "get_certificate ok-normal step 1",
+  "priority": 5,
+  "request": {
+    "method": "GET",
+    "urlPath": "/certificates/example-tls-cert",
+    "queryParameters": {
+      "api-version": {
+        "equalTo": "7.4"
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "x-ms-request-id": "88e0edb0-ef9d-5ef5-b698-7ebf6db2e1e6"
+    },
+    "jsonBody": {
+      "id": "{{pack.base_url}}/vault/certificates/example-tls-cert/9a8aca85d5955fa6861a260dceee8a87",
+      "kid": "{{pack.base_url}}/vault/keys/example-tls-cert/9a8aca85d5955fa6861a260dceee8a87",
+      "sid": "{{pack.base_url}}/vault/secrets/example-tls-cert/9a8aca85d5955fa6861a260dceee8a87",
+      "x5t": "FJTVGweENAXQCAQCKIj-0com524",
+      "cer": "MIIDWDCCAkCgAwIBAgIQO16BYkefTZ+IJahi0/FsmjANBgkqhkiG9w0BAQsFADAaMRgwFgYDVQQDEw9hcHAuZXhhbXBsZS5jb20wHhcNMjYxMTI5MTU0NDEyWhcNMjcxMTI5MTU1NDEyWjAaMRgwFgYDVQQDEw9hcHAuZXhhbXBsZS5jb20wggEiMA0GCSqGSIb3DQEBAQUAA4IBDwAwggEKAoIBAQDIr+PjDAhI5/HybmIDAEeCm8pi1m33rNtd0r3i+KWgWvk+0i1j3709DyNMbRj+y974CoIVC2O2GriG22ShZ6NGt55v961LfYCC7T8bD2TYMSmSYt9YP6OeeLrhIe+VH9PfqPMnZPACN6C2VUGzQfHk2a3MWp/wHWdt+Vwwp2r7HIf8lqiJSrup00K/nQrAgt/YbQ1owhvGe4TfHbSTeMtInVf6AcKQat6qRUnARD+kQhgxHAe6gIZX8n6SGJY4qBWL5YTXxxfPklX2fmg+162VxZwhfu84nSjbFF/g/JQHY5o24dHkuuuVPnvDiAw1TAE3uN0QwbYKxbAoqAtT7Te1AgMBAAGjgZkwgZYwDgYDVR0PAQH/BAQDAgWgMAkGA1UdEwQCMAAwHQYDVR0lBBYwFAYIKwYBBQUHAwEGCCsGAQUFBwMCMBoGA1UdEQQTMBGCD2FwcC5leGFtcGxlLmNvbTAfBgNVHSMEGDAWgBR39vXkTTmZ8Cx82Znu+jlOm9AOGTAdBgNVHQ4EFgQUd/b15E05mfAsfNmZ7vo5TpvQDhkwDQYJKoZIhvcNAQELBQADggEBALMx6dMmyEC8RxxfQLtZKPLP1v/PaNJ4fhMnZCLKlBTQuDS54K3w8vzdFDhDayV44v8zf4WNQal/iLwVq7cX17fb3AyoIyfJj21smA4mGuwvQQcuHlkiO1Myq4g1zXSGksGh1WY21XcNTGDawetI1PV6BvqUvYzVL040bkEsOI74pBx3xUhqOCkvftN77N7PftpI2rLT/Gfq+yPwNssUuyCIe4bUcSpvxhTdXZDMaBDwz1eyJjFcC85f8iODUXwBT3cQfq6aaBF55JjcL0g/t3ihqLz5JpW6hiUksbMFV/WJzhnK/es5WaPNQ1K6yr9zeKo2WnUqcs9+f/7enL2GQGU=",
+      "attributes": {
+        "enabled": true,
+        "nbf": 1795967052,
+        "exp": 1827503652,
+        "created": 1795967652,
+        "updated": 1795967652,
+        "recoveryLevel": "CustomizedRecoverable+Purgeable",
+        "recoverableDays": 7
+      },
+      "policy": {
+        "id": "{{pack.base_url}}/vault/certificates/example-tls-cert/policy",
+        "key_props": {
+          "exportable": true,
+          "kty": "RSA",
+          "key_size": 2048,
+          "reuse_key": false
+        },
+        "secret_props": "REDACTED",
+        "x509_props": {
+          "subject": "CN=app.example.com",
+          "sans": {
+            "dns_names": [
+              "app.example.com"
+            ]
+          },
+          "ekus": [
+            "198.51.100.105.198.51.100.175.1",
+            "198.51.100.105.198.51.100.175.2"
+          ],
+          "key_usage": [
+            "digitalSignature",
+            "keyEncipherment"
+          ],
+          "validity_months": 12,
+          "basic_constraints": {
+            "ca": false
+          }
+        },
+        "lifetime_actions": [
+          {
+            "trigger": {
+              "lifetime_percentage": 80
+            },
+            "action": {
+              "action_type": "AutoRenew"
+            }
+          }
+        ],
+        "issuer": {
+          "name": "Self"
+        },
+        "attributes": {
+          "enabled": true,
+          "created": 1795967650,
+          "updated": 1795967650
+        }
+      },
+      "pending": {
+        "id": "{{pack.base_url}}/vault/certificates/example-tls-cert/pending"
+      }
+    },
+    "transformers": [
+      "response-template"
+    ]
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "get_certificate",
+      "case": "ok-normal",
+      "step": 1,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {
+          "api-version": "7.4"
+        },
+        "request_headers": {
+          "accept": "*/*",
+          "content-type": "application/json"
+        },
+        "request_body": null
+      },
+      "host": "vault"
+    }
+  },
+  "scenarioName": "get_certificate--ok-normal",
+  "requiredScenarioState": "step-1",
+  "newScenarioState": "step-2"
+}

@@ -9,7 +9,7 @@
   "data": [
     {
       "@type": "WorkflowCollection",
-      "name": "Sample - Azure Key Vault v2 - 3.0.3",
+      "name": "Sample - Azure Key Vault v2 - 3.0.4",
       "description": "Use-case playbooks for the \"Azure Key Vault v2\" connector: rotating a leaked secret, listing the certificates of a vault, and checking that a vault is present in the subscription. Clone these into your own collection before editing; the sample collection is replaced on connector upgrade.",
       "visible": true,
       "image": null,
@@ -130,7 +130,7 @@
                   "secret_name": "{{ vars.secret_name }}"
                 },
                 "mock_result": "{\n  \"data\": {\n    \"value\": \"REPLACE-ME-placeholder\",\n    \"id\": \"https://contoso-kv.vault.azure.net/secrets/example-rotate-target/00000000000000000000000000000001\",\n    \"attributes\": {\n      \"enabled\": true\n    },\n    \"tags\": {}\n  },\n  \"status\": \"success\",\n  \"message\": \"\",\n  \"operation\": \"get_secret\"\n}",
-                "version": "3.0.3",
+                "version": "3.0.4",
                 "name": "Azure Key Vault v2",
                 "operationTitle": "Get Secret Details",
                 "step_variables": [],
@@ -183,7 +183,7 @@
                   "secret_value": "{{ vars.new_value }}"
                 },
                 "mock_result": "{\n  \"data\": {\n    \"value\": \"REPLACE-ME-new\",\n    \"id\": \"https://contoso-kv.vault.azure.net/secrets/example-rotate-target/00000000000000000000000000000002\",\n    \"attributes\": {\n      \"enabled\": true\n    },\n    \"tags\": {}\n  },\n  \"status\": \"success\",\n  \"message\": \"\",\n  \"operation\": \"set_secret\"\n}",
-                "version": "3.0.3",
+                "version": "3.0.4",
                 "name": "Azure Key Vault v2",
                 "operationTitle": "Set Secret (New Version)",
                 "step_variables": [],
@@ -225,7 +225,7 @@
                   "secret_value": "{{ vars.new_value }}"
                 },
                 "mock_result": "{\n  \"data\": {\n    \"value\": \"REPLACE-ME-new\",\n    \"id\": \"https://contoso-kv.vault.azure.net/secrets/example-rotate-target/00000000000000000000000000000002\",\n    \"attributes\": {\n      \"enabled\": true\n    },\n    \"tags\": {}\n  },\n  \"status\": \"success\",\n  \"message\": \"\",\n  \"operation\": \"set_secret\"\n}",
-                "version": "3.0.3",
+                "version": "3.0.4",
                 "name": "Azure Key Vault v2",
                 "operationTitle": "Set Secret (New Version)",
                 "step_variables": [],
@@ -250,7 +250,7 @@
                   "secret_name": "{{ vars.secret_name }}"
                 },
                 "mock_result": "{\n  \"data\": {\n    \"value\": \"REPLACE-ME-new\",\n    \"id\": \"https://contoso-kv.vault.azure.net/secrets/example-rotate-target/00000000000000000000000000000002\",\n    \"attributes\": {\n      \"enabled\": true\n    },\n    \"tags\": {}\n  },\n  \"status\": \"success\",\n  \"message\": \"\",\n  \"operation\": \"get_secret\"\n}",
-                "version": "3.0.3",
+                "version": "3.0.4",
                 "name": "Azure Key Vault v2",
                 "operationTitle": "Get Secret Details",
                 "step_variables": [],
@@ -304,7 +304,7 @@
                   "enabled": false
                 },
                 "mock_result": "{\n  \"data\": {\n    \"id\": \"https://contoso-kv.vault.azure.net/secrets/example-rotate-target/00000000000000000000000000000001\",\n    \"attributes\": {\n      \"enabled\": false\n    },\n    \"tags\": {}\n  },\n  \"status\": \"success\",\n  \"message\": \"\",\n  \"operation\": \"update_secret_version\"\n}",
-                "version": "3.0.3",
+                "version": "3.0.4",
                 "name": "Azure Key Vault v2",
                 "operationTitle": "Enable or Disable Secret Version",
                 "step_variables": [],
@@ -622,7 +622,7 @@
                   "size": 25
                 },
                 "mock_result": "{\n  \"data\": {\n    \"value\": [\n      {\n        \"id\": \"https://contoso-kv.vault.azure.net/certificates/example-tls-cert\",\n        \"attributes\": {\n          \"enabled\": true\n        },\n        \"tags\": {},\n        \"x5t\": \"REPLACE\"\n      }\n    ]\n  },\n  \"status\": \"success\",\n  \"message\": \"\",\n  \"operation\": \"list_certificate\"\n}",
-                "version": "3.0.3",
+                "version": "3.0.4",
                 "name": "Azure Key Vault v2",
                 "operationTitle": "Get All Certificates",
                 "step_variables": [],
@@ -674,7 +674,7 @@
                   "certificate_name": "{{ vars.certificate_name }}"
                 },
                 "mock_result": "{\n  \"data\": {\n    \"id\": \"https://contoso-kv.vault.azure.net/certificates/example-tls-cert/00000000000000000000000000000001\",\n    \"kid\": \"https://contoso-kv.vault.azure.net/keys/example-tls-cert/00000000000000000000000000000001\",\n    \"cer\": \"REPLACE\",\n    \"attributes\": {\n      \"enabled\": true\n    },\n    \"tags\": {}\n  },\n  \"status\": \"success\",\n  \"message\": \"\",\n  \"operation\": \"get_certificate\"\n}",
-                "version": "3.0.3",
+                "version": "3.0.4",
                 "name": "Azure Key Vault v2",
                 "operationTitle": "Get Certificate Details",
                 "step_variables": [],
@@ -699,7 +699,7 @@
                   "certificate_name": "{{ vars.certificate_name }}"
                 },
                 "mock_result": "{\n  \"data\": {\n    \"id\": \"https://contoso-kv.vault.azure.net/certificates/example-tls-cert/policy\",\n    \"issuer\": {\n      \"name\": \"Self\"\n    },\n    \"keyProps\": {},\n    \"secretProps\": {},\n    \"x509Props\": {},\n    \"lifetimeActions\": [],\n    \"attributes\": {\n      \"enabled\": true\n    }\n  },\n  \"status\": \"success\",\n  \"message\": \"\",\n  \"operation\": \"get_certificate_policy\"\n}",
-                "version": "3.0.3",
+                "version": "3.0.4",
                 "name": "Azure Key Vault v2",
                 "operationTitle": "Get Certificate Policy",
                 "step_variables": [],
@@ -976,7 +976,7 @@
                   "size": 25
                 },
                 "mock_result": "{\n  \"data\": {\n    \"value\": [\n      {\n        \"id\": \"/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/rg-contoso-lab/providers/Microsoft.KeyVault/vaults/contoso-kv\",\n        \"name\": \"contoso-kv\",\n        \"type\": \"Microsoft.KeyVault/vaults\",\n        \"location\": \"eastus\"\n      }\n    ]\n  },\n  \"status\": \"success\",\n  \"message\": \"\",\n  \"operation\": \"list_key_vault\"\n}",
-                "version": "3.0.3",
+                "version": "3.0.4",
                 "name": "Azure Key Vault v2",
                 "operationTitle": "List Key Vaults",
                 "step_variables": [],
@@ -1029,7 +1029,7 @@
                   "resource_group_name": "{{ vars.resource_group_name }}"
                 },
                 "mock_result": "{\n  \"data\": {\n    \"id\": \"/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/rg-contoso-lab/providers/Microsoft.KeyVault/vaults/contoso-kv\",\n    \"name\": \"contoso-kv\",\n    \"type\": \"Microsoft.KeyVault/vaults\",\n    \"location\": \"eastus\",\n    \"tags\": {},\n    \"properties\": {}\n  },\n  \"status\": \"success\",\n  \"message\": \"\",\n  \"operation\": \"get_key_vault\"\n}",
-                "version": "3.0.3",
+                "version": "3.0.4",
                 "name": "Azure Key Vault v2",
                 "operationTitle": "Get Key Vault",
                 "step_variables": [],
@@ -1280,7 +1280,7 @@
                   "vault_name": "{{ vars.input.params.vault_name }}",
                   "resource_group_name": "{{ vars.input.params.resource_group_name }}"
                 },
-                "version": "3.0.3",
+                "version": "3.0.4",
                 "name": "Azure Key Vault v2",
                 "operationTitle": "Delete Key Vault",
                 "step_variables": [],
@@ -1484,7 +1484,7 @@
                   "operation_kind": "{{ vars.input.params.operation_kind }}",
                   "access_policies": "{{ vars.input.params.access_policies }}"
                 },
-                "version": "3.0.3",
+                "version": "3.0.4",
                 "name": "Azure Key Vault v2",
                 "operationTitle": "Update Vault Access Policies",
                 "step_variables": [],
@@ -1668,7 +1668,7 @@
                   "vault_name": "{{ vars.input.params.vault_name }}",
                   "size": "{{ vars.input.params.size }}"
                 },
-                "version": "3.0.3",
+                "version": "3.0.4",
                 "name": "Azure Key Vault v2",
                 "operationTitle": "Get All Keys",
                 "step_variables": [],
@@ -1862,7 +1862,7 @@
                   "key_name": "{{ vars.input.params.key_name }}",
                   "key_version": "{{ vars.input.params.key_version }}"
                 },
-                "version": "3.0.3",
+                "version": "3.0.4",
                 "name": "Azure Key Vault v2",
                 "operationTitle": "Get Key Details",
                 "step_variables": [],
@@ -2046,7 +2046,7 @@
                   "vault_name": "{{ vars.input.params.vault_name }}",
                   "key_name": "{{ vars.input.params.key_name }}"
                 },
-                "version": "3.0.3",
+                "version": "3.0.4",
                 "name": "Azure Key Vault v2",
                 "operationTitle": "Delete Key",
                 "step_variables": [],
@@ -2230,7 +2230,7 @@
                   "vault_name": "{{ vars.input.params.vault_name }}",
                   "size": "{{ vars.input.params.size }}"
                 },
-                "version": "3.0.3",
+                "version": "3.0.4",
                 "name": "Azure Key Vault v2",
                 "operationTitle": "Get All Secrets",
                 "step_variables": [],
@@ -2414,7 +2414,7 @@
                   "vault_name": "{{ vars.input.params.vault_name }}",
                   "secret_name": "{{ vars.input.params.secret_name }}"
                 },
-                "version": "3.0.3",
+                "version": "3.0.4",
                 "name": "Azure Key Vault v2",
                 "operationTitle": "Delete Secret",
                 "step_variables": [],
@@ -2598,7 +2598,7 @@
                   "vault_name": "{{ vars.input.params.vault_name }}",
                   "certificate_name": "{{ vars.input.params.certificate_name }}"
                 },
-                "version": "3.0.3",
+                "version": "3.0.4",
                 "name": "Azure Key Vault v2",
                 "operationTitle": "Delete Certificate",
                 "step_variables": [],
@@ -2802,7 +2802,7 @@
                   "name": "{{ vars.input.params.name }}",
                   "size": "{{ vars.input.params.size }}"
                 },
-                "version": "3.0.3",
+                "version": "3.0.4",
                 "name": "Azure Key Vault v2",
                 "operationTitle": "Get Versions",
                 "step_variables": [],
@@ -2961,7 +2961,7 @@
               "arguments": {
                 "connector": "azure-key-vault-v2",
                 "operation": "get_credentials",
-                "version": "3.0.3",
+                "version": "3.0.4",
                 "name": "Azure Key Vault v2",
                 "operationTitle": "Get Credentials",
                 "step_variables": [],
@@ -3135,7 +3135,7 @@
                 "params": {
                   "secret_id": "{{ vars.input.params.secret_id }}"
                 },
-                "version": "3.0.3",
+                "version": "3.0.4",
                 "name": "Azure Key Vault v2",
                 "operationTitle": "Get Credentials Details",
                 "step_variables": [],
@@ -3319,7 +3319,7 @@
                   "vault_name": "{{ vars.input.params.vault_name }}",
                   "secret_id": "{{ vars.input.params.secret_id }}"
                 },
-                "version": "3.0.3",
+                "version": "3.0.4",
                 "name": "Azure Key Vault v2",
                 "operationTitle": "Get Credential",
                 "step_variables": [],
@@ -3563,7 +3563,7 @@
                   "api_version": "{{ vars.input.params.api_version }}",
                   "extra_headers": "{{ vars.input.params.extra_headers }}"
                 },
-                "version": "3.0.3",
+                "version": "3.0.4",
                 "name": "Azure Key Vault v2",
                 "operationTitle": "Execute API Request",
                 "step_variables": [],
@@ -3787,7 +3787,7 @@
                   "access_policies": "{{ vars.input.params.access_policies }}",
                   "enable_rbac_authorization": "{{ vars.input.params.enable_rbac_authorization }}"
                 },
-                "version": "3.0.3",
+                "version": "3.0.4",
                 "name": "Azure Key Vault v2",
                 "operationTitle": "Create Key Vault",
                 "step_variables": [],
@@ -4001,7 +4001,7 @@
                   "key_size": "{{ vars.input.params.key_size }}",
                   "curve": "{{ vars.input.params.curve }}"
                 },
-                "version": "3.0.3",
+                "version": "3.0.4",
                 "name": "Azure Key Vault v2",
                 "operationTitle": "Create Key",
                 "step_variables": [],
@@ -4215,7 +4215,7 @@
                   "validity_months": "{{ vars.input.params.validity_months }}",
                   "key_size": "{{ vars.input.params.key_size }}"
                 },
-                "version": "3.0.3",
+                "version": "3.0.4",
                 "name": "Azure Key Vault v2",
                 "operationTitle": "Create Certificate",
                 "step_variables": [],
@@ -4399,7 +4399,7 @@
                   "vault_name": "{{ vars.input.params.vault_name }}",
                   "location": "{{ vars.input.params.location }}"
                 },
-                "version": "3.0.3",
+                "version": "3.0.4",
                 "name": "Azure Key Vault v2",
                 "operationTitle": "Purge Deleted Key Vault",
                 "step_variables": [],

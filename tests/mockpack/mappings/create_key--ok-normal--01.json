@@ -1,0 +1,72 @@
+{
+  "name": "create_key ok-normal step 1",
+  "priority": 5,
+  "request": {
+    "method": "POST",
+    "urlPath": "/keys/mockpack-throwaway-key/create",
+    "queryParameters": {
+      "api-version": {
+        "equalTo": "7.4"
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "x-ms-request-id": "0a3c4aa7-e892-5cf3-97c4-669a0cee1c9c"
+    },
+    "jsonBody": {
+      "key": {
+        "kid": "{{pack.base_url}}/vault/keys/mockpack-throwaway-key/f47fe63e56e156c78121d8f056e4923d",
+        "kty": "RSA",
+        "key_ops": [
+          "encrypt",
+          "decrypt",
+          "sign",
+          "verify",
+          "wrapKey",
+          "unwrapKey"
+        ],
+        "n": "2ajeQG8Lvcx4qk4bRB4O1P6wFDwrSaPrdge8JGFGKchyLRXNuAKOAlgCOPBBEMt45ZP4FM6GoiF_pl6Q0wXgeFCgzce1vy2GUQ7LTnWPhptWEwtCTEqzzTPFUPhDZV-ELNRvVbw7m9ybWA1irTmgnIXhUXaIyXVbBeUz7YCIGUXlEV2gDKapNTMlYs67LSpz7Rtm_Sq_NZCQasLU3hDDX3AqVEmeNv6zcDUbUpm1rKLCOqCfokuocqqLNLEtOi2_I_z2kh9XDc_nC1_1eF-0jIfeIL_ySgMGGj_clUKkMnmKx2vb--TrZUu8WTffbEcKGe2rUI7MbJgRX_3tGUazGQ",
+        "e": "AQAB"
+      },
+      "attributes": {
+        "enabled": true,
+        "key_size": 2048,
+        "created": 1797608706,
+        "updated": 1797608706,
+        "recoveryLevel": "CustomizedRecoverable+Purgeable",
+        "recoverableDays": 7,
+        "exportable": false
+      }
+    },
+    "transformers": [
+      "response-template"
+    ]
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "create_key",
+      "case": "ok-normal",
+      "step": 1,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {
+          "api-version": "7.4"
+        },
+        "request_headers": {
+          "accept": "*/*",
+          "content-type": "application/json"
+        },
+        "request_body": "{\"kty\": \"RSA\", \"key_size\": 2048}"
+      },
+      "host": "vault"
+    }
+  },
+  "scenarioName": "create_key--ok-normal",
+  "requiredScenarioState": "step-1",
+  "newScenarioState": "step-2"
+}

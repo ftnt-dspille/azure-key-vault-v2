@@ -1,0 +1,72 @@
+{
+  "name": "get_key ok-normal step 1",
+  "priority": 5,
+  "request": {
+    "method": "GET",
+    "urlPath": "/keys/example-rsa-key",
+    "queryParameters": {
+      "api-version": {
+        "equalTo": "7.4"
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "x-ms-request-id": "0aa3bf6d-7da2-51a2-95ad-5d2f910a56e3"
+    },
+    "jsonBody": {
+      "key": {
+        "kid": "{{pack.base_url}}/vault/keys/example-rsa-key/5fdc54406f9a5387821f4e18128efabc",
+        "kty": "RSA",
+        "key_ops": [
+          "encrypt",
+          "decrypt",
+          "sign",
+          "verify",
+          "wrapKey",
+          "unwrapKey"
+        ],
+        "n": "zA_RjlbIFWLcAK_zmctZP6jN4daCLCEfqg98kOO315sLMTGGU2vUuUHkNB11WBv17-GUt-OlOqx1e0T_lvyCdu8O5iNOlesoB7y6g_3Vdl-clsKSzHO46HomoadwCsrxaUa5vey1J3XVJ0Wxm5ffOCMeItH11Ugco6oCYZhzP4BjZKZuiIhMOj7KjXTYq-cMJLQz_Zech_bFr2s5GoLLS0UayxcK3l18-2OlEy-9RsDPOJbDdRDWVrkWVezNJBMyqSBXHvgS2rQ3fizpepolNG38pxkq5_x9nACmK8TkCtUYd6QhTb5w3UIGuAIBjnmy-Ue0uhsgCWPAxH1HKy2r0Q",
+        "e": "AQAB"
+      },
+      "attributes": {
+        "enabled": true,
+        "key_size": 2048,
+        "created": 1795967646,
+        "updated": 1795967646,
+        "recoveryLevel": "CustomizedRecoverable+Purgeable",
+        "recoverableDays": 7,
+        "exportable": false
+      }
+    },
+    "transformers": [
+      "response-template"
+    ]
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "get_key",
+      "case": "ok-normal",
+      "step": 1,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {
+          "api-version": "7.4"
+        },
+        "request_headers": {
+          "accept": "*/*",
+          "content-type": "application/json"
+        },
+        "request_body": null
+      },
+      "host": "vault"
+    }
+  },
+  "scenarioName": "get_key--ok-normal",
+  "requiredScenarioState": "step-1",
+  "newScenarioState": "step-2"
+}

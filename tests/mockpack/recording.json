@@ -1,0 +1,574 @@
+{
+  "_about": "Recording plan for mockpack record. $env:NAME values come from a local env file at run time and are never stored.",
+  "data_class": "tenant",
+  "connector_config": {
+    "tenant_id": "$env:M365_TENANT_ID",
+    "client_id": "$env:M365_CLIENT_ID",
+    "client_secret": "$env:M365_CLIENT_SECRET",
+    "subscription_id": "$env:MC_SUB_ID",
+    "vault_name": "kv-example",
+    "verify_ssl": true
+  },
+  "source": {
+    "vendor": "Azure Key Vault",
+    "api_version": "7.4",
+    "docs": "https://learn.microsoft.com/rest/api/keyvault/"
+  },
+  "cases": [
+    {
+      "operation": "list_key_vault",
+      "case": "ok-normal",
+      "kind": "success",
+      "variant": "normal",
+      "params": {
+        "size": 5
+      },
+      "writes": false
+    },
+    {
+      "operation": "list_key_vault",
+      "case": "err-401",
+      "kind": "error",
+      "variant": "401",
+      "config": {
+        "client_secret": "REDACTED-wrong-on-purpose"
+      },
+      "params": {
+        "size": 1
+      },
+      "note": "Wrong client secret on purpose.",
+      "writes": false
+    },
+    {
+      "operation": "get_key_vault",
+      "case": "ok-normal",
+      "kind": "success",
+      "variant": "normal",
+      "params": {
+        "vault_name": "kv-example",
+        "resource_group_name": "rg-example"
+      },
+      "writes": false
+    },
+    {
+      "operation": "get_key_vault",
+      "case": "err-404",
+      "kind": "error",
+      "variant": "404",
+      "params": {
+        "vault_name": "kv-no-such-vault",
+        "resource_group_name": "rg-example"
+      },
+      "note": "ARM Microsoft.KeyVault/vaults/read: a vault name that does not exist answers 404 ResourceNotFound.",
+      "writes": false
+    },
+    {
+      "operation": "list_keys",
+      "case": "ok-normal",
+      "kind": "success",
+      "variant": "normal",
+      "params": {},
+      "writes": false
+    },
+    {
+      "operation": "list_secret",
+      "case": "ok-normal",
+      "kind": "success",
+      "variant": "normal",
+      "params": {},
+      "writes": false
+    },
+    {
+      "operation": "list_certificate",
+      "case": "ok-normal",
+      "kind": "success",
+      "variant": "normal",
+      "params": {
+        "include_pending": false
+      },
+      "writes": false
+    },
+    {
+      "operation": "get_key",
+      "case": "ok-normal",
+      "kind": "success",
+      "variant": "normal",
+      "params": {
+        "key_name": "example-rsa-key"
+      },
+      "writes": false
+    },
+    {
+      "operation": "get_key",
+      "case": "err-404",
+      "kind": "error",
+      "variant": "404",
+      "params": {
+        "key_name": "example-no-such-key"
+      },
+      "writes": false
+    },
+    {
+      "operation": "get_secret",
+      "case": "ok-normal",
+      "kind": "success",
+      "variant": "normal",
+      "params": {
+        "secret_name": "example-db-password"
+      },
+      "note": "The seeded secret holds a dummy value; the value field is redacted in the pack anyway.",
+      "writes": false
+    },
+    {
+      "operation": "get_secret",
+      "case": "err-404",
+      "kind": "error",
+      "variant": "404",
+      "params": {
+        "secret_name": "example-no-such-secret"
+      },
+      "writes": false
+    },
+    {
+      "operation": "get_certificate",
+      "case": "ok-normal",
+      "kind": "success",
+      "variant": "normal",
+      "params": {
+        "certificate_name": "example-tls-cert"
+      },
+      "writes": false
+    },
+    {
+      "operation": "get_certificate",
+      "case": "err-404",
+      "kind": "error",
+      "variant": "404",
+      "params": {
+        "certificate_name": "example-no-such-cert"
+      },
+      "writes": false
+    },
+    {
+      "operation": "get_certificate_policy",
+      "case": "ok-normal",
+      "kind": "success",
+      "variant": "normal",
+      "params": {
+        "certificate_name": "example-tls-cert"
+      },
+      "writes": false
+    },
+    {
+      "operation": "get_certificate_policy",
+      "case": "err-404",
+      "kind": "error",
+      "variant": "404",
+      "params": {
+        "certificate_name": "example-no-such-cert"
+      },
+      "writes": false
+    },
+    {
+      "operation": "get_versions",
+      "case": "ok-normal",
+      "kind": "success",
+      "variant": "normal",
+      "params": {
+        "object_type": "secrets",
+        "name": "example-db-password"
+      },
+      "writes": false
+    },
+    {
+      "operation": "get_versions",
+      "case": "ok-empty",
+      "kind": "success",
+      "variant": "empty",
+      "params": {
+        "object_type": "secrets",
+        "name": "example-no-such-secret"
+      },
+      "note": "Versions of an absent secret: the vault answers an empty list.",
+      "writes": false
+    },
+    {
+      "operation": "get_credentials",
+      "case": "ok-normal",
+      "kind": "success",
+      "variant": "normal",
+      "params": {},
+      "writes": false
+    },
+    {
+      "operation": "get_credentials_details",
+      "case": "ok-normal",
+      "kind": "success",
+      "variant": "normal",
+      "params": {
+        "secret_id": "example-db-password"
+      },
+      "writes": false
+    },
+    {
+      "operation": "get_credential",
+      "case": "ok-normal",
+      "kind": "success",
+      "variant": "normal",
+      "params": {
+        "secret_id": "example-db-password"
+      },
+      "note": "The secret value in the response is redacted in the pack.",
+      "writes": false
+    },
+    {
+      "operation": "get_credential",
+      "case": "err-404",
+      "kind": "error",
+      "variant": "404",
+      "params": {
+        "secret_id": "example-no-such-secret"
+      },
+      "writes": false
+    },
+    {
+      "operation": "execute_api_request",
+      "case": "ok-normal",
+      "kind": "success",
+      "variant": "normal",
+      "params": {
+        "plane": "vault",
+        "endpoint": "/secrets",
+        "method": "GET"
+      },
+      "writes": false
+    },
+    {
+      "operation": "execute_api_request",
+      "case": "ok-management",
+      "kind": "success",
+      "variant": "management",
+      "params": {
+        "plane": "management",
+        "endpoint": "$env:MC_KV_ARM_PATH",
+        "method": "GET"
+      },
+      "writes": false
+    },
+    {
+      "operation": "execute_api_request",
+      "case": "err-404",
+      "kind": "error",
+      "variant": "404",
+      "params": {
+        "plane": "vault",
+        "endpoint": "/secrets/example-no-such-secret",
+        "method": "GET"
+      },
+      "writes": false
+    },
+    {
+      "operation": "execute_api_request",
+      "case": "err-403",
+      "kind": "error",
+      "variant": "403",
+      "params": {
+        "plane": "management",
+        "endpoint": "$env:MC_KV_ARM_OTHER_RG",
+        "method": "GET",
+        "api_version": "2023-08-15"
+      },
+      "note": "A resource group where the app holds no role: ARM answers 403 AuthorizationFailed.",
+      "writes": false
+    },
+    {
+      "operation": "set_secret",
+      "case": "ok-normal",
+      "kind": "success",
+      "variant": "normal",
+      "params": {
+        "secret_name": "mockpack-throwaway-secret",
+        "secret_value": "mockpack-dummy-value",
+        "content_type": "text/plain"
+      },
+      "note": "Needs Key Vault Secrets Officer (set). Dummy value, throwaway name.",
+      "writes": true,
+      "throwaway_ids": [
+        "mockpack-throwaway-secret"
+      ]
+    },
+    {
+      "operation": "get_secret",
+      "case": "ok-throwaway",
+      "kind": "success",
+      "variant": "throwaway",
+      "params": {
+        "secret_name": "mockpack-throwaway-secret"
+      },
+      "writes": true,
+      "throwaway_ids": [
+        "mockpack-throwaway-secret"
+      ]
+    },
+    {
+      "operation": "update_secret_version",
+      "case": "ok-normal",
+      "kind": "success",
+      "variant": "normal",
+      "params": {
+        "secret_name": "mockpack-throwaway-secret",
+        "secret_version": "$env:MC_KV_VER",
+        "enabled": true
+      },
+      "writes": true,
+      "throwaway_ids": [
+        "mockpack-throwaway-secret"
+      ]
+    },
+    {
+      "operation": "get_versions",
+      "case": "ok-throwaway",
+      "kind": "success",
+      "variant": "throwaway",
+      "params": {
+        "object_type": "secrets",
+        "name": "mockpack-throwaway-secret"
+      },
+      "writes": true,
+      "throwaway_ids": [
+        "mockpack-throwaway-secret"
+      ]
+    },
+    {
+      "operation": "create_key",
+      "case": "ok-normal",
+      "kind": "success",
+      "variant": "normal",
+      "params": {
+        "key_name": "mockpack-throwaway-key",
+        "key_type": "RSA",
+        "key_size": 2048
+      },
+      "writes": true,
+      "throwaway_ids": [
+        "mockpack-throwaway-key"
+      ]
+    },
+    {
+      "operation": "get_key",
+      "case": "ok-throwaway",
+      "kind": "success",
+      "variant": "throwaway",
+      "params": {
+        "key_name": "mockpack-throwaway-key"
+      },
+      "writes": true,
+      "throwaway_ids": [
+        "mockpack-throwaway-key"
+      ]
+    },
+    {
+      "operation": "create_certificate",
+      "case": "ok-normal",
+      "kind": "success",
+      "variant": "normal",
+      "params": {
+        "certificate_name": "mockpack-throwaway-cert",
+        "subject": "CN=mockpack.example",
+        "validity_months": 1,
+        "key_size": 2048
+      },
+      "note": "Key Vault completes the certificate asynchronously.",
+      "writes": true,
+      "throwaway_ids": [
+        "mockpack-throwaway-cert"
+      ]
+    },
+    {
+      "operation": "get_certificate",
+      "case": "ok-throwaway",
+      "kind": "success",
+      "variant": "throwaway",
+      "params": {
+        "certificate_name": "mockpack-throwaway-cert"
+      },
+      "writes": true,
+      "throwaway_ids": [
+        "mockpack-throwaway-cert"
+      ]
+    },
+    {
+      "operation": "delete_key",
+      "case": "ok-normal",
+      "kind": "success",
+      "variant": "normal",
+      "params": {
+        "key_name": "mockpack-throwaway-key"
+      },
+      "writes": true,
+      "throwaway_ids": [
+        "mockpack-throwaway-key"
+      ]
+    },
+    {
+      "operation": "delete_certificate",
+      "case": "ok-normal",
+      "kind": "success",
+      "variant": "normal",
+      "params": {
+        "certificate_name": "mockpack-throwaway-cert"
+      },
+      "writes": true,
+      "throwaway_ids": [
+        "mockpack-throwaway-cert"
+      ]
+    },
+    {
+      "operation": "delete_secret",
+      "case": "ok-normal",
+      "kind": "success",
+      "variant": "normal",
+      "params": {
+        "secret_name": "mockpack-throwaway-secret"
+      },
+      "writes": true,
+      "throwaway_ids": [
+        "mockpack-throwaway-secret"
+      ]
+    },
+    {
+      "operation": "set_secret",
+      "case": "err-409",
+      "kind": "error",
+      "variant": "409",
+      "params": {
+        "secret_name": "mockpack-throwaway-secret",
+        "secret_value": "mockpack-dummy-value",
+        "content_type": "text/plain"
+      },
+      "note": "A deleted but recoverable secret keeps its name: setting it again answers 409 Conflict.",
+      "writes": true,
+      "throwaway_ids": [
+        "mockpack-throwaway-secret"
+      ]
+    },
+    {
+      "operation": "delete_secret",
+      "case": "err-404",
+      "kind": "error",
+      "variant": "404",
+      "params": {
+        "secret_name": "mockpack-throwaway-secret"
+      },
+      "note": "Secret already deleted.",
+      "writes": true,
+      "throwaway_ids": [
+        "mockpack-throwaway-secret"
+      ]
+    },
+    {
+      "operation": "delete_key",
+      "case": "err-404",
+      "kind": "error",
+      "variant": "404",
+      "params": {
+        "key_name": "mockpack-throwaway-key"
+      },
+      "note": "Key already deleted.",
+      "writes": true,
+      "throwaway_ids": [
+        "mockpack-throwaway-key"
+      ]
+    },
+    {
+      "operation": "delete_certificate",
+      "case": "err-404",
+      "kind": "error",
+      "variant": "404",
+      "params": {
+        "certificate_name": "mockpack-throwaway-cert"
+      },
+      "note": "Certificate already deleted.",
+      "writes": true,
+      "throwaway_ids": [
+        "mockpack-throwaway-cert"
+      ]
+    },
+    {
+      "operation": "create_key_vault",
+      "case": "ok-normal",
+      "kind": "success",
+      "variant": "normal",
+      "params": {
+        "vault_name": "kv-mockpack-tw1",
+        "resource_group_name": "rg-example",
+        "location": "eastus",
+        "enable_rbac_authorization": true
+      },
+      "note": "Needs Microsoft.KeyVault/vaults/write (Contributor or Key Vault Contributor on the resource group).",
+      "writes": true,
+      "throwaway_ids": [
+        "kv-mockpack-tw1"
+      ]
+    },
+    {
+      "operation": "update_vault_access_policy",
+      "case": "ok-normal",
+      "kind": "success",
+      "variant": "normal",
+      "params": {
+        "vault_name": "kv-mockpack-tw1",
+        "resource_group_name": "rg-example",
+        "operation_kind": "add",
+        "access_policies": "$env:MC_KV_POLICY"
+      },
+      "writes": true,
+      "throwaway_ids": [
+        "kv-mockpack-tw1"
+      ]
+    },
+    {
+      "operation": "get_key_vault",
+      "case": "ok-scratch",
+      "kind": "success",
+      "variant": "scratch",
+      "params": {
+        "vault_name": "kv-mockpack-tw1",
+        "resource_group_name": "rg-example"
+      },
+      "writes": true,
+      "throwaway_ids": [
+        "kv-mockpack-tw1"
+      ]
+    },
+    {
+      "operation": "delete_key_vault",
+      "case": "ok-normal",
+      "kind": "success",
+      "variant": "normal",
+      "params": {
+        "vault_name": "kv-mockpack-tw1",
+        "resource_group_name": "rg-example"
+      },
+      "note": "Soft delete: the name stays reserved until purge.",
+      "writes": true,
+      "throwaway_ids": [
+        "kv-mockpack-tw1"
+      ]
+    },
+    {
+      "operation": "purge_deleted_key_vault",
+      "case": "ok-normal",
+      "kind": "success",
+      "variant": "normal",
+      "params": {
+        "vault_name": "kv-mockpack-tw1",
+        "location": "eastus"
+      },
+      "writes": true,
+      "throwaway_ids": [
+        "kv-mockpack-tw1"
+      ]
+    }
+  ]
+}

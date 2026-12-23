@@ -37,6 +37,9 @@ def _client(config) -> KeyVaultClient:
         subscription_id=config.get('subscription_id'),
         vault_name=config.get('vault_name') or None,
         verify_ssl=_bool(config.get('verify_ssl')),
+        auth_base_url=config.get('auth_base_url'),
+        api_base_url=config.get('api_base_url'),
+        vault_base_url=config.get('vault_base_url'),
     )
 
 

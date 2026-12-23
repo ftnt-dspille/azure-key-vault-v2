@@ -1,0 +1,50 @@
+{
+  "name": "get_certificate_policy err-404 step 1",
+  "priority": 5,
+  "request": {
+    "method": "GET",
+    "urlPath": "/certificates/example-no-such-cert/policy",
+    "queryParameters": {
+      "api-version": {
+        "equalTo": "7.4"
+      }
+    }
+  },
+  "response": {
+    "status": 404,
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "x-ms-request-id": "39e3cf62-5711-5e0e-84ac-5b727d500d68"
+    },
+    "jsonBody": {
+      "error": {
+        "code": "CertificateNotFound",
+        "message": "A certificate with (name/id) example-no-such-cert was not found in this key vault. If you recently deleted this certificate you may be able to recover it using the correct recovery command. For help resolving this issue, please see https://go.microsoft.com/fwlink/?linkid=2125182"
+      }
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "get_certificate_policy",
+      "case": "err-404",
+      "step": 1,
+      "kind": "error",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {
+          "api-version": "7.4"
+        },
+        "request_headers": {
+          "accept": "*/*",
+          "content-type": "application/json"
+        },
+        "request_body": null
+      },
+      "host": "vault"
+    }
+  },
+  "scenarioName": "get_certificate_policy--err-404",
+  "requiredScenarioState": "step-1",
+  "newScenarioState": "step-2"
+}

@@ -1,0 +1,59 @@
+{
+  "name": "update_vault_access_policy ok-normal step 1",
+  "priority": 5,
+  "request": {
+    "method": "PUT",
+    "urlPath": "/subscriptions/be6619e1-31f6-52d3-8184-eb63f10fa183/resourceGroups/rg-example/providers/Microsoft.KeyVault/vaults/kv-mockpack-tw1/accessPolicies/add",
+    "queryParameters": {
+      "api-version": {
+        "equalTo": "2023-07-01"
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "x-ms-request-id": "125a60cc-da98-559b-949a-120ebd742f75"
+    },
+    "jsonBody": {
+      "id": "/subscriptions/be6619e1-31f6-52d3-8184-eb63f10fa183/resourceGroups/rg-example/providers/Microsoft.KeyVault/vaults/kv-mockpack-tw1/accessPolicies/",
+      "type": "Microsoft.KeyVault/vaults/accessPolicies",
+      "properties": {
+        "accessPolicies": [
+          {
+            "tenantId": "7b5e151a-0dc4-50fd-b691-360f35f13756",
+            "objectId": "4f9c9aa9-5e6a-54e9-9891-d60c95b27365",
+            "permissions": {
+              "secrets": "REDACTED"
+            }
+          }
+        ]
+      }
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "update_vault_access_policy",
+      "case": "ok-normal",
+      "step": 1,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {
+          "api-version": "2023-07-01"
+        },
+        "request_headers": {
+          "accept": "*/*",
+          "content-type": "application/json"
+        },
+        "request_body": "{\"properties\": {\"accessPolicies\": [{\"tenantId\": \"7b5e151a-0dc4-50fd-b691-360f35f13756\", \"objectId\": \"4f9c9aa9-5e6a-54e9-9891-d60c95b27365\", \"permissions\": {\"secrets\": [\"get\", \"list\"]}}]}}"
+      },
+      "host": "arm"
+    }
+  },
+  "scenarioName": "update_vault_access_policy--ok-normal",
+  "requiredScenarioState": "step-1",
+  "newScenarioState": "step-2"
+}

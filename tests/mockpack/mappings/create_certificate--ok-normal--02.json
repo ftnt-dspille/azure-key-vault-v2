@@ -1,0 +1,58 @@
+{
+  "name": "create_certificate ok-normal step 2",
+  "priority": 5,
+  "request": {
+    "method": "GET",
+    "urlPath": "/certificates/mockpack-throwaway-cert/pending",
+    "queryParameters": {
+      "api-version": {
+        "equalTo": "7.4"
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "x-ms-request-id": "836a8931-d077-56db-bc3a-ed244fa64728"
+    },
+    "jsonBody": {
+      "id": "{{pack.base_url}}/vault/certificates/mockpack-throwaway-cert/pending",
+      "issuer": {
+        "name": "Self"
+      },
+      "csr": "MIICqzCCAZMCAQAwGzEZMBcGA1UEAxMQbW9ja3BhY2suZXhhbXBsZTCCASIwDQYJKoZIhvcNAQEBBQADggEPADCCAQoCggEBALj3bnzHSKkDqE+8/vHkSI7ThhyDhY7Rft2xxMXlqQqG2fzBdOLZWNbbiZNykTVF70Uw1o45i/1chg1RqbBO4yTy5SmEfmosiYzO9TwY+r2CGTf7kdMoilxOggrq5qkQ5Tznv4ZhDYi3VC2od8XpR90kLb4QIJGeVXoHE9VWo+252ZUbyK0RFJghRHDidd5dAIVtrlmncYPXUQUgk43tkhL5Wa3YvIkZ0vTY9tPSgihCNDRkhlt6cr5+9z4qF3UKqX+igmR29ywI7vzm5An0drNBZRDV/xbvUEWltzs8SgynvFlqeOdQu5a5L6UvSOS+BFZUaQHJzkHaJtZzKwnpS0kCAwEAAaBLMEkGCSqGSIb3DQEJDjE8MDowDgYDVR0PAQH/BAQDAgWgMB0GA1UdJQQWMBQGCCsGAQUFBwMBBggrBgEFBQcDAjAJBgNVHRMEAjAAMA0GCSqGSIb3DQEBCwUAA4IBAQCcIO/gc6k5bZGmY9KuIXu7y/Fc5YFMDUG3dvdAyvAYPZYJ0tF0b4XR6+hSwEnlzb931qYU5PH614sJhibbTBCXK4XP9rWf+uta5bgVvCkHQ+qudhixrefF5nneC1IzJDfM3P3o2Me2viyLcuoFqoO+RFsl5EASq9qJ589nQ+0uUsRBrDAtBMVccuVlQMWXt3QAwpqRbGa/RCDT6AEyJZhM7oYMGedzNt+O8Ado6llyKnhknoeqmtU/Bz4sGh1GrJqVR+LhgC4PFijaofVo147qmKj7fRwmuF2CLmIP8E7VpYT/EBg9G6mktfUtsyL1xt4jbr/MliddPXQjVGob7YM+",
+      "cancellation_requested": false,
+      "status": "completed",
+      "target": "{{pack.base_url}}/vault/certificates/mockpack-throwaway-cert",
+      "request_id": "9c92fd0642f95b3b8478cadff5ff4410"
+    },
+    "transformers": [
+      "response-template"
+    ]
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "create_certificate",
+      "case": "ok-normal",
+      "step": 2,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {
+          "api-version": "7.4"
+        },
+        "request_headers": {
+          "accept": "*/*",
+          "content-type": "application/json"
+        },
+        "request_body": null
+      },
+      "host": "vault"
+    }
+  },
+  "scenarioName": "create_certificate--ok-normal",
+  "requiredScenarioState": "step-2",
+  "newScenarioState": "step-3"
+}

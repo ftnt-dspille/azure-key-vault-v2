@@ -1,0 +1,65 @@
+{
+  "name": "get_versions ok-normal step 1",
+  "priority": 5,
+  "request": {
+    "method": "GET",
+    "urlPath": "/secrets/example-db-password/versions",
+    "queryParameters": {
+      "api-version": {
+        "equalTo": "7.4"
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "x-ms-request-id": "65ea37fa-c41b-5a4f-84e9-88f70440bb77"
+    },
+    "jsonBody": {
+      "value": [
+        {
+          "id": "{{pack.base_url}}/vault/secrets/example-db-password/f621478b32345cfe8daeb1d4f0de3abd",
+          "attributes": {
+            "enabled": true,
+            "created": 1795967631,
+            "updated": 1795967631,
+            "recoveryLevel": "CustomizedRecoverable+Purgeable",
+            "recoverableDays": 7
+          },
+          "tags": {
+            "file-encoding": "utf-8"
+          }
+        }
+      ],
+      "nextLink": null
+    },
+    "transformers": [
+      "response-template"
+    ]
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "get_versions",
+      "case": "ok-normal",
+      "step": 1,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {
+          "api-version": "7.4"
+        },
+        "request_headers": {
+          "accept": "*/*",
+          "content-type": "application/json"
+        },
+        "request_body": null
+      },
+      "host": "vault"
+    }
+  },
+  "scenarioName": "get_versions--ok-normal",
+  "requiredScenarioState": "step-1",
+  "newScenarioState": "step-2"
+}

@@ -13,7 +13,7 @@
 # on the vault (Certificates Officer for the certificate playbook) and Key Vault Contributor or Reader on the
 # resource group for the vault-presence playbook.
 
-collection: Sample - Azure Key Vault v2 - 3.0.3
+collection: Sample - Azure Key Vault v2 - 3.0.4
 description: >-
   Use-case playbooks for the "Azure Key Vault v2" connector: rotating a leaked secret, listing the
   certificates of a vault, and checking that a vault is present in the subscription. Clone these into your own

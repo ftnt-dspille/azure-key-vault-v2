@@ -1,0 +1,50 @@
+{
+  "name": "delete_key err-404 step 1",
+  "priority": 5,
+  "request": {
+    "method": "DELETE",
+    "urlPath": "/keys/mockpack-throwaway-key",
+    "queryParameters": {
+      "api-version": {
+        "equalTo": "7.4"
+      }
+    }
+  },
+  "response": {
+    "status": 404,
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "x-ms-request-id": "f69b370d-8e31-5821-9de3-4890ee063030"
+    },
+    "jsonBody": {
+      "error": {
+        "code": "KeyNotFound",
+        "message": "A key with (name/id) mockpack-throwaway-key was not found in this key vault. If you recently deleted this key you may be able to recover it using the correct recovery command. For help resolving this issue, please see https://go.microsoft.com/fwlink/?linkid=2125182"
+      }
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "delete_key",
+      "case": "err-404",
+      "step": 1,
+      "kind": "error",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {
+          "api-version": "7.4"
+        },
+        "request_headers": {
+          "accept": "*/*",
+          "content-type": "application/json"
+        },
+        "request_body": null
+      },
+      "host": "vault"
+    }
+  },
+  "scenarioName": "delete_key--err-404",
+  "requiredScenarioState": "step-1",
+  "newScenarioState": "step-2"
+}

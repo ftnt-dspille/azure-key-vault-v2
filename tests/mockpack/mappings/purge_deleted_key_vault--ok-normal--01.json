@@ -1,0 +1,45 @@
+{
+  "name": "purge_deleted_key_vault ok-normal step 1",
+  "priority": 5,
+  "request": {
+    "method": "POST",
+    "urlPath": "/subscriptions/be6619e1-31f6-52d3-8184-eb63f10fa183/providers/Microsoft.KeyVault/locations/eastus/deletedVaults/kv-mockpack-tw1/purge",
+    "queryParameters": {
+      "api-version": {
+        "equalTo": "2023-07-01"
+      }
+    }
+  },
+  "response": {
+    "status": 202,
+    "headers": {
+      "location": "https://management.azure.com/subscriptions/be6619e1-31f6-52d3-8184-eb63f10fa183/providers/Microsoft.KeyVault/locations/eastus/operationResults/VVR8MDYzOTMzMjA1NTM4MTA5MDQyNXw5MjYzRTZBNzA4RjU0RTJEOTMwREIxQTk1QTUwRTZBQw?api-version=2023-07-01&t=639332055372611202&c=MIIHwzCCBqugAwIBAgIQU65-YpW1d8-CcA4KefDDpDANBgkqhkiG9w0BAQsFADA1MTMwMQYDVQQDEypDQ01FIEcxIFRMUyBSU0EgMjA0OCBTSEEyNTYgMjA0OSBDVVMgQ0EgMDEwHhcNMjYxMjA3MTAxNDIxWhcNMjcwMzAyMTYxNDIxWjBAMT4wPAYDVQQDEzVhc3luY29wZXJhdGlvbnNpZ25pbmdjZXJ0aWZpY2F0ZS5tYW5hZ2VtZW50LmF6dXJlLmNvbTCCASIwDQYJKoZIhvcNAQEBBQADggEPADCCAQoCggEBANSIZsxTf15TXDGSccyH6vYCLgBWyjp7RZ8_52ug_zldP1jY92d6kcvJyInyrn3doQwwFKL2sisYfiAKypIB00cEfPtrOLEBp3_h0XcES-jqc8fDpUQy43gd0B-t5l8PKs9LJ9kTY-D4hTO01d68Z3CsD2O9OMyO8DfBRt8q1PmtBBBO2h93HtDQ1yJ_t5NWXNIkJp1JLDig4m_DfaxBqu6-JcHo-JCeK07tkAHnnzVia_HqOQjMU-e_xfuvUGNdne2PgtQcSBfyObQygAB33SNNfRHlQy6VuoOgaux1_p4gs5Zp01dvg49c2cEiB4VIUN0GgkLjdtnxA8yoRjj9f5UCAwEAAaOCBMIwggS-MIGdBgNVHSAEgZUwgZIwDAYKKwYBBAGCN3sBATBmBgorBgEEAYI3ewICMFgwVgYIKwYBBQUHAgIwSh5IADMAMwBlADAAMQA5ADIAMQAtADQAZAA2ADQALQA0AGYAOABjAC0AYQAwADUANQAtADUAYgBkAGEAZgBmAGQANQBlADMAMwBkMAwGCisGAQQBgjd7AwIwDAYKKwYBBAGCN3sEAjAMBgNVHRMBAf8EAjAAMB0GA1UdJQQWMBQGCCsGAQUFBwMBBggrBgEFBQcDAjAOBgNVHQ8BAf8EBAMCBaAwHQYDVR0OBBYEFFB0z7ko07zGxji9lON6kIuHDXZsMB8GA1UdIwQYMBaAFPzkWgovhQ7nRLkHc3jg1EQHohkRMIIBygYDVR0fBIIBwTCCAb0wb6BtoGuGaWh0dHA6Ly9wcmltYXJ5LWNkbi5wa2kuY29yZS53aW5kb3dzLm5ldC9jZW50cmFsdXMvY3Jscy9jY21lY2VudHJhbHVzcGtpL2NjbWVjZW50cmFsdXNpY2EwMS8yMy9jdXJyZW50LmNybDBxoG-gbYZraHR0cDovL3NlY29uZGFyeS1jZG4ucGtpLmNvcmUud2luZG93cy5uZXQvY2VudHJhbHVzL2NybHMvY2NtZWNlbnRyYWx1c3BraS9jY21lY2VudHJhbHVzaWNhMDEvMjMvY3VycmVudC5jcmwwYKBeoFyGWmh0dHA6Ly9jcmwubWljcm9zb2Z0LmNvbS9jZW50cmFsdXMvY3Jscy9jY21lY2VudHJhbHVzcGtpL2NjbWVjZW50cmFsdXNpY2EwMS8yMy9jdXJyZW50LmNybDB1oHOgcYZvaHR0cDovL2NjbWVjZW50cmFsdXNwa2kuY2VudHJhbHVzLnBraS5jb3JlLndpbmRvd3MubmV0L2NlcnRpZmljYXRlQXV0aG9yaXRpZXMvY2NtZWNlbnRyYWx1c2ljYTAxLzIzL2N1cnJlbnQuY3JsMIIBzwYIKwYBBQUHAQEEggHBMIIBvTByBggrBgEFBQcwAoZmaHR0cDovL3ByaW1hcnktY2RuLnBraS5jb3JlLndpbmRvd3MubmV0L2NlbnRyYWx1cy9jYWNlcnRzL2NjbWVjZW50cmFsdXNwa2kvY2NtZWNlbnRyYWx1c2ljYTAxL2NlcnQuY2VyMHQGCCsGAQUFBzAChmhodHRwOi8vc2Vjb25kYXJ5LWNkbi5wa2kuY29yZS53aW5kb3dzLm5ldC9jZW50cmFsdXMvY2FjZXJ0cy9jY21lY2VudHJhbHVzcGtpL2NjbWVjZW50cmFsdXNpY2EwMS9jZXJ0LmNlcjBjBggrBgEFBQcwAoZXaHR0cDovL2NybC5taWNyb3NvZnQuY29tL2NlbnRyYWx1cy9jYWNlcnRzL2NjbWVjZW50cmFsdXNwa2kvY2NtZWNlbnRyYWx1c2ljYTAxL2NlcnQuY2VyMGwGCCsGAQUFBzAChmBodHRwOi8vY2NtZWNlbnRyYWx1c3BraS5jZW50cmFsdXMucGtpLmNvcmUud2luZG93cy5uZXQvY2VydGlmaWNhdGVBdXRob3JpdGllcy9jY21lY2VudHJhbHVzaWNhMDEwDQYJKoZIhvcNAQELBQADggEBADxjBYKjS4v1yfDt2xesFqiR9zYU2YTweH5MCNvrrQ399FEc0Wcbak6ju5elWmroSuxzemAESgFYVwvIVAEF6i7OH7uviHGVjU-mLIbA39dc58z_aSsOGh3PbZgpFtmj86ALV-XbFDTIQs2AZRdC9gHbBazDAXEQqNc95SLpS4dUIW0x9ce3rAQtY90DMPl6VdB2nypkmRzQoHZPNqEiQAebog3i-0xmQsJKjyFNi8C-h-RukT4EZhFLUEY5CMwTBnDwIo4g3x4xJMkSYoahDMqLH87JfG3OjKoH-PFLnM3vAPwEzCLPG84TO14mnlN0Smv0IdT9Ved3YHBJVAXxvg8&s=Qc72d0UaUjZo2f_XRq2rBg7xkWCOXizRd6DLioysLIJBzmZQQwJ3klv2GYURqTBAilnV8v7hKqyzv8FBXmTjfBZR9PZWYXxeouUTB2gR8Uow2HVsGQFj7OpPNyo-eLquCyquvPKKm6o52JV8RGglThBF6QfU2Ib2gH8XSFcOQ5qoXh6UnmT4HKyCi9yFW6Oef7P1CSNP4rxInpxMrV1_EFbcp8iL57d11UWLUWILS6iXH3bO7vnSPR1ETcR6VfkUkBUiaAKhUggr0BL_7rfkbHmq72rvPNu4M1KELBy0SH-IsbwOvDCudSNYUeQginy3_e5Bjo6iQ9M3ZScTGeqhNA&h=cjvmWdtqRBMUt8P7OqsOLYqhnfWXtxadH632AxjDDYo",
+      "retry-after": "5",
+      "x-ms-request-id": "b9993ca2-3042-5361-9df7-9726f59c77ff"
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "purge_deleted_key_vault",
+      "case": "ok-normal",
+      "step": 1,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {
+          "api-version": "2023-07-01"
+        },
+        "request_headers": {
+          "accept": "*/*",
+          "content-type": "application/json"
+        },
+        "request_body": null
+      },
+      "host": "arm"
+    }
+  },
+  "scenarioName": "purge_deleted_key_vault--ok-normal",
+  "requiredScenarioState": "step-1",
+  "newScenarioState": "step-2"
+}

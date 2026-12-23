@@ -1,7 +1,7 @@
 {
   "name": "azure-key-vault-v2",
   "label": "Azure Key Vault v2",
-  "version": "3.0.3",
+  "version": "3.0.4",
   "publisher": "Fortinet",
   "description": "Azure Key Vault connector. Lists, reads, writes, rotates and deletes secrets, keys and certificates in a key vault through the Key Vault data plane, manages the vault resources and access policies through Azure Resource Manager, and serves as the FortiSOAR password vault. Authenticates with a Microsoft Entra ID app registration (client credentials). Includes an execute API request operation that calls any Key Vault or Resource Manager endpoint with the connector's own credentials.",
   "cs_approved": false,
@@ -73,6 +73,39 @@
         "value": "",
         "description": "Default key vault for the operations that take no vault name, and for the FortiSOAR password vault picker.",
         "tooltip": "Default key vault for the operations that take no vault name."
+      },
+      {
+        "title": "Authority Base URL (override)",
+        "name": "auth_base_url",
+        "type": "text",
+        "required": false,
+        "editable": true,
+        "visible": true,
+        "value": "",
+        "description": "Microsoft Entra ID login URL, for example https://login.microsoftonline.com. Leave empty for the real service; set to a mock server for demos and tests.",
+        "tooltip": "Microsoft Entra ID login URL, for example https://login.microsoftonline.com. Leave empty for the real service; set to a mock server for demos and tests."
+      },
+      {
+        "title": "API Base URL (override)",
+        "name": "api_base_url",
+        "type": "text",
+        "required": false,
+        "editable": true,
+        "visible": true,
+        "value": "",
+        "description": "Azure Resource Manager URL, for example https://management.azure.com. Leave empty for the real service; set to a mock server for demos and tests.",
+        "tooltip": "Azure Resource Manager URL, for example https://management.azure.com. Leave empty for the real service; set to a mock server for demos and tests."
+      },
+      {
+        "title": "Vault Base URL (override)",
+        "name": "vault_base_url",
+        "type": "text",
+        "required": false,
+        "editable": true,
+        "visible": true,
+        "value": "",
+        "description": "Key Vault data-plane URL used for every vault instead of https://<vault>.vault.azure.net. Leave empty for the real service; set to a mock server for demos and tests.",
+        "tooltip": "Key Vault data-plane URL used for every vault instead of https://<vault>.vault.azure.net. Leave empty for the real service; set to a mock server for demos and tests."
       },
       {
         "title": "Verify SSL",

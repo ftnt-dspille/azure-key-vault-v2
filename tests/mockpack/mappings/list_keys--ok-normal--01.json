@@ -1,0 +1,78 @@
+{
+  "name": "list_keys ok-normal step 1",
+  "priority": 5,
+  "request": {
+    "method": "GET",
+    "urlPath": "/keys",
+    "queryParameters": {
+      "api-version": {
+        "equalTo": "7.4"
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "x-ms-request-id": "65938f12-7243-5ee9-b99b-bbb90f162bf3"
+    },
+    "jsonBody": {
+      "value": [
+        {
+          "kid": "{{pack.base_url}}/vault/keys/example-rsa-key",
+          "attributes": {
+            "enabled": true,
+            "key_size": 2048,
+            "created": 1795967646,
+            "updated": 1795967646,
+            "recoveryLevel": "CustomizedRecoverable+Purgeable",
+            "recoverableDays": 7,
+            "exportable": false
+          }
+        },
+        {
+          "kid": "{{pack.base_url}}/vault/keys/example-tls-cert",
+          "attributes": {
+            "enabled": true,
+            "key_size": 2048,
+            "nbf": 1795967052,
+            "exp": 1827503652,
+            "created": 1795967652,
+            "updated": 1795967652,
+            "recoveryLevel": "CustomizedRecoverable+Purgeable",
+            "recoverableDays": 7
+          },
+          "managed": true
+        }
+      ],
+      "nextLink": null
+    },
+    "transformers": [
+      "response-template"
+    ]
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "list_keys",
+      "case": "ok-normal",
+      "step": 1,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {
+          "api-version": "7.4"
+        },
+        "request_headers": {
+          "accept": "*/*",
+          "content-type": "application/json"
+        },
+        "request_body": null
+      },
+      "host": "vault"
+    }
+  },
+  "scenarioName": "list_keys--ok-normal",
+  "requiredScenarioState": "step-1",
+  "newScenarioState": "step-2"
+}

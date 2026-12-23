@@ -1,0 +1,95 @@
+{
+  "name": "list_key_vault ok-normal step 0",
+  "priority": 5,
+  "request": {
+    "method": "POST",
+    "urlPath": "/7b5e151a-0dc4-50fd-b691-360f35f13756/oauth2/v2.0/token"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "x-ms-request-id": "91203b81-744a-53e7-852e-384d9f354db5"
+    },
+    "jsonBody": {
+      "token_type": "Bearer",
+      "expires_in": 3599,
+      "ext_expires_in": 3599,
+      "access_token": "REDACTED"
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "list_key_vault",
+      "case": "ok-normal",
+      "step": 0,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": false,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "*/*",
+          "content-type": "application/x-www-form-urlencoded"
+        },
+        "request_body": "grant_type=client_credentials&client_id=dad70caa-d6ff-5f0d-91a5-5132280a09d1&client_secret=REDACTED&scope=https%3A%2F%2Fmanagement.azure.com%2F.default"
+      },
+      "host": "login",
+      "case_meta": {
+        "config": {
+          "tenant_id": "7b5e151a-0dc4-50fd-b691-360f35f13756",
+          "client_id": "dad70caa-d6ff-5f0d-91a5-5132280a09d1",
+          "client_secret": "REDACTED",
+          "subscription_id": "be6619e1-31f6-52d3-8184-eb63f10fa183",
+          "vault_name": "kv-example",
+          "verify_ssl": true
+        },
+        "params": {
+          "size": 5
+        },
+        "variant": "normal",
+        "data_class": "tenant",
+        "note": "",
+        "result": {
+          "value": [
+            {
+              "id": "/subscriptions/be6619e1-31f6-52d3-8184-eb63f10fa183/resourceGroups/rg-example/providers/Microsoft.KeyVault/vaults/kv-example",
+              "name": "kv-example",
+              "type": "Microsoft.KeyVault/vaults",
+              "location": "eastus",
+              "tags": {},
+              "systemData": {
+                "createdBy": "user-66dd6ad2@example.com",
+                "createdByType": "User",
+                "createdAt": "1970-01-01T15:51:44.287Z",
+                "lastModifiedBy": "user-66dd6ad2@example.com",
+                "lastModifiedByType": "User",
+                "lastModifiedAt": "1970-01-01T15:51:44.287Z"
+              },
+              "properties": {
+                "sku": {
+                  "family": "A",
+                  "name": "standard"
+                },
+                "tenantId": "7b5e151a-0dc4-50fd-b691-360f35f13756",
+                "accessPolicies": [],
+                "enabledForDeployment": false,
+                "enableSoftDelete": true,
+                "softDeleteRetentionInDays": 7,
+                "enableRbacAuthorization": "REDACTED",
+                "vaultUri": "https://kv-example.vault.azure.net/",
+                "provisioningState": "Succeeded",
+                "publicNetworkAccess": "Enabled"
+              }
+            }
+          ],
+          "nextLink": "https://management.azure.com/subscriptions/be6619e1-31f6-52d3-8184-eb63f10fa183/providers/Microsoft.KeyVault/vaults?%24top=5&api-version=2023-07-01&%24skiptoken=3ZBRa8IwHMS%2fSxCfTFNTp7ZQRhlusLUO1E2FvqTp3xrbJiVJRS1%2b99WxT7GXeziOO%2b7XIQkXGwtZGhR0aBGtN19rFKCjtY0JCKmZZAXUIK3Dbq0Gh6uamDYzXIvGCiUNcWc%2beDOa4TnQHE9yb459mgGe%2b9xlfEoPY85Jo9VZ5KANSQTXyqiDdT7g%2bs3aypLzQ83zwKomfBqyRuBzn%2bzLQ%2bpSD7sz7I6HA1P2i6oEGfKaW079U7x9nea79yreXo57ebllNOn95XW%2fW53Yy1gkb6tqSReTzygM0X2EmK6jotBQMAv55lHVP41WCRr9UkiYLkH3Vpf%2bgUhRkP4%2fFCm6o%2fsP"
+        },
+        "error": null
+      }
+    }
+  },
+  "scenarioName": "list_key_vault--ok-normal",
+  "requiredScenarioState": "Started",
+  "newScenarioState": "step-1"
+}

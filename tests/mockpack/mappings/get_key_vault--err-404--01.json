@@ -1,0 +1,50 @@
+{
+  "name": "get_key_vault err-404 step 1",
+  "priority": 5,
+  "request": {
+    "method": "GET",
+    "urlPath": "/subscriptions/be6619e1-31f6-52d3-8184-eb63f10fa183/resourceGroups/rg-example/providers/Microsoft.KeyVault/vaults/kv-no-such-vault",
+    "queryParameters": {
+      "api-version": {
+        "equalTo": "2023-07-01"
+      }
+    }
+  },
+  "response": {
+    "status": 404,
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "x-ms-request-id": "fe8c43c1-b1a0-54aa-9537-ff6f0e06496b"
+    },
+    "jsonBody": {
+      "error": {
+        "code": "ResourceNotFound",
+        "message": "The Resource 'Microsoft.KeyVault/vaults/kv-no-such-vault' under resource group 'rg-example' was not found. For more details please go to https://aka.ms/ARMResourceNotFoundFix"
+      }
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "get_key_vault",
+      "case": "err-404",
+      "step": 1,
+      "kind": "error",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {
+          "api-version": "2023-07-01"
+        },
+        "request_headers": {
+          "accept": "*/*",
+          "content-type": "application/json"
+        },
+        "request_body": null
+      },
+      "host": "arm"
+    }
+  },
+  "scenarioName": "get_key_vault--err-404",
+  "requiredScenarioState": "step-1",
+  "newScenarioState": "step-2"
+}

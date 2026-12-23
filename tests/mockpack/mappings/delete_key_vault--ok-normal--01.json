@@ -1,0 +1,43 @@
+{
+  "name": "delete_key_vault ok-normal step 1",
+  "priority": 5,
+  "request": {
+    "method": "DELETE",
+    "urlPath": "/subscriptions/be6619e1-31f6-52d3-8184-eb63f10fa183/resourceGroups/rg-example/providers/Microsoft.KeyVault/vaults/kv-mockpack-tw1",
+    "queryParameters": {
+      "api-version": {
+        "equalTo": "2023-07-01"
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "x-ms-request-id": "448f8a79-0162-5c64-b2fb-4a7163af64a0"
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "delete_key_vault",
+      "case": "ok-normal",
+      "step": 1,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {
+          "api-version": "2023-07-01"
+        },
+        "request_headers": {
+          "accept": "*/*",
+          "content-type": "application/json"
+        },
+        "request_body": null
+      },
+      "host": "arm"
+    }
+  },
+  "scenarioName": "delete_key_vault--ok-normal",
+  "requiredScenarioState": "step-1",
+  "newScenarioState": "step-2"
+}
